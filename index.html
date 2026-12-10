@@ -760,7 +760,7 @@
             box-shadow: 0 1px 0 var(--ink-outline);
         }
 
-        /* ================= 第二關：加一筆造字大師（乾淨無框畫布） ================= */
+        /* ================= 第二關：加一筆造字大師（無框純淨畫布） ================= */
         .drag-workspace {
             display: flex;
             flex-direction: column;
@@ -1215,7 +1215,7 @@
             </div>
         </section>
 
-        <!-- 4. 第二關：加一筆造字大師（無框純淨畫布） -->
+        <!-- 4. 第二關：加一筆造字大師 -->
         <section id="stage2-section" class="page-section">
             <div class="game-container">
                 <div class="game-header">
@@ -1249,9 +1249,9 @@
                             <svg width="34" height="10" viewBox="0 0 34 10" aria-hidden="true"><line x1="2" y1="5" x2="32" y2="5" stroke="#3A2416" stroke-width="4" stroke-linecap="round"/></svg>
                             長橫畫
                         </div>
-                        <div class="draggable-stroke" draggable="true" data-stroke="dot-mark">
-                            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#FF6B6B" stroke="#3A2416" stroke-width="2.5"/></svg>
-                            指示符號／點
+                        <div class="draggable-stroke" draggable="true" data-stroke="left-slash">
+                            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><line x1="15" y1="4" x2="5" y2="16" stroke="#3A2416" stroke-width="4" stroke-linecap="round"/></svg>
+                            一撇
                         </div>
                     </div>
 
@@ -1400,7 +1400,7 @@
                 pinyin: 'mù',
                 type: '象形字',
                 meaning: '畫出整棵小樹的樣子，上面有樹枝樹葉、中間是樹幹、下面有伸進泥土的樹根。',
-                comparison: '「木」是木字家族的大家長！其他四位兄弟都是在「木」身上加上特別的記號變出來的。',
+                comparison: '「木」是木字家族的大家長！其他四位兄弟都是在「木」身上加上特別的筆畫變出來的。',
                 words: ['樹木', '木頭', '木材', '積木'],
                 sentence: '公園裡有一棵高大的樹木，夏天時大家都在樹下乘涼。',
                 svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
@@ -1465,17 +1465,17 @@
                 char: '朱',
                 pinyin: 'zhū',
                 type: '指事／象形演變',
-                meaning: '古文字在樹幹正中間點上一點記號，指樹木中心紅紅的木心，後來代表「赤紅色」。',
-                comparison: '「朱」代表亮麗的赤紅色，跟「木」比起來，中間多了赤紅木心的標記。',
+                meaning: '在左上方多了一撇，古字標記樹木中心赤色的木心，後來引申為亮麗的「赤紅色」。',
+                comparison: '「朱」代表赤紅色，跟「木」和「未」比起來，左上方多了一道斜撇！',
                 words: ['朱紅', '朱紅色', '朱砂'],
                 sentence: '古代宮殿的大門常常塗上濃厚的朱紅色，看起來非常雄偉。',
                 svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-                    <path d="M 35 15 L 20 35" stroke="#8D5524" stroke-width="8" stroke-linecap="round"/>
-                    <line x1="20" y1="35" x2="80" y2="35" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <line x1="50" y1="10" x2="50" y2="85" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <circle cx="50" cy="49" r="9" fill="#FF6B6B" stroke="#3A2416" stroke-width="2.5"/>
-                    <path d="M 50 35 Q 25 60 15 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <path d="M 50 35 Q 75 60 85 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M 36 12 L 18 35" stroke="#FF6B6B" stroke-width="10" stroke-linecap="round"/>
+                    <line x1="28" y1="24" x2="72" y2="24" stroke="#8D5524" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="15" y1="42" x2="85" y2="42" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <line x1="50" y1="10" x2="50" y2="86" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M 50 42 Q 25 64 15 78" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M 50 42 Q 75 64 85 78" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
                 </svg>`
             }
         };
@@ -1490,7 +1490,7 @@
 
         const STAGES = [
             { id: 1, title: '漢字眼力大考驗', desc: '限時搶答！睜大眼睛，找出長得很像的漢字兄弟！' },
-            { id: 2, title: '加一筆造字大師', desc: '動手放置筆畫，體驗古人如何在木字上加符號造字！' },
+            { id: 2, title: '加一筆造字大師', desc: '動手放置筆畫，體驗古人如何在木字上加筆畫造字！' },
             { id: 3, title: '漢字醫生找錯字', desc: '當個森林小醫生，幫生病寫錯的詞語開藥治療！' },
             { id: 4, title: '木字家族配對王', desc: '翻牌記憶大考驗，把漢字和它的意思配成對！' },
             { id: 5, title: '漢字偵探猜猜看', desc: '跟著偵探線索一步步推理，找出神秘漢字嫌疑人！' }
@@ -1684,7 +1684,7 @@
             { display: '上長下短', q: '請問哪一個漢字上方橫畫【較長】，表示樹枝末端？', ans: '末', exp: '末字的上方橫畫較長（上長下短）！' },
             { display: '上短下長', q: '請問哪一個漢字上方橫畫【較短】，表示未來、尚未？', ans: '未', exp: '未字的上方橫畫較短（上短下長）！' },
             { display: '木＋下橫', q: '指示符號位於樹木【根部】下方，代表根本的是哪個字？', ans: '本', exp: '本字在木字底部加上指示短橫！' },
-            { display: '赤紅色', q: '古文字在木幹中央標記赤心，引申為【赤紅色】的是哪個字？', ans: '朱', exp: '朱字的字義代表赤紅色！' },
+            { display: '赤紅色', q: '左上方多了一撇，字義引申為【赤紅色】的是哪個字？', ans: '朱', exp: '朱字的字義代表赤紅色！' },
             { display: '象形原型', q: '描繪樹木枝幹與樹根全貌的象形基礎字是哪一個？', ans: '木', exp: '木是象形字，描繪樹木形態！' },
             { display: '週＿', q: '詞語「週＿」中，代表一週最後一天的正確漢字是？', ans: '末', exp: '週末指一週的末端，應使用「末」！' },
             { display: '＿來', q: '詞語「＿來」中，代表時間還沒有發生的正確漢字是？', ans: '未', exp: '未來指尚未發生的時間，應使用「未」！' }
@@ -1754,10 +1754,10 @@
             showModal('第一關過關啦！', `<p>恭喜完成「漢字眼力大考驗」！</p><p style="margin-top:8px;">本關共獲得：<strong>${s1Score}</strong> 顆星星！</p>`, () => showPage('home-section'));
         }
 
-        /* ================= 5. 第二關：加一筆造字大師（無框自由座標判斷） ================= */
+        /* ================= 5. 第二關：加一筆造字大師（支援短橫、長橫、一撇） ================= */
         let s2Targets = ['本', '末', '未', '朱'];
         let s2TargetIndex = 0;
-        let s2PlacedData = null; // { region: 'top' | 'center' | 'bottom', stroke: '...' }
+        let s2PlacedData = null; // { region: 'top' | 'top-left' | 'bottom', stroke: '...' }
         let s2SelectedStroke = null;
 
         function initStage2() {
@@ -1783,30 +1783,44 @@
             const layer = document.getElementById('s2-placed-layer');
             let svgMarkup = '';
 
-            // 根據點擊位置區域（上方樹梢、中間木心、下方樹根）繪製對應紅色筆畫
-            const yPosMap = {
-                'top': 44,
-                'center': 102,
-                'bottom': 142
-            };
-            const y = yPosMap[region];
+            if (strokeType === 'left-slash') {
+                // 畫出左上角一撇（若放在上方區域則顯示在標準「朱」字左撇位置）
+                if (region === 'top-left' || region === 'top') {
+                    svgMarkup = `
+                        <line x1="66" y1="46" x2="146" y2="46" stroke="#8D5524" stroke-width="12" stroke-linecap="round"/>
+                        <path d="M 74 22 L 42 64" stroke="#FF6B6B" stroke-width="14" stroke-linecap="round"/>
+                    `;
+                } else {
+                    svgMarkup = `<path d="M 74 108 L 42 150" stroke="#FF6B6B" stroke-width="14" stroke-linecap="round"/>`;
+                }
+            } else {
+                const yPosMap = {
+                    'top': 44,
+                    'top-left': 44,
+                    'center': 102,
+                    'bottom': 142
+                };
+                const y = yPosMap[region];
 
-            if (strokeType === 'short-horiz') {
-                svgMarkup = `<line x1="62" y1="${y}" x2="138" y2="${y}" stroke="#FF6B6B" stroke-width="14" stroke-linecap="round"/>`;
-            } else if (strokeType === 'long-horiz') {
-                svgMarkup = `<line x1="28" y1="${y}" x2="172" y2="${y}" stroke="#FF6B6B" stroke-width="14" stroke-linecap="round"/>`;
-            } else if (strokeType === 'dot-mark') {
-                svgMarkup = `<circle cx="100" cy="${y}" r="14" fill="#FF6B6B" stroke="#3A2416" stroke-width="4"/>`;
+                if (strokeType === 'short-horiz') {
+                    svgMarkup = `<line x1="62" y1="${y}" x2="138" y2="${y}" stroke="#FF6B6B" stroke-width="14" stroke-linecap="round"/>`;
+                } else if (strokeType === 'long-horiz') {
+                    svgMarkup = `<line x1="28" y1="${y}" x2="172" y2="${y}" stroke="#FF6B6B" stroke-width="14" stroke-linecap="round"/>`;
+                }
             }
 
             layer.innerHTML = svgMarkup;
             s2PlacedData = { region, stroke: strokeType };
         }
 
-        function getRegionFromClientY(canvasEl, clientY) {
+        function getRegionFromCoords(canvasEl, clientX, clientY) {
             const rect = canvasEl.getBoundingClientRect();
+            const ratioX = (clientX - rect.left) / rect.width;
             const ratioY = (clientY - rect.top) / rect.height;
-            if (ratioY < 0.38) return 'top';
+
+            if (ratioY < 0.45) {
+                return ratioX < 0.48 ? 'top-left' : 'top';
+            }
             if (ratioY < 0.62) return 'center';
             return 'bottom';
         }
@@ -1831,17 +1845,17 @@
                 e.preventDefault();
                 const strokeType = e.dataTransfer.getData('strokeType');
                 if (strokeType) {
-                    const region = getRegionFromClientY(canvas, e.clientY);
+                    const region = getRegionFromCoords(canvas, e.clientX, e.clientY);
                     renderPlacedStrokeOnWood(region, strokeType);
                 }
             };
 
             canvas.onclick = (e) => {
                 if (!s2SelectedStroke) {
-                    showModal('小精靈提示', '<p>請先點選下方的一種筆畫（短橫畫、長橫畫或指示點），再直接點擊「木」字上想要放置的位置！</p>');
+                    showModal('小精靈提示', '<p>請先點選下方的一種筆畫（短橫畫、長橫畫或一撇），再直接點擊「木」字上想要放置的位置！</p>');
                     return;
                 }
-                const region = getRegionFromClientY(canvas, e.clientY);
+                const region = getRegionFromCoords(canvas, e.clientX, e.clientY);
                 renderPlacedStrokeOnWood(region, s2SelectedStroke);
             };
         }
@@ -1852,9 +1866,9 @@
 
             if (s2PlacedData) {
                 if (target === '本' && s2PlacedData.region === 'bottom' && s2PlacedData.stroke === 'short-horiz') isCorrect = true;
-                if (target === '末' && s2PlacedData.region === 'top' && s2PlacedData.stroke === 'long-horiz') isCorrect = true;
-                if (target === '未' && s2PlacedData.region === 'top' && s2PlacedData.stroke === 'short-horiz') isCorrect = true;
-                if (target === '朱' && s2PlacedData.region === 'center' && s2PlacedData.stroke === 'dot-mark') isCorrect = true;
+                if (target === '末' && (s2PlacedData.region === 'top' || s2PlacedData.region === 'top-left') && s2PlacedData.stroke === 'long-horiz') isCorrect = true;
+                if (target === '未' && (s2PlacedData.region === 'top' || s2PlacedData.region === 'top-left') && s2PlacedData.stroke === 'short-horiz') isCorrect = true;
+                if (target === '朱' && (s2PlacedData.region === 'top-left' || s2PlacedData.region === 'top') && s2PlacedData.stroke === 'left-slash') isCorrect = true;
             }
 
             state.totalAnswered++;
@@ -1873,7 +1887,7 @@
             } else {
                 playSound('wrong');
                 saveStats();
-                showModal('再想一想喔！', `<p>提示：想想看「<strong>${target}</strong>」字需要哪一種筆畫（短橫、長橫或指示點），又要放在木字的上方、中間還是下方呢？</p>`);
+                showModal('再想一想喔！', `<p>提示：想想看「<strong>${target}</strong>」字需要哪一種筆畫（短橫畫、長橫畫或一撇），又要放在木字的上方、左上方還是下方呢？</p>`);
             }
         }
 
@@ -1985,7 +1999,7 @@
                 { a: '本', b: '樹根加一橫' },
                 { a: '末', b: '上長下短' },
                 { a: '未', b: '上短下長' },
-                { a: '朱', b: '赤紅木心' },
+                { a: '朱', b: '左上方加一撇' },
                 { a: '指事字', b: '木＋指示符號' }
             ],
             medium: [
@@ -2091,7 +2105,7 @@
                 target: '朱',
                 clues: [
                     '線索 1：我與傳統文化中的「顏色」密切相關。',
-                    '線索 2：古文字在木幹中間加上指示點，代表赤色的木心。',
+                    '線索 2：我的左上方多了一撇，代表亮麗的赤紅色。',
                     '線索 3：宮殿大門上濃厚的「赤紅色」就是用我來形容。'
                 ]
             },
