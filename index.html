@@ -1,34 +1,3255 @@
-function doGet(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  var data = sheet.getDataRange().getValues();
-  var result = [];
-  
-  for (var i = 1; i < data.length; i++) {
-    if (data[i][0]) {
-      result.push({
-        char: String(data[i][0]).trim(),
-        words: String(data[i][1]).split(/[,，]/).map(function(w) { return w.trim(); }).filter(Boolean),
-        sentence: String(data[i][2]).trim(),
-        author: String(data[i][3] || '老師新增').trim()
-      });
-    }
-  }
-  
-  return ContentService.createTextOutput(JSON.stringify(result))
-    .setMimeType(ContentService.MimeType.JSON);
-}
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>木字家族大冒險——童趣繪本漢字森林</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink-outline: #3A2416;
+            --sky-blue: #CBEFFF;
+            --sky-deep: #4DA8DA;
+            --grass-green: #6BCB77;
+            --grass-dark: #3D9948;
+            --sun-yellow: #FFD93D;
+            --sun-orange: #FF9F1C;
+            --berry-red: #FF6B6B;
+            --berry-dark: #D64545;
+            --wood-caramel: #C88A4B;
+            --wood-dark: #8D5524;
+            --cream-paper: #FFFDF5;
+            --card-white: #FFFFFF;
 
-function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  var params = JSON.parse(e.postData.contents);
-  
-  sheet.appendRow([
-    params.char || '',
-    params.words || '',
-    params.sentence || '',
-    params.author || '學生創作'
-  ]);
-  
-  return ContentService.createTextOutput(JSON.stringify({ status: 'success' }))
-    .setMimeType(ContentService.MimeType.JSON);
-}
+            --sticker-shadow: 0 5px 0 var(--ink-outline);
+            --sticker-shadow-lg: 0 8px 0 var(--ink-outline);
+            --sticker-shadow-sm: 0 3px 0 var(--ink-outline);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            background-color: #E8F8FF;
+            color: var(--ink-outline);
+            line-height: 1.65;
+            background-image:
+                radial-gradient(circle at 20px 20px, rgba(107, 203, 119, 0.22) 4px, transparent 5px),
+                radial-gradient(circle at 60px 60px, rgba(255, 217, 61, 0.28) 5px, transparent 6px),
+                linear-gradient(180deg, #D9F4FF 0%, #F7FFE8 65%, #E4F9D4 100%);
+            background-size: 80px 80px, 80px 80px, 100% 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fun-title {
+            font-family: "ZCOOL KuaiLe", "Noto Sans TC", cursive, sans-serif;
+            letter-spacing: 1.5px;
+        }
+
+        .serif-char {
+            font-family: "Noto Serif TC", "DFKai-SB", serif;
+        }
+
+        .inline-svg {
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        /* ================= 頂部導航欄 ================= */
+        header {
+            background: var(--sun-yellow);
+            color: var(--ink-outline);
+            padding: 12px 22px;
+            border-bottom: 4px solid var(--ink-outline);
+            box-shadow: 0 4px 0 rgba(58, 36, 22, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .logo-area:hover {
+            transform: scale(1.05) rotate(-1deg);
+        }
+
+        .logo-icon {
+            background: var(--grass-green);
+            width: 46px;
+            height: 46px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--ink-outline);
+            box-shadow: var(--sticker-shadow-sm);
+        }
+
+        .logo-title {
+            font-family: "ZCOOL KuaiLe", "Noto Sans TC", sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--ink-outline);
+            text-shadow: 2px 2px 0 #FFFFFF;
+        }
+
+        .nav-stats {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .star-badge {
+            background: #FFFFFF;
+            color: var(--ink-outline);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 3px solid var(--ink-outline);
+            box-shadow: var(--sticker-shadow-sm);
+            font-size: 1rem;
+        }
+
+        .nav-btn {
+            background: var(--grass-green);
+            color: var(--ink-outline);
+            border: 3px solid var(--ink-outline);
+            padding: 7px 16px;
+            border-radius: 99px;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 0.92rem;
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: var(--sticker-shadow-sm);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            background: #7EE08A;
+        }
+
+        .nav-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 var(--ink-outline);
+        }
+
+        .nav-btn.secondary {
+            background: #FFBE55;
+        }
+
+        /* ================= 主要內容容器 ================= */
+        main {
+            flex: 1;
+            max-width: 960px;
+            width: 100%;
+            margin: 22px auto;
+            padding: 0 18px 50px;
+        }
+
+        .page-section {
+            display: none;
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* ================= 卡通果凍立體按鈕 ================= */
+        .btn-large {
+            padding: 13px 26px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            border: 3px solid var(--ink-outline);
+            border-radius: 99px;
+            cursor: pointer;
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: var(--sticker-shadow);
+        }
+
+        .btn-primary {
+            background: var(--grass-green);
+            color: var(--ink-outline);
+        }
+
+        .btn-primary:hover {
+            background: #7EE08A;
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        .btn-primary:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--ink-outline);
+        }
+
+        .btn-secondary {
+            background: var(--sun-yellow);
+            color: var(--ink-outline);
+        }
+
+        .btn-secondary:hover {
+            background: #FFE36E;
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--ink-outline);
+        }
+
+        .btn-sky {
+            background: var(--sky-blue);
+            color: var(--ink-outline);
+        }
+
+        .btn-sky:hover {
+            background: #B3E5FC;
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        .btn-ghost {
+            background: #F1ECE1;
+            color: var(--ink-outline);
+        }
+
+        .btn-ghost:hover {
+            background: #E5DEC9;
+        }
+
+        /* ================= 首頁繪本英雄區 ================= */
+        .hero-card {
+            background: var(--card-white);
+            border: 4px solid var(--ink-outline);
+            border-radius: 28px;
+            padding: 32px 24px 36px;
+            text-align: center;
+            box-shadow: var(--sticker-shadow-lg);
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 14px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--grass-green) 0px,
+                var(--grass-green) 28px,
+                var(--sun-yellow) 28px,
+                var(--sun-yellow) 56px,
+                var(--berry-red) 56px,
+                var(--berry-red) 84px,
+                var(--sky-deep) 84px,
+                var(--sky-deep) 112px
+            );
+            border-bottom: 3px solid var(--ink-outline);
+        }
+
+        .mascot-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mascot-bubble {
+            background: #FFF9D6;
+            border: 3px solid var(--ink-outline);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: var(--sticker-shadow-sm);
+            position: relative;
+        }
+
+        .hero-title {
+            font-family: "ZCOOL KuaiLe", "Noto Sans TC", sans-serif;
+            font-size: 2.2rem;
+            color: var(--ink-outline);
+            margin-bottom: 14px;
+            text-shadow: 3px 3px 0 var(--sun-yellow);
+        }
+
+        .hero-chars-preview {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 18px auto;
+            flex-wrap: wrap;
+        }
+
+        .mini-char-chip {
+            width: 58px;
+            height: 58px;
+            background: #FFF9E6;
+            border: 3px solid var(--ink-outline);
+            border-radius: 16px;
+            font-family: "Noto Serif TC", serif;
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--wood-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--sticker-shadow-sm);
+            transition: transform 0.2s;
+        }
+
+        .mini-char-chip:nth-child(odd) {
+            transform: rotate(-3deg);
+            background: #E8F8EC;
+        }
+
+        .mini-char-chip:nth-child(even) {
+            transform: rotate(3deg);
+            background: #FFF3D1;
+        }
+
+        .mini-char-chip:hover {
+            transform: scale(1.15) rotate(0deg);
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #593E2E;
+            max-width: 620px;
+            margin: 0 auto 24px;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* 探險總進度條 */
+        .progress-overview {
+            background: var(--card-white);
+            border: 3px solid var(--ink-outline);
+            border-radius: 20px;
+            padding: 16px 22px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            box-shadow: var(--sticker-shadow);
+        }
+
+        .progress-bar-wrap {
+            flex: 1;
+            min-width: 220px;
+            background: #F3EAD8;
+            height: 20px;
+            border-radius: 99px;
+            overflow: hidden;
+            border: 3px solid var(--ink-outline);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--grass-green),
+                var(--grass-green) 10px,
+                #86E092 10px,
+                #86E092 20px
+            );
+            border-right: 3px solid var(--ink-outline);
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ================= 關卡地圖網格 ================= */
+        .section-heading {
+            font-family: "ZCOOL KuaiLe", "Noto Sans TC", sans-serif;
+            color: var(--ink-outline);
+            font-size: 1.65rem;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .stage-card {
+            background: var(--card-white);
+            border-radius: 24px;
+            padding: 22px;
+            border: 3px solid var(--ink-outline);
+            box-shadow: var(--sticker-shadow);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .stage-card:hover {
+            transform: translateY(-6px) rotate(-0.8deg);
+            box-shadow: var(--sticker-shadow-lg);
+        }
+
+        .stage-card.completed {
+            background: #F2FFF5;
+        }
+
+        .stage-status-tag {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 99px;
+            border: 2px solid var(--ink-outline);
+            background: #FFF3D1;
+            color: var(--ink-outline);
+        }
+
+        .stage-card.completed .stage-status-tag {
+            background: var(--grass-green);
+        }
+
+        .stage-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding-right: 76px;
+        }
+
+        .stage-num {
+            background: var(--sun-yellow);
+            color: var(--ink-outline);
+            border: 3px solid var(--ink-outline);
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+            box-shadow: 0 2px 0 var(--ink-outline);
+        }
+
+        .stage-title {
+            font-size: 1.22rem;
+            color: var(--ink-outline);
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stage-desc {
+            font-size: 0.95rem;
+            color: #5E4637;
+            margin-bottom: 18px;
+            flex: 1;
+        }
+
+        /* ================= 探索館雙模式切換列 ================= */
+        .learn-mode-switch {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .mode-pill-btn {
+            background: #FFFFFF;
+            color: var(--ink-outline);
+            border: 3px solid var(--ink-outline);
+            padding: 9px 22px;
+            border-radius: 99px;
+            font-size: 1rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: var(--sticker-shadow-sm);
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mode-pill-btn:hover {
+            transform: translateY(-2px);
+            background: #FFF9D6;
+        }
+
+        .mode-pill-btn.active {
+            background: var(--sun-yellow);
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: var(--sticker-shadow);
+        }
+
+        .learn-subview {
+            display: none;
+            animation: popIn 0.3s ease;
+        }
+
+        .learn-subview.active {
+            display: block;
+        }
+
+        /* ================= 模式一：互動大樹探索區 ================= */
+        .tree-stage-wrapper {
+            background: var(--card-white);
+            border-radius: 30px;
+            padding: 24px 20px 30px;
+            border: 4px solid var(--ink-outline);
+            box-shadow: var(--sticker-shadow-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tree-prompt-text {
+            font-family: "ZCOOL KuaiLe", "Noto Sans TC", sans-serif;
+            font-size: 1.75rem;
+            color: var(--ink-outline);
+            text-align: center;
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+        }
+
+        .interactive-tree-stage {
+            width: 100%;
+            max-width: 680px;
+            min-height: 460px;
+            height: 64vh;
+            max-height: 580px;
+            border-radius: 26px;
+            border: 4px solid var(--ink-outline);
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(180deg, #DCF4FF 0%, #F4FCE8 64%, #D9B382 64%, #B5835A 100%);
+            box-shadow: inset 0 4px 12px rgba(58, 36, 22, 0.08);
+            user-select: none;
+        }
+
+        #hero-tree-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .tree-part {
+            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.45s ease;
+            transform-origin: center;
+        }
+
+        .clickable-zone {
+            cursor: pointer;
+        }
+
+        .clickable-zone:hover {
+            filter: brightness(1.06) drop-shadow(0 0 8px rgba(255, 217, 61, 0.7));
+        }
+
+        .dimmed {
+            opacity: 0.22 !important;
+        }
+
+        .highlighted {
+            opacity: 1 !important;
+            filter: drop-shadow(0 0 12px rgba(255, 107, 107, 0.65));
+        }
+
+        .indicator-layer {
+            opacity: 0;
+            transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+
+        .indicator-layer.visible {
+            opacity: 1;
+        }
+
+        .char-morph-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            transform: scale(0.86);
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: rgba(255, 253, 245, 0.86);
+            backdrop-filter: blur(2px);
+        }
+
+        .char-morph-overlay.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .morphed-kanji-box {
+            width: 210px;
+            height: 210px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .morphed-info-card {
+            background: #FFFFFF;
+            border: 3px solid var(--ink-outline);
+            border-radius: 20px;
+            padding: 14px 22px;
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
+            box-shadow: var(--sticker-shadow);
+        }
+
+        .morphed-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .morphed-char-text {
+            font-family: "Noto Serif TC", serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--ink-outline);
+        }
+
+        .morphed-badge {
+            background: var(--grass-green);
+            border: 2px solid var(--ink-outline);
+            border-radius: 99px;
+            padding: 2px 12px;
+            font-size: 0.85rem;
+            font-weight: 900;
+        }
+
+        .morphed-desc {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #4E3728;
+            line-height: 1.55;
+        }
+
+        .tree-controls-bar {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* ================= 模式二：字卡 + 雲端與自訂造詞造句 ================= */
+        .char-nav {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .char-tab {
+            font-family: "Noto Serif TC", serif;
+            font-size: 1.8rem;
+            width: 66px;
+            height: 66px;
+            border-radius: 20px;
+            border: 3px solid var(--ink-outline);
+            background: #FFFFFF;
+            color: var(--ink-outline);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: var(--sticker-shadow-sm);
+            position: relative;
+        }
+
+        .char-tab:hover {
+            transform: translateY(-3px) rotate(3deg);
+            background: #FFF9D6;
+        }
+
+        .char-tab.active {
+            background: var(--sun-yellow);
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: var(--sticker-shadow);
+        }
+
+        .char-tab.is-supplement {
+            border-style: dashed;
+            background: #F4F8FF;
+        }
+
+        .char-tab.is-supplement.active {
+            background: #CBEFFF;
+            border-style: solid;
+        }
+
+        .supplement-mini-tag {
+            position: absolute;
+            top: -10px;
+            right: -8px;
+            background: var(--berry-red);
+            color: #FFFFFF;
+            font-family: "Noto Sans TC", sans-serif;
+            font-size: 0.68rem;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 99px;
+            border: 2px solid var(--ink-outline);
+        }
+
+        .supplement-banner {
+            background: #E8F6FF;
+            border: 3px dashed var(--sky-deep);
+            border-radius: 18px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 900;
+            color: var(--ink-outline);
+        }
+
+        .supplement-pill {
+            background: var(--sky-deep);
+            color: #FFFFFF;
+            padding: 3px 12px;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            border: 2px solid var(--ink-outline);
+            flex-shrink: 0;
+        }
+
+        .char-detail-card {
+            background: var(--card-white);
+            border-radius: 28px;
+            padding: 28px;
+            border: 4px solid var(--ink-outline);
+            box-shadow: var(--sticker-shadow-lg);
+        }
+
+        .char-display-box {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            background: #FFFDF2;
+            padding: 24px;
+            border-radius: 22px;
+            margin-bottom: 22px;
+            border: 3px dashed var(--wood-caramel);
+            flex-wrap: wrap;
+        }
+
+        .tian-ge-box {
+            width: 176px;
+            height: 176px;
+            background-color: #FFFFFF;
+            border: 4px solid var(--berry-red);
+            border-radius: 22px;
+            padding: 14px;
+            position: relative;
+            box-shadow: var(--sticker-shadow-sm);
+            margin: 0 auto;
+            background-image:
+                linear-gradient(to right, transparent 49%, rgba(255, 107, 107, 0.3) 49%, rgba(255, 107, 107, 0.3) 51%, transparent 51%),
+                linear-gradient(to bottom, transparent 49%, rgba(255, 107, 107, 0.3) 49%, rgba(255, 107, 107, 0.3) 51%, transparent 51%);
+        }
+
+        .char-info-meta {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .char-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--grass-green);
+            color: var(--ink-outline);
+            padding: 4px 14px;
+            border-radius: 99px;
+            font-weight: 900;
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+            border: 2px solid var(--ink-outline);
+        }
+
+        .audio-btn {
+            background: var(--sky-blue);
+            border: 3px solid var(--ink-outline);
+            color: var(--ink-outline);
+            padding: 8px 18px;
+            border-radius: 99px;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            box-shadow: var(--sticker-shadow-sm);
+            transition: all 0.15s;
+        }
+
+        .audio-btn:hover {
+            transform: translateY(-2px);
+            background: #B3E5FC;
+        }
+
+        .comparison-box {
+            background: #FFF6CC;
+            border: 3px solid var(--ink-outline);
+            padding: 16px 20px;
+            border-radius: 18px;
+            margin: 18px 0;
+            font-size: 1rem;
+            box-shadow: var(--sticker-shadow-sm);
+        }
+
+        /* 造詞與造句練習專區 */
+        .word-studio-panel {
+            background: #F6F2FF;
+            border: 3px solid var(--ink-outline);
+            border-radius: 22px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: var(--sticker-shadow-sm);
+        }
+
+        .word-studio-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed #B8A6E8;
+        }
+
+        .studio-title-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 900;
+            font-size: 1.08rem;
+            color: var(--ink-outline);
+        }
+
+        .sync-status-pill {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 99px;
+            background: #E8F8EC;
+            border: 2px solid var(--ink-outline);
+            color: var(--grass-dark);
+        }
+
+        .switch-set-btn {
+            background: var(--sun-yellow);
+            color: var(--ink-outline);
+            border: 3px solid var(--ink-outline);
+            padding: 7px 16px;
+            border-radius: 99px;
+            font-weight: 900;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: var(--sticker-shadow-sm);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .switch-set-btn:hover {
+            transform: translateY(-2px);
+            background: #FFE566;
+        }
+
+        .vocab-list {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .vocab-item {
+            background: #E8F8EC;
+            color: var(--ink-outline);
+            font-weight: 900;
+            padding: 6px 16px;
+            border-radius: 14px;
+            border: 2.5px solid var(--ink-outline);
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 2px 0 var(--ink-outline);
+            transition: transform 0.15s;
+        }
+
+        .vocab-item:hover {
+            transform: translateY(-2px);
+            background: #CFF5D6;
+        }
+
+        .sentence-list-box {
+            margin-top: 16px;
+            background: #FFFFFF;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 2.5px solid var(--ink-outline);
+        }
+
+        .sentence-item {
+            padding: 8px 0;
+            border-bottom: 1.5px dashed #E0D8F0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sentence-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .author-tag {
+            font-size: 0.78rem;
+            font-weight: 900;
+            background: #FFF3D1;
+            border: 1.5px solid var(--ink-outline);
+            border-radius: 8px;
+            padding: 1px 8px;
+            margin-left: 6px;
+            white-space: nowrap;
+        }
+
+        .mini-speak-btn {
+            background: var(--sky-blue);
+            border: 2px solid var(--ink-outline);
+            border-radius: 99px;
+            padding: 4px 12px;
+            font-size: 0.82rem;
+            font-weight: 900;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .mini-speak-btn:hover {
+            background: #B3E5FC;
+        }
+
+        /* 學生／老師自訂造詞造句表單 */
+        .custom-create-box {
+            margin-top: 16px;
+            background: #FFFDF5;
+            border: 2.5px dashed var(--wood-caramel);
+            border-radius: 16px;
+            padding: 14px 16px;
+        }
+
+        .custom-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .custom-input {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 12px;
+            border: 2.5px solid var(--ink-outline);
+            font-family: "Noto Sans TC", sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            background: #FFFFFF;
+        }
+
+        .custom-input.full-span {
+            grid-column: 1 / -1;
+        }
+
+        /* ================= 遊戲區域通用結構 ================= */
+        .game-container {
+            background: var(--card-white);
+            border-radius: 28px;
+            padding: 28px;
+            border: 4px solid var(--ink-outline);
+            box-shadow: var(--sticker-shadow-lg);
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px dashed var(--wood-caramel);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .game-title {
+            font-family: "ZCOOL KuaiLe", "Noto Sans TC", sans-serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--ink-outline);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .game-score-board {
+            display: flex;
+            gap: 10px;
+            font-weight: 900;
+            font-size: 0.95rem;
+            align-items: center;
+        }
+
+        .pill-stat {
+            background: #FFF9D6;
+            padding: 6px 14px;
+            border-radius: 99px;
+            border: 2px solid var(--ink-outline);
+        }
+
+        .timer-badge {
+            background: var(--berry-red);
+            color: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: 99px;
+            border: 2px solid var(--ink-outline);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .back-home-row {
+            margin-top: 26px;
+            padding-top: 18px;
+            border-top: 2px dashed #E6D8C3;
+            text-align: center;
+        }
+
+        /* ================= 第一關：漢字眼力大考驗 ================= */
+        .quiz-card {
+            text-align: center;
+        }
+
+        .quiz-question-box {
+            font-size: 1.22rem;
+            font-weight: 900;
+            color: var(--ink-outline);
+            margin-bottom: 22px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .quiz-char-large {
+            font-family: "Noto Serif TC", serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: var(--wood-dark);
+            background: #FFF9D6;
+            min-width: 170px;
+            padding: 0 24px;
+            height: 132px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 26px;
+            border-radius: 24px;
+            border: 4px solid var(--ink-outline);
+            box-shadow: var(--sticker-shadow);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .opt-btn {
+            font-family: "Noto Serif TC", serif;
+            background: #FFFFFF;
+            border: 3px solid var(--ink-outline);
+            padding: 14px 8px;
+            border-radius: 18px;
+            font-size: 1.85rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            color: var(--ink-outline);
+            box-shadow: var(--sticker-shadow-sm);
+        }
+
+        .opt-btn:hover {
+            background: var(--sun-yellow);
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .opt-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 var(--ink-outline);
+        }
+
+        /* ================= 第二關：加一筆造字大師 ================= */
+        .drag-workspace {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .clean-char-canvas {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            background: #FFFDF5;
+            border: 4px solid var(--ink-outline);
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: var(--sticker-shadow);
+            transition: transform 0.15s;
+        }
+
+        .clean-char-canvas:hover {
+            background: #FFFBEF;
+        }
+
+        .stroke-palette {
+            display: flex;
+            gap: 12px;
+            background: #FFF9D6;
+            padding: 16px 20px;
+            border-radius: 20px;
+            border: 3px solid var(--ink-outline);
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: var(--sticker-shadow-sm);
+        }
+
+        .draggable-stroke {
+            background: #FFFFFF;
+            color: var(--ink-outline);
+            padding: 10px 18px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 900;
+            border: 3px solid var(--ink-outline);
+            box-shadow: var(--sticker-shadow-sm);
+            user-select: none;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .draggable-stroke.selected-stroke {
+            background: var(--grass-green);
+            transform: translateY(-2px) scale(1.06);
+        }
+
+        /* ================= 第三關：漢字醫生找錯字 ================= */
+        .clinic-card {
+            background: #F4FBFF;
+            border: 3px solid var(--ink-outline);
+            border-radius: 22px;
+            padding: 24px;
+            max-width: 620px;
+            margin: 0 auto;
+            box-shadow: var(--sticker-shadow-sm);
+        }
+
+        .clinic-word-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .clinic-item {
+            background: #FFFFFF;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 3px solid var(--ink-outline);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.4rem;
+            box-shadow: 0 3px 0 rgba(58, 36, 22, 0.12);
+        }
+
+        .word-char {
+            font-family: "Noto Serif TC", serif;
+            font-weight: 900;
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 10px;
+            transition: all 0.15s;
+            display: inline-block;
+            border: 2px dashed transparent;
+        }
+
+        .word-char:hover {
+            background: var(--sun-yellow);
+            border-color: var(--ink-outline);
+        }
+
+        .word-char.marked-wrong {
+            background: var(--grass-green);
+            border: 2px solid var(--ink-outline);
+        }
+
+        .medicine-picker {
+            background: #FFF9D6;
+            border: 3px solid var(--ink-outline);
+            border-radius: 18px;
+            padding: 16px;
+            margin-top: 14px;
+            text-align: center;
+            display: none;
+            box-shadow: var(--sticker-shadow-sm);
+            animation: popIn 0.2s ease;
+        }
+
+        .medicine-picker.active {
+            display: block;
+        }
+
+        .med-char-btns {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .med-btn {
+            font-family: "Noto Serif TC", serif;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            border: 3px solid var(--ink-outline);
+            background: #FFFFFF;
+            font-size: 1.45rem;
+            font-weight: 900;
+            cursor: pointer;
+            color: var(--ink-outline);
+            box-shadow: var(--sticker-shadow-sm);
+        }
+
+        .med-btn:hover {
+            background: var(--grass-green);
+            transform: translateY(-2px);
+        }
+
+        /* ================= 第四關：木字家族配對王 ================= */
+        .difficulty-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .diff-btn {
+            background: #FFFFFF;
+            color: var(--ink-outline);
+            border: 3px solid var(--ink-outline);
+            padding: 7px 16px;
+            border-radius: 99px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: var(--sticker-shadow-sm);
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .diff-btn.active, .diff-btn:hover {
+            background: var(--sun-yellow);
+            transform: translateY(-2px);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            max-width: 660px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            height: 102px;
+            background: var(--wood-caramel);
+            border: 3px solid var(--ink-outline);
+            border-radius: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.15rem;
+            font-weight: 900;
+            transform-style: preserve-3d;
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: var(--sticker-shadow);
+            position: relative;
+        }
+
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+            background: #FFFFFF;
+            color: var(--ink-outline);
+        }
+
+        .memory-card.matched {
+            background: #C9F7D0;
+            color: var(--ink-outline);
+            cursor: default;
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 10px;
+            text-align: center;
+            line-height: 1.35;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* ================= 第五關：漢字偵探猜猜看 ================= */
+        .detective-box {
+            background: #FFF9D6;
+            border: 3px solid var(--ink-outline);
+            border-radius: 22px;
+            padding: 24px;
+            max-width: 640px;
+            margin: 0 auto;
+            box-shadow: var(--sticker-shadow-sm);
+        }
+
+        .clue-paper {
+            background: #FFFFFF;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 3px solid var(--ink-outline);
+            box-shadow: var(--sticker-shadow-sm);
+            margin-bottom: 12px;
+            opacity: 0;
+            transform: translateX(-12px);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-weight: 700;
+        }
+
+        .clue-paper.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ================= 榮譽徽章與小博士證書彈窗 ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(58, 36, 22, 0.6);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: popIn 0.25s ease;
+        }
+
+        .modal-content {
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 28px 24px;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            border: 4px solid var(--ink-outline);
+            box-shadow: var(--sticker-shadow-lg);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-title {
+            font-family: "ZCOOL KuaiLe", "Noto Sans TC", sans-serif;
+            font-size: 1.85rem;
+            color: var(--ink-outline);
+            margin-bottom: 14px;
+        }
+
+        .mini-badges-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 14px 0;
+        }
+
+        .stage-medal-item {
+            background: #F4EFE6;
+            border: 2.5px solid var(--ink-outline);
+            border-radius: 14px;
+            padding: 8px 4px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            opacity: 0.45;
+            transition: all 0.2s;
+        }
+
+        .stage-medal-item.earned {
+            background: #FFF3B0;
+            opacity: 1;
+            box-shadow: 0 3px 0 var(--ink-outline);
+        }
+
+        .certificate-card {
+            background: linear-gradient(180deg, #FFFDF5 0%, #FFF6D6 100%);
+            border: 4px double var(--ink-outline);
+            border-radius: 20px;
+            padding: 18px 16px;
+            margin: 14px 0;
+            box-shadow: var(--sticker-shadow-sm);
+            display: none;
+        }
+
+        .certificate-card.unlocked {
+            display: block;
+            animation: popIn 0.35s ease;
+        }
+
+        .cert-name-input {
+            border: none;
+            border-bottom: 3px solid var(--ink-outline);
+            background: transparent;
+            font-family: "Noto Serif TC", serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            text-align: center;
+            width: 150px;
+            color: var(--berry-dark);
+            padding: 2px 6px;
+            outline: none;
+        }
+
+        .badge-unlocked {
+            margin: 6px auto;
+            width: 78px;
+            height: 78px;
+            animation: wiggle 1.2s infinite alternate ease-in-out;
+        }
+
+        @keyframes wiggle {
+            from { transform: rotate(-6deg) scale(1); }
+            to { transform: rotate(6deg) scale(1.08); }
+        }
+
+        /* ================= 響應式微調 ================= */
+        @media (max-width: 640px) {
+            header { padding: 10px 14px; }
+            .logo-title { font-size: 1.15rem; }
+            .nav-btn span.btn-text { display: none; }
+            .hero-title { font-size: 1.65rem; }
+            .interactive-tree-stage { height: 56vh; min-height: 400px; }
+            .tree-prompt-text { font-size: 1.4rem; }
+            .morphed-kanji-box { width: 170px; height: 170px; }
+            .quiz-options { grid-template-columns: repeat(2, 1fr); }
+            .card-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+            .memory-card { height: 86px; font-size: 1rem; }
+            .mini-badges-row { grid-template-columns: repeat(3, 1fr); }
+            .custom-form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部導航列 -->
+    <header>
+        <div class="logo-area" onclick="showPage('home-section')">
+            <div class="logo-icon">
+                <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="26" y="38" width="12" height="18" rx="4" fill="#8D5524" stroke="#3A2416" stroke-width="4"/>
+                    <circle cx="32" cy="26" r="18" fill="#FFF9D6" stroke="#3A2416" stroke-width="4"/>
+                </svg>
+            </div>
+            <div class="logo-title">木字家族大冒險</div>
+        </div>
+        <div class="nav-stats">
+            <div class="star-badge">
+                <svg class="inline-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <polygon points="12,2 15.1,8.3 22,9.3 17,14.1 18.2,21 12,17.8 5.8,21 7,14.1 2,9.3 8.9,8.3" fill="#FFD93D" stroke="#3A2416" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <span id="user-stars">0</span>
+            </div>
+            <button class="nav-btn" onclick="openLearnPage('tree')">
+                <svg class="inline-svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5z" fill="#FFF9D6" stroke="#3A2416" stroke-width="2.2"/>
+                    <line x1="8" y1="8" x2="15" y2="8" stroke="#3A2416" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span class="btn-text">漢字繪本館</span>
+            </button>
+            <button class="nav-btn secondary" onclick="openRecordModal()">
+                <svg class="inline-svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 4h10v6a5 5 0 0 1-10 0V4z" fill="#FFD93D" stroke="#3A2416" stroke-width="2.2"/>
+                    <path d="M12 15v4M8 20h8" stroke="#3A2416" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <span class="btn-text">榮譽徽章</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main>
+        <!-- 1. 首頁區塊 -->
+        <section id="home-section" class="page-section active">
+            <div class="hero-card">
+                <div class="mascot-row">
+                    <svg width="64" height="64" viewBox="0 0 100 100" aria-hidden="true">
+                        <rect x="40" y="62" width="20" height="28" rx="6" fill="#C88A4B" stroke="#3A2416" stroke-width="5"/>
+                        <circle cx="50" cy="44" r="32" fill="#6BCB77" stroke="#3A2416" stroke-width="5"/>
+                        <circle cx="30" cy="52" r="18" fill="#6BCB77" stroke="#3A2416" stroke-width="5"/>
+                        <circle cx="70" cy="52" r="18" fill="#6BCB77" stroke="#3A2416" stroke-width="5"/>
+                        <circle cx="42" cy="44" r="3.5" fill="#3A2416"/>
+                        <circle cx="58" cy="44" r="3.5" fill="#3A2416"/>
+                        <path d="M 45 52 Q 50 58 55 52" fill="none" stroke="#3A2416" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="34" cy="49" r="4" fill="#FF8E8E"/>
+                        <circle cx="66" cy="49" r="4" fill="#FF8E8E"/>
+                    </svg>
+                    <div class="mascot-bubble">嗨！我是森林小精靈「木木」，一起來認識木字家族的四位成員吧！</div>
+                </div>
+
+                <h1 class="hero-title">木字家族的奇妙漢字森林</h1>
+
+                <div class="hero-chars-preview">
+                    <div class="mini-char-chip">木</div>
+                    <div class="mini-char-chip">本</div>
+                    <div class="mini-char-chip">末</div>
+                    <div class="mini-char-chip">朱</div>
+                </div>
+
+                <p class="hero-desc">
+                    這四位長得很像的漢字兄弟，秘密就藏在樹木的不同部位與筆畫裡！快來探索互動大樹、翻閱字卡故事，或挑戰五大闖關遊戲吧！
+                </p>
+
+                <div class="hero-actions">
+                    <button class="btn-large btn-primary" onclick="openLearnPage('tree')">探索互動大樹</button>
+                    <button class="btn-large btn-sky" onclick="openLearnPage('cards')">漢字繪本字卡</button>
+                    <button class="btn-large btn-secondary" onclick="scrollToStages()">進入森林闖關</button>
+                </div>
+            </div>
+
+            <!-- 探險進度條 -->
+            <div class="progress-overview">
+                <div style="font-weight: 900; font-size: 1.05rem;">
+                    森林探險進度：<span id="stage-progress-text" style="color: var(--grass-dark);">0 / 5 關</span>
+                </div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" id="stage-progress-bar"></div>
+                </div>
+            </div>
+
+            <h2 class="section-heading">
+                <svg class="inline-svg" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" fill="#FF6B6B" stroke="#3A2416" stroke-width="2.5"/>
+                    <circle cx="12" cy="12" r="4" fill="#FFF9D6" stroke="#3A2416" stroke-width="2"/>
+                </svg>
+                森林探險關卡地圖
+            </h2>
+            <div class="stage-grid" id="stage-grid-list"></div>
+        </section>
+
+        <!-- 2. 漢字學習探索區 -->
+        <section id="learn-section" class="page-section">
+            <div class="learn-mode-switch">
+                <button class="mode-pill-btn active" id="btn-mode-tree" onclick="switchLearnSubView('tree')">
+                    <svg class="inline-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="10" y="14" width="4" height="7" rx="1.5" fill="#8D5524" stroke="#3A2416" stroke-width="2"/>
+                        <circle cx="12" cy="10" r="7" fill="#6BCB77" stroke="#3A2416" stroke-width="2"/>
+                    </svg>
+                    互動大樹探索
+                </button>
+                <button class="mode-pill-btn" id="btn-mode-cards" onclick="switchLearnSubView('cards')">
+                    <svg class="inline-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="4" y="4" width="16" height="16" rx="4" fill="#FFF9D6" stroke="#3A2416" stroke-width="2"/>
+                        <line x1="12" y1="4" x2="12" y2="20" stroke="#FF6B6B" stroke-width="1.5"/>
+                        <line x1="4" y1="12" x2="20" y2="12" stroke="#FF6B6B" stroke-width="1.5"/>
+                    </svg>
+                    漢字繪本字卡
+                </button>
+            </div>
+
+            <!-- 子模式 A：互動大樹探索 -->
+            <div id="subview-tree" class="learn-subview active">
+                <div class="tree-stage-wrapper">
+                    <h2 class="tree-prompt-text">看看這棵大樹！你發現了什麼？</h2>
+
+                    <div class="interactive-tree-stage" id="tree-stage-box">
+                        <svg id="hero-tree-svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
+                            <defs>
+                                <linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#C89666"/>
+                                    <stop offset="100%" stop-color="#8C583A"/>
+                                </linearGradient>
+                                <linearGradient id="canopyGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#7EE08A"/>
+                                    <stop offset="100%" stop-color="#4BAE5A"/>
+                                </linearGradient>
+                            </defs>
+
+                            <g id="tree-bg-decor" class="tree-part" opacity="0.7">
+                                <path d="M 70 85 Q 85 65 110 75 Q 130 60 150 80 Q 165 85 155 100 L 65 100 Q 55 90 70 85 Z" fill="#FFFFFF"/>
+                                <path d="M 440 65 Q 455 45 480 55 Q 500 40 520 60 Q 535 65 525 80 L 435 80 Q 425 70 440 65 Z" fill="#FFFFFF"/>
+                            </g>
+
+                            <g id="tree-soil-layer" class="tree-part">
+                                <rect x="0" y="325" width="600" height="175" fill="url(#soilGrad)"/>
+                                <circle cx="95" cy="375" r="7" fill="#734429" opacity="0.55"/>
+                                <circle cx="150" cy="440" r="10" fill="#734429" opacity="0.45"/>
+                                <circle cx="470" cy="390" r="8" fill="#734429" opacity="0.55"/>
+                                <circle cx="520" cy="450" r="12" fill="#734429" opacity="0.4"/>
+                                <path d="M 35 415 Q 90 408 135 420" fill="none" stroke="#734429" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                                <path d="M 430 435 Q 490 425 560 440" fill="none" stroke="#734429" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                                <rect x="0" y="317" width="600" height="14" fill="#6BCB77" stroke="#3A2416" stroke-width="3.5"/>
+                            </g>
+
+                            <!-- 1. 地下樹根區域（點擊觸發「本」） -->
+                            <g id="part-roots" class="tree-part clickable-zone" onclick="triggerTreeExplore('本')">
+                                <rect x="150" y="325" width="300" height="160" fill="transparent"/>
+                                <path d="M 300 325 L 300 455" fill="none" stroke="#8D5524" stroke-width="20" stroke-linecap="round"/>
+                                <path d="M 294 335 Q 245 385 185 435" fill="none" stroke="#8D5524" stroke-width="16" stroke-linecap="round"/>
+                                <path d="M 306 335 Q 355 385 415 435" fill="none" stroke="#8D5524" stroke-width="16" stroke-linecap="round"/>
+                                <path d="M 255 375 Q 225 415 215 452" fill="none" stroke="#8D5524" stroke-width="10" stroke-linecap="round"/>
+                                <path d="M 345 375 Q 375 415 385 452" fill="none" stroke="#8D5524" stroke-width="10" stroke-linecap="round"/>
+                                <path d="M 300 325 L 300 455 M 294 335 Q 245 385 185 435 M 306 335 Q 355 385 415 435" fill="none" stroke="#3A2416" stroke-width="3.5" stroke-linecap="round" opacity="0.35"/>
+
+                                <g id="ind-ben" class="indicator-layer">
+                                    <line x1="215" y1="395" x2="385" y2="395" stroke="#FF4D4D" stroke-width="14" stroke-linecap="round"/>
+                                    <line x1="215" y1="395" x2="385" y2="395" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                                </g>
+                            </g>
+
+                            <!-- 2. 樹冠與樹梢區域（點擊觸發「末」） -->
+                            <g id="part-canopy" class="tree-part clickable-zone" onclick="triggerTreeExplore('末')">
+                                <circle cx="300" cy="122" r="88" fill="url(#canopyGrad)" stroke="#3A2416" stroke-width="4.5"/>
+                                <circle cx="205" cy="162" r="68" fill="url(#canopyGrad)" stroke="#3A2416" stroke-width="4.5"/>
+                                <circle cx="395" cy="162" r="68" fill="url(#canopyGrad)" stroke="#3A2416" stroke-width="4.5"/>
+                                <circle cx="245" cy="195" r="56" fill="#5CC46B"/>
+                                <circle cx="355" cy="195" r="56" fill="#5CC46B"/>
+                                <circle cx="300" cy="155" r="78" fill="#6BCB77"/>
+                                <path d="M 285 68 Q 300 45 315 68" fill="none" stroke="#3A2416" stroke-width="4" stroke-linecap="round"/>
+                                <ellipse cx="278" cy="64" rx="10" ry="6" transform="rotate(-25 278 64)" fill="#A3F0AC" stroke="#3A2416" stroke-width="2.5"/>
+                                <ellipse cx="322" cy="64" rx="10" ry="6" transform="rotate(25 322 64)" fill="#A3F0AC" stroke="#3A2416" stroke-width="2.5"/>
+
+                                <g id="ind-mo" class="indicator-layer">
+                                    <line x1="185" y1="78" x2="415" y2="78" stroke="#FF4D4D" stroke-width="14" stroke-linecap="round"/>
+                                    <line x1="185" y1="78" x2="415" y2="78" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                                </g>
+                            </g>
+
+                            <!-- 3. 樹幹與分枝區域（點擊樹幹中央觸發「朱」） -->
+                            <g id="part-trunk" class="tree-part clickable-zone" onclick="triggerTreeExplore('朱')">
+                                <path d="M 278 325 L 282 165 L 318 165 L 322 325 Z" fill="#A66A38" stroke="#3A2416" stroke-width="4.5" stroke-linejoin="round"/>
+                                <path d="M 286 215 Q 235 190 195 162" fill="none" stroke="#8D5524" stroke-width="18" stroke-linecap="round"/>
+                                <path d="M 314 215 Q 365 190 405 162" fill="none" stroke="#8D5524" stroke-width="18" stroke-linecap="round"/>
+                                <line x1="294" y1="275" x2="294" y2="305" stroke="#3A2416" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+                                <line x1="308" y1="245" x2="308" y2="270" stroke="#3A2416" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+
+                                <g id="ind-zhu" class="indicator-layer">
+                                    <ellipse cx="300" cy="242" rx="22" ry="30" fill="#F7E3C6" stroke="#3A2416" stroke-width="4"/>
+                                    <ellipse cx="300" cy="242" rx="11" ry="16" fill="#FF4D4D" stroke="#3A2416" stroke-width="2.5"/>
+                                    <circle cx="300" cy="242" r="4" fill="#FFF9D6"/>
+                                </g>
+                            </g>
+                        </svg>
+
+                        <div class="char-morph-overlay" id="char-morph-overlay">
+                            <div class="morphed-kanji-box" id="morphed-kanji-svg"></div>
+                            <div class="morphed-info-card">
+                                <div class="morphed-title-row">
+                                    <span class="morphed-char-text" id="morphed-char-title">木 (mù)</span>
+                                    <span class="morphed-badge" id="morphed-char-type">象形字</span>
+                                </div>
+                                <p class="morphed-desc" id="morphed-char-desc"></p>
+                                <button class="audio-btn" id="morphed-audio-btn">
+                                    <svg class="inline-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                        <polygon points="4,9 9,9 14,5 14,19 9,15 4,15" fill="#FFD93D" stroke="#3A2416" stroke-width="2" stroke-linejoin="round"/>
+                                        <path d="M17 8a5 5 0 0 1 0 8" fill="none" stroke="#3A2416" stroke-width="2.2" stroke-linecap="round"/>
+                                    </svg>
+                                    聽發音與詞語
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tree-controls-bar">
+                        <button class="btn-large btn-primary" onclick="triggerTreeExplore('木')">看看整棵樹</button>
+                        <button class="btn-large btn-ghost" id="reset-tree-btn" style="display: none;" onclick="resetInteractiveTree()">回到大樹觀察</button>
+                        <button class="btn-large btn-secondary" onclick="showPage('home-section')">返回探險地圖</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 子模式 B：字卡（含「未」補充教材＋自訂與試算表同步造詞造句） -->
+            <div id="subview-cards" class="learn-subview">
+                <h2 class="section-heading" style="justify-content: center;">漢字家族繪本探索館</h2>
+                <div class="char-nav" id="char-tabs"></div>
+                <div id="char-detail-container"></div>
+                <div style="text-align: center; margin-top: 26px;">
+                    <button class="btn-large btn-secondary" onclick="showPage('home-section')">返回探險地圖</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 第一關：漢字眼力大考驗 -->
+        <section id="stage1-section" class="page-section">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="game-title">第一關：漢字眼力大考驗</div>
+                    <div class="game-score-board">
+                        <div class="pill-stat">題數 <span id="s1-progress">1/6</span></div>
+                        <div class="timer-badge">倒數 <span id="s1-timer">15</span>s</div>
+                    </div>
+                </div>
+                <div class="quiz-card">
+                    <div class="quiz-question-box" id="s1-q-text">請觀察題目提示，選出正確的漢字！</div>
+                    <div class="quiz-char-large" id="s1-char-display">？</div>
+                    <div class="quiz-options" id="s1-options-box"></div>
+                </div>
+                <div class="back-home-row">
+                    <button class="nav-btn secondary" onclick="showPage('home-section')">返回探險地圖</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 第二關：加一筆造字大師 -->
+        <section id="stage2-section" class="page-section">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="game-title">第二關：加一筆造字大師</div>
+                    <div class="game-score-board">
+                        <div class="pill-stat">目標字：<span id="s2-target-name" class="serif-char" style="color:var(--berry-dark); font-size: 1.4rem; font-weight: 900;">本</span></div>
+                    </div>
+                </div>
+                <p style="text-align: center; font-weight: 700; color: #5E4637; margin-bottom: 18px;">
+                    先點選下方的魔法筆畫，再直接點擊（或拖曳）到「木」字正確的位置上：
+                </p>
+                <div class="drag-workspace">
+                    <div class="clean-char-canvas" id="s2-canvas">
+                        <svg id="s2-svg-board" viewBox="0 0 200 200" width="220" height="220">
+                            <line x1="42" y1="78" x2="158" y2="78" stroke="#8D5524" stroke-width="14" stroke-linecap="round"/>
+                            <line x1="100" y1="24" x2="100" y2="176" stroke="#8D5524" stroke-width="14" stroke-linecap="round"/>
+                            <path d="M 100 78 Q 56 125 34 152" fill="none" stroke="#8D5524" stroke-width="14" stroke-linecap="round"/>
+                            <path d="M 100 78 Q 144 125 166 152" fill="none" stroke="#8D5524" stroke-width="14" stroke-linecap="round"/>
+                            <g id="s2-placed-layer"></g>
+                        </svg>
+                    </div>
+
+                    <div class="stroke-palette" id="s2-palette">
+                        <div class="draggable-stroke" draggable="true" data-stroke="short-horiz">
+                            <svg width="24" height="10" viewBox="0 0 24 10" aria-hidden="true"><line x1="4" y1="5" x2="20" y2="5" stroke="#3A2416" stroke-width="4" stroke-linecap="round"/></svg>
+                            短橫畫
+                        </div>
+                        <div class="draggable-stroke" draggable="true" data-stroke="long-horiz">
+                            <svg width="34" height="10" viewBox="0 0 34 10" aria-hidden="true"><line x1="2" y1="5" x2="32" y2="5" stroke="#3A2416" stroke-width="4" stroke-linecap="round"/></svg>
+                            長橫畫
+                        </div>
+                        <div class="draggable-stroke" draggable="true" data-stroke="left-slash">
+                            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><line x1="15" y1="4" x2="5" y2="16" stroke="#3A2416" stroke-width="4" stroke-linecap="round"/></svg>
+                            一撇
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; margin-top: 6px; flex-wrap: wrap; justify-content: center;">
+                        <button class="btn-large btn-primary" onclick="checkStage2()">造字完成！</button>
+                        <button class="btn-large btn-ghost" onclick="resetStage2Zone()">清除重放</button>
+                    </div>
+                </div>
+                <div class="back-home-row">
+                    <button class="nav-btn secondary" onclick="showPage('home-section')">返回探險地圖</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 第三關：漢字醫生找錯字 -->
+        <section id="stage3-section" class="page-section">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="game-title">第三關：漢字醫生找錯字</div>
+                    <div class="game-score-board">
+                        <div class="pill-stat">病歷單 <span id="s3-case-num">1/3</span></div>
+                    </div>
+                </div>
+                <div class="clinic-card">
+                    <h3 style="text-align: center; font-size: 1.3rem;">森林醫院詞語病歷單</h3>
+                    <p style="text-align: center; font-size: 0.95rem; font-weight: 700; color: #5E4637; margin-top: 4px;">
+                        找出詞語中生病寫錯的字，點一下打開急救藥箱換上正確漢字：
+                    </p>
+                    <div class="clinic-word-list" id="s3-word-container"></div>
+
+                    <div class="medicine-picker" id="s3-med-picker">
+                        <div style="font-weight: 900;">
+                            藥箱處方：把「<span id="s3-selected-char" style="color: var(--berry-dark);"></span>」治療成：
+                        </div>
+                        <div class="med-char-btns">
+                            <button class="med-btn" onclick="applyMedChar('木')">木</button>
+                            <button class="med-btn" onclick="applyMedChar('本')">本</button>
+                            <button class="med-btn" onclick="applyMedChar('末')">末</button>
+                            <button class="med-btn" onclick="applyMedChar('朱')">朱</button>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 22px;">
+                        <button class="btn-large btn-primary" onclick="submitClinicDiagnosis()">開藥治療完成！</button>
+                    </div>
+                </div>
+                <div class="back-home-row">
+                    <button class="nav-btn secondary" onclick="showPage('home-section')">返回探險地圖</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 第四關：木字家族配對王 -->
+        <section id="stage4-section" class="page-section">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="game-title">第四關：木字家族配對王</div>
+                    <div class="game-score-board">
+                        <div class="pill-stat">配對 <span id="s4-matched-count">0</span>/6</div>
+                        <div class="pill-stat">翻牌 <span id="s4-flip-count">0</span> 次</div>
+                    </div>
+                </div>
+                <div class="difficulty-tabs" id="s4-diff-tabs">
+                    <button class="diff-btn active" onclick="initStage4('easy', this)">初級（字形－提示）</button>
+                    <button class="diff-btn" onclick="initStage4('medium', this)">中級（字形－字義）</button>
+                    <button class="diff-btn" onclick="initStage4('hard', this)">高級（字形－詞語）</button>
+                </div>
+                <div class="card-grid" id="s4-card-grid"></div>
+                <div class="back-home-row">
+                    <button class="nav-btn secondary" onclick="showPage('home-section')">返回探險地圖</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. 第五關：漢字偵探猜猜看 -->
+        <section id="stage5-section" class="page-section">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="game-title">第五關：漢字偵探猜猜看</div>
+                    <div class="game-score-board">
+                        <div class="pill-stat">案件 <span id="s5-case-progress">1/3</span></div>
+                    </div>
+                </div>
+                <div class="detective-box">
+                    <h3 style="margin-bottom: 14px;">森林偵探線索筆記本</h3>
+                    <div id="s5-clues-container"></div>
+                    <div style="margin-top: 22px;">
+                        <div style="font-weight: 900; margin-bottom: 12px; text-align: center;">
+                            根據線索，神秘的漢字嫌疑人是誰呢？
+                        </div>
+                        <div class="quiz-options" id="s5-suspect-options"></div>
+                    </div>
+                </div>
+                <div class="back-home-row">
+                    <button class="nav-btn secondary" onclick="showPage('home-section')">返回探險地圖</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 結果與提示彈窗 -->
+    <div class="modal-overlay" id="app-modal">
+        <div class="modal-content">
+            <h2 class="modal-title" id="modal-title">闖關成功！</h2>
+            <div id="modal-body" style="font-weight: 700; line-height: 1.7;"></div>
+            <div style="margin-top: 24px; display: flex; justify-content: center;">
+                <button class="btn-large btn-primary" onclick="closeModal()">繼續冒險</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 學習紀錄與成就彈窗 -->
+    <div class="modal-overlay" id="record-modal">
+        <div class="modal-content">
+            <h2 class="modal-title">森林探險榮譽徽章</h2>
+            <div id="badge-display-area" style="margin: 8px 0;">
+                <div class="badge-unlocked" id="doctor-badge">
+                    <svg viewBox="0 0 100 100" width="78" height="78" aria-hidden="true">
+                        <polygon points="50,18 92,38 50,58 8,38" fill="#4DA8DA" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/>
+                        <path d="M 24 46 V 68 Q 50 82 76 68 V 46" fill="#FFD93D" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/>
+                        <line x1="86" y1="40" x2="86" y2="70" stroke="#FF6B6B" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="86" cy="72" r="4" fill="#FF6B6B" stroke="#3A2416" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3 id="doctor-title-text" style="color: var(--grass-dark);">漢字小博士（尚未解鎖）</h3>
+                <p style="font-size: 0.88rem; font-weight: 700; color: #6E5341; margin-top: 4px;">集滿下方五枚關卡徽章，即可解鎖「漢字小博士榮譽證書」！</p>
+            </div>
+
+            <div class="mini-badges-row" id="stage-medals-wall">
+                <div class="stage-medal-item" id="medal-0">第一關<br>眼力達人</div>
+                <div class="stage-medal-item" id="medal-1">第二關<br>造字大師</div>
+                <div class="stage-medal-item" id="medal-2">第三關<br>漢字醫生</div>
+                <div class="stage-medal-item" id="medal-3">第四關<br>記憶之王</div>
+                <div class="stage-medal-item" id="medal-4">第五關<br>森林偵探</div>
+            </div>
+
+            <div class="certificate-card" id="doctor-certificate">
+                <div style="font-family: 'ZCOOL KuaiLe', sans-serif; font-size: 1.35rem; color: var(--berry-dark); margin-bottom: 6px;">
+                    木字家族森林・榮譽證書
+                </div>
+                <p style="font-size: 0.95rem; font-weight: 700; line-height: 1.8;">
+                    茲證明 <input type="text" id="cert-student-name" class="cert-name-input" placeholder="輸入你的名字" onchange="saveStudentName()"> 同學<br>
+                    順利通過木字家族全部五大挑戰，<br>
+                    特頒發「<strong>漢字小博士</strong>」最高榮譽！
+                </p>
+            </div>
+
+            <div style="text-align: left; background: #FFF9D6; border: 3px solid var(--ink-outline); padding: 14px 18px; border-radius: 18px; margin: 14px 0; display: flex; flex-direction: column; gap: 6px; font-weight: 700;">
+                <div>蒐集總星星：<strong id="rec-stars">0</strong> 顆</div>
+                <div>答題正確數：<strong id="rec-correct">0</strong> 題</div>
+                <div>答題正確率：<strong id="rec-accuracy">0%</strong></div>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 12px;">
+                <button class="btn-large" style="background: var(--berry-red); color: #FFF;" onclick="resetAllProgress()">重新開始</button>
+                <button class="btn-large btn-primary" onclick="closeRecordModal()">關閉</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ================= 0. Google 試算表 Apps Script 串接設定 ================= */
+        // 將你在 Google Apps Script 部署取得的「網頁應用程式網址」貼在下方雙引號內：
+        const GOOGLE_SHEET_API_URL = "";
+
+        let cloudSheetSets = { '木': [], '本': [], '末': [], '朱': [], '未': [] };
+        let localCustomSets = JSON.parse(localStorage.getItem('wood_custom_word_sets') || '{"木":[],"本":[],"末":[],"朱":[],"未":[]}');
+        let isSheetConnected = false;
+
+        async function fetchFromGoogleSheet() {
+            if (!GOOGLE_SHEET_API_URL || !GOOGLE_SHEET_API_URL.startsWith('http')) return;
+            try {
+                const res = await fetch(GOOGLE_SHEET_API_URL);
+                const rows = await res.json();
+                if (Array.isArray(rows)) {
+                    cloudSheetSets = { '木': [], '本': [], '末': [], '朱': [], '未': [] };
+                    rows.forEach(item => {
+                        if (cloudSheetSets[item.char]) {
+                            cloudSheetSets[item.char].push({
+                                words: item.words && item.words.length ? item.words : [item.char],
+                                sentences: item.sentence ? [item.sentence] : [],
+                                author: item.author || '雲端試算表'
+                            });
+                        }
+                    });
+                    isSheetConnected = true;
+                    if (document.getElementById('subview-cards').classList.contains('active')) {
+                        renderLearnArea(currentCardChar);
+                    }
+                }
+            } catch (err) {
+                console.warn('雲端試算表讀取失敗，改用本機詞庫：', err);
+            }
+        }
+
+        async function addCustomWordAndSentence(charKey) {
+            const wordInput = document.getElementById('custom-words-input');
+            const sentInput = document.getElementById('custom-sentence-input');
+            const authorInput = document.getElementById('custom-author-input');
+
+            const rawWords = wordInput.value.trim();
+            const rawSentence = sentInput.value.trim();
+            const authorName = authorInput.value.trim() || '小小造句家';
+
+            if (!rawWords && !rawSentence) {
+                showModal('請輸入內容喔', '<p>請至少輸入一個「造詞」或一句「造句」，再按下新增按鈕！</p>');
+                return;
+            }
+
+            const wordArray = rawWords ? rawWords.split(/[,，、\s]+/).filter(Boolean) : [charKey];
+            const newEntry = {
+                words: wordArray,
+                sentences: rawSentence ? [rawSentence] : [],
+                author: authorName
+            };
+
+            // 1. 立即存入瀏覽器本機並切換顯示
+            if (!localCustomSets[charKey]) localCustomSets[charKey] = [];
+            localCustomSets[charKey].push(newEntry);
+            localStorage.setItem('wood_custom_word_sets', JSON.stringify(localCustomSets));
+
+            const totalSetsCount = getAllSetsForChar(charKey).length;
+            currentSetIndexMap[charKey] = totalSetsCount - 1;
+
+            addStars(5);
+            playSound('correct');
+            renderLearnArea(charKey);
+
+            // 2. 若已設定 Google 試算表網址，同步寫入雲端試算表
+            if (GOOGLE_SHEET_API_URL && GOOGLE_SHEET_API_URL.startsWith('http')) {
+                try {
+                    await fetch(GOOGLE_SHEET_API_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            char: charKey,
+                            words: wordArray.join(','),
+                            sentence: rawSentence,
+                            author: authorName
+                        })
+                    });
+                } catch (e) {
+                    console.warn('同步寫入試算表失敗', e);
+                }
+            }
+
+            showModal('新增成功！星星 +5 顆', `<p>你的造詞與造句已經加入「<strong>${charKey}</strong>」字卡中囉！</p>`);
+        }
+
+        /* ================= 1. 互動大樹資料庫 ================= */
+        const TREE_DATABASE = {
+            '木': {
+                char: '木',
+                pinyin: 'mù',
+                type: '象形字',
+                meaning: '描繪整棵樹木的形態，上方是伸展的枝幹，中間是樹幹，下方是深入地底的樹根。常見詞語：樹木、木頭、積木。',
+                words: ['樹木', '木頭', '木材', '積木'],
+                svgSVG: `<svg viewBox="0 0 120 120" width="100%" height="100%">
+                    <line x1="22" y1="45" x2="98" y2="45" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="60" y1="16" x2="60" y2="104" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 45 Q 32 76 18 95" fill="none" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 45 Q 88 76 102 95" fill="none" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                </svg>`
+            },
+            '本': {
+                char: '本',
+                pinyin: 'běn',
+                type: '指事字',
+                meaning: '在「木」字的樹根位置加上一條紅色指示符號，表示樹木的根本與根源。常見詞語：根本、書本、原本。',
+                words: ['根本', '書本', '本領', '原本'],
+                svgSVG: `<svg viewBox="0 0 120 120" width="100%" height="100%">
+                    <line x1="22" y1="44" x2="98" y2="44" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="60" y1="16" x2="60" y2="104" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 44 Q 32 75 18 94" fill="none" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 44 Q 88 75 102 94" fill="none" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="34" y1="84" x2="86" y2="84" stroke="#FF4D4D" stroke-width="12" stroke-linecap="round"/>
+                </svg>`
+            },
+            '末': {
+                char: '末',
+                pinyin: 'mò',
+                type: '指事字',
+                meaning: '在「木」字的樹梢頂端加上一條長橫指示符號，表示樹枝末端與最後（上長下短）。常見詞語：末端、週末、期末。',
+                words: ['末端', '週末', '期末', '始末'],
+                svgSVG: `<svg viewBox="0 0 120 120" width="100%" height="100%">
+                    <line x1="16" y1="26" x2="104" y2="26" stroke="#FF4D4D" stroke-width="12" stroke-linecap="round"/>
+                    <line x1="34" y1="48" x2="86" y2="48" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="60" y1="12" x2="60" y2="104" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 48 Q 32 76 18 95" fill="none" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 48 Q 88 76 102 95" fill="none" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                </svg>`
+            },
+            '朱': {
+                char: '朱',
+                pinyin: 'zhū',
+                type: '指事字（赤心木）',
+                meaning: '《說文解字》釋「朱」為赤心木，古字在木幹中央加點標示紅色樹心；演變至今成為現代楷書「朱」字。常見詞語：朱紅、朱砂。',
+                words: ['朱紅', '朱紅色', '朱砂'],
+                svgSVG: `<svg viewBox="0 0 120 120" width="100%" height="100%">
+                    <path d="M 43 16 L 24 42" stroke="#3A2416" stroke-width="10" stroke-linecap="round"/>
+                    <line x1="35" y1="31" x2="88" y2="31" stroke="#3A2416" stroke-width="10" stroke-linecap="round"/>
+                    <line x1="18" y1="53" x2="102" y2="53" stroke="#3A2416" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="60" y1="12" x2="60" y2="106" stroke="#3A2416" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 53 Q 33 80 18 98" fill="none" stroke="#3A2416" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 53 Q 87 80 102 98" fill="none" stroke="#3A2416" stroke-width="11" stroke-linecap="round"/>
+                </svg>`
+            }
+        };
+
+        /* ================= 2. 字卡資料庫（含「未」字補充教材標記） ================= */
+        const CARD_CHAR_DATABASE = {
+            '木': {
+                char: '木',
+                pinyin: 'mù',
+                type: '象形字',
+                isSupplement: false,
+                meaning: '畫出整棵小樹的樣子，上面有樹枝樹葉、中間是樹幹、下面有伸進泥土的樹根。',
+                comparison: '「木」是木字家族的大家長！其他成員都是在「木」身上加上特別的筆畫或演變出來的。',
+                wordSets: [
+                    {
+                        words: ['樹木', '木頭', '木材', '積木'],
+                        sentences: [
+                            '公園裡有一棵高大的樹木，夏天時大家都在樹下乘涼。',
+                            '弟弟最喜歡在客廳的地墊上，用彩色積木蓋一座大城堡。'
+                        ],
+                        author: '預設例句'
+                    },
+                    {
+                        words: ['木屋', '木瓜', '木馬', '木橋'],
+                        sentences: [
+                            '我們沿著森林步道散步，走過一座小巧又堅固的木橋。',
+                            '遊樂園裡的旋轉木馬閃閃發光，伴隨著輕快的音樂轉動。'
+                        ],
+                        author: '預設例句'
+                    }
+                ],
+                svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
+                    <ellipse cx="50" cy="84" rx="28" ry="6" fill="#D7B899"/>
+                    <line x1="20" y1="36" x2="80" y2="36" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <line x1="50" y1="16" x2="50" y2="84" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M 50 36 Q 25 60 16 74" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M 50 36 Q 75 60 84 74" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <circle cx="24" cy="26" r="6" fill="#6BCB77" stroke="#3A2416" stroke-width="2.5"/>
+                    <circle cx="76" cy="26" r="6" fill="#6BCB77" stroke="#3A2416" stroke-width="2.5"/>
+                </svg>`
+            },
+            '本': {
+                char: '本',
+                pinyin: 'běn',
+                type: '指事字',
+                isSupplement: false,
+                meaning: '在「木」字最下面的樹根位置加上一橫記號，代表樹木的根本、根源。',
+                comparison: '跟「末」剛好相反：「本」的記號在下面樹根，「末」的記號在上面樹梢！',
+                wordSets: [
+                    {
+                        words: ['根本', '書本', '本領', '原本'],
+                        sentences: [
+                            '我們做事情要有始有終，不能忘記根本。',
+                            '小貓咪在樹林裡練習爬樹，很快就學會了看家本領。'
+                        ],
+                        author: '預設例句'
+                    },
+                    {
+                        words: ['筆記本', '繪本', '本來', '本地'],
+                        sentences: [
+                            '我把今天學到的漢字，整整齊齊地寫在筆記本裡。',
+                            '睡前媽媽都會唸一本有趣的繪本故事給我聽。'
+                        ],
+                        author: '預設例句'
+                    }
+                ],
+                svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
+                    <line x1="20" y1="35" x2="80" y2="35" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <line x1="50" y1="15" x2="50" y2="85" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M 50 35 Q 25 60 15 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M 50 35 Q 75 60 85 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <line x1="28" y1="70" x2="72" y2="70" stroke="#FF6B6B" stroke-width="11" stroke-linecap="round"/>
+                </svg>`
+            },
+            '末': {
+                char: '末',
+                pinyin: 'mò',
+                type: '指事字',
+                isSupplement: false,
+                meaning: '在「木」字最頂端的樹梢加上長長的橫畫記號，表示樹枝末端、最後。',
+                comparison: '「末」字上方橫畫特別長（上長下短），象徵樹梢已經長高長出頭了！',
+                wordSets: [
+                    {
+                        words: ['末端', '週末', '期末', '始末'],
+                        sentences: [
+                            '到了週末，爸爸媽媽帶我們一起去郊外踏青。',
+                            '毛毛蟲慢慢爬到樹枝的末端，準備找地方結繭。'
+                        ],
+                        author: '預設例句'
+                    },
+                    {
+                        words: ['月末', '年末', '粉末', '末班車'],
+                        sentences: [
+                            '每到年末的時候，全家人就會一起大掃除迎接新年。',
+                            '畫粉筆畫時，黑板溝槽裡會留下細細的白色粉末。'
+                        ],
+                        author: '預設例句'
+                    }
+                ],
+                svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
+                    <line x1="14" y1="20" x2="86" y2="20" stroke="#FF6B6B" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="30" y1="39" x2="70" y2="39" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <line x1="50" y1="10" x2="50" y2="85" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M 50 39 Q 25 60 15 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M 50 39 Q 75 60 85 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                </svg>`
+            },
+            '朱': {
+                char: '朱',
+                pinyin: 'zhū',
+                type: '指事字（赤心木）',
+                isSupplement: false,
+                meaning: '《說文解字》釋「朱」為赤心木，古字在木幹中央標記紅色木心，演變至今成為現代楷書「朱」，引申為赤紅色。',
+                comparison: '「朱」代表亮麗的赤紅色，現代楷書上方帶有左撇與兩橫，注意與古文字赤心木造字原理的演變關係。',
+                wordSets: [
+                    {
+                        words: ['朱紅', '朱紅色', '朱砂', '朱門'],
+                        sentences: [
+                            '古代宮殿的大門常常塗上濃厚的朱紅色，看起來非常雄偉。',
+                            '書法老師用朱砂墨汁，在我的習字本上畫了好幾個大紅圈。'
+                        ],
+                        author: '預設例句'
+                    },
+                    {
+                        words: ['朱雀', '朱筆', '近朱者赤', '朱顏'],
+                        sentences: [
+                            '老師拿起朱筆批改作業，仔細地幫大家訂正錯別字。',
+                            '成語「近朱者赤」告訴我們，要多向品行優良的朋友學習。'
+                        ],
+                        author: '預設例句'
+                    }
+                ],
+                svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
+                    <path d="M 36 12 L 18 35" stroke="#FF6B6B" stroke-width="10" stroke-linecap="round"/>
+                    <line x1="28" y1="24" x2="72" y2="24" stroke="#8D5524" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="15" y1="42" x2="85" y2="42" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <line x1="50" y1="10" x2="50" y2="86" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M 50 42 Q 25 64 15 78" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M 50 42 Q 75 64 85 78" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                </svg>`
+            },
+            '未': {
+                char: '未',
+                pinyin: 'wèi',
+                type: '指事字（補充）',
+                isSupplement: true,
+                supplementNote: '做到一半發現這個字不用做，但捨不得刪所以留著當補充教材',
+                meaning: '像小樹的新芽剛長出來、枝葉還沒長茂盛的樣子，引申為「尚未、未來」。',
+                comparison: '超級比一比：未字「上短下長」（小新芽短短的，還沒長大）；末字「上長下短」！',
+                wordSets: [
+                    {
+                        words: ['未來', '尚未', '未必', '未成年'],
+                        sentences: [
+                            '我們要好好努力學習，為美好的未來做好準備。',
+                            '天空雖然烏雲密布，但未必會馬上下起大雨。'
+                        ],
+                        author: '預設例句'
+                    },
+                    {
+                        words: ['未知', '未免', '從未', '未完'],
+                        sentences: [
+                            '宇宙裡還有許多未知的奧秘，等著小小科學家去發現。',
+                            '這本冒險小說寫得太精采了，最後寫著「未完待續」。'
+                        ],
+                        author: '預設例句'
+                    }
+                ],
+                svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
+                    <line x1="30" y1="20" x2="70" y2="20" stroke="#FF6B6B" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="14" y1="39" x2="86" y2="39" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <line x1="50" y1="10" x2="50" y2="85" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M 50 39 Q 25 60 15 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M 50 39 Q 75 60 85 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                </svg>`
+            }
+        };
+
+        /* ================= 3. 探索館模式切換與互動大樹動畫 ================= */
+        let treeAnimTimer = null;
+        let currentCardChar = '木';
+        let currentSetIndexMap = { '木': 0, '本': 0, '末': 0, '朱': 0, '未': 0 };
+
+        function getAllSetsForChar(charKey) {
+            const baseSets = CARD_CHAR_DATABASE[charKey].wordSets || [];
+            const sheetSets = cloudSheetSets[charKey] || [];
+            const customSets = localCustomSets[charKey] || [];
+            return [...baseSets, ...sheetSets, ...customSets];
+        }
+
+        function openLearnPage(subMode = 'tree') {
+            showPage('learn-section');
+            switchLearnSubView(subMode);
+        }
+
+        function switchLearnSubView(subMode) {
+            document.getElementById('btn-mode-tree').classList.toggle('active', subMode === 'tree');
+            document.getElementById('btn-mode-cards').classList.toggle('active', subMode === 'cards');
+            document.getElementById('subview-tree').classList.toggle('active', subMode === 'tree');
+            document.getElementById('subview-cards').classList.toggle('active', subMode === 'cards');
+
+            if (subMode === 'tree') {
+                resetInteractiveTree();
+            } else {
+                renderLearnArea(currentCardChar);
+            }
+        }
+
+        function resetInteractiveTree() {
+            clearTimeout(treeAnimTimer);
+            const parts = ['part-roots', 'part-canopy', 'part-trunk', 'tree-soil-layer', 'tree-bg-decor'];
+            parts.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.remove('dimmed', 'highlighted');
+                    el.style.transform = '';
+                }
+            });
+
+            ['ind-ben', 'ind-mo', 'ind-zhu'].forEach(id => {
+                document.getElementById(id)?.classList.remove('visible');
+            });
+
+            document.getElementById('char-morph-overlay')?.classList.remove('active');
+            document.getElementById('reset-tree-btn').style.display = 'none';
+        }
+
+        function triggerTreeExplore(charKey) {
+            resetInteractiveTree();
+            const roots = document.getElementById('part-roots');
+            const canopy = document.getElementById('part-canopy');
+            const trunk = document.getElementById('part-trunk');
+            const soil = document.getElementById('tree-soil-layer');
+            const bg = document.getElementById('tree-bg-decor');
+
+            if (charKey === '木') {
+                canopy.classList.add('dimmed');
+                bg.classList.add('dimmed');
+                trunk.classList.add('highlighted');
+                roots.classList.add('highlighted');
+            } else if (charKey === '本') {
+                canopy.classList.add('dimmed');
+                trunk.classList.add('dimmed');
+                bg.classList.add('dimmed');
+                roots.classList.add('highlighted');
+                document.getElementById('ind-ben').classList.add('visible');
+            } else if (charKey === '末') {
+                roots.classList.add('dimmed');
+                trunk.classList.add('dimmed');
+                soil.classList.add('dimmed');
+                bg.classList.add('dimmed');
+                canopy.classList.add('highlighted');
+                document.getElementById('ind-mo').classList.add('visible');
+            } else if (charKey === '朱') {
+                canopy.classList.add('dimmed');
+                roots.classList.add('dimmed');
+                soil.classList.add('dimmed');
+                bg.classList.add('dimmed');
+                trunk.classList.add('highlighted');
+                document.getElementById('ind-zhu').classList.add('visible');
+            }
+
+            playSound('correct');
+
+            treeAnimTimer = setTimeout(() => {
+                const data = TREE_DATABASE[charKey];
+                document.getElementById('morphed-kanji-svg').innerHTML = data.svgSVG;
+                document.getElementById('morphed-char-title').innerText = `${data.char} (${data.pinyin})`;
+                document.getElementById('morphed-char-type').innerText = data.type;
+                document.getElementById('morphed-char-desc').innerText = data.meaning;
+                document.getElementById('morphed-audio-btn').onclick = () => speakText(`${data.char}，${data.words.join('，')}`);
+
+                document.getElementById('char-morph-overlay').classList.add('active');
+                document.getElementById('reset-tree-btn').style.display = 'inline-flex';
+            }, 950);
+        }
+
+        /* ================= 造詞與造句渲染與切換邏輯 ================= */
+        function renderLearnArea(selectedChar) {
+            currentCardChar = selectedChar;
+            const tabs = document.getElementById('char-tabs');
+            tabs.innerHTML = Object.keys(CARD_CHAR_DATABASE).map(c => {
+                const isSup = CARD_CHAR_DATABASE[c].isSupplement;
+                return `
+                    <div class="char-tab ${c === selectedChar ? 'active' : ''} ${isSup ? 'is-supplement' : ''}" onclick="renderLearnArea('${c}')">
+                        ${isSup ? '<span class="supplement-mini-tag">補充</span>' : ''}
+                        ${c}
+                    </div>
+                `;
+            }).join('');
+
+            const data = CARD_CHAR_DATABASE[selectedChar];
+            const allSets = getAllSetsForChar(selectedChar);
+            const setIdx = currentSetIndexMap[selectedChar] % allSets.length;
+            const activeSet = allSets[setIdx];
+
+            const supplementBannerHTML = data.isSupplement ? `
+                <div class="supplement-banner">
+                    <span class="supplement-pill">補充內容</span>
+                    <span>${data.supplementNote}</span>
+                </div>
+            ` : '';
+
+            const syncBadgeText = isSheetConnected ? '雲端試算表已連線' : '本機與內建詞庫';
+
+            const detailBox = document.getElementById('char-detail-container');
+            detailBox.innerHTML = `
+                <div class="char-detail-card">
+                    ${supplementBannerHTML}
+                    <div class="char-display-box">
+                        <div class="tian-ge-box">
+                            ${data.svgSVG}
+                        </div>
+                        <div class="char-info-meta">
+                            <div class="char-tag">${data.type}</div>
+                            <h2 style="font-size: 2.5rem; margin-bottom: 6px;">
+                                <span class="serif-char">${data.char}</span> <span style="font-size: 1.25rem; color: #6E5341;">(${data.pinyin})</span>
+                            </h2>
+                            <div style="font-size: 1.05rem; margin-bottom: 10px;"><strong>字義小故事：</strong>${data.meaning}</div>
+                            <button class="audio-btn" onclick="speakText('${data.char}，${activeSet.words.join('，')}')">
+                                <svg class="inline-svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                    <polygon points="4,9 9,9 14,5 14,19 9,15 4,15" fill="#FFD93D" stroke="#3A2416" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M17 8a5 5 0 0 1 0 8" fill="none" stroke="#3A2416" stroke-width="2.2" stroke-linecap="round"/>
+                                </svg>
+                                點擊聽發音
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="comparison-box">
+                        <strong>筆畫與字形小秘密：</strong><br>
+                        ${data.comparison}
+                    </div>
+
+                    <!-- 造詞與造句練習面板 -->
+                    <div class="word-studio-panel">
+                        <div class="word-studio-header">
+                            <div class="studio-title-badge">
+                                <svg class="inline-svg" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                                    <polygon points="12,2 14.5,9.5 22,12 14.5,14.5 12,22 9.5,14.5 2,12 9.5,9.5" fill="#FFD93D" stroke="#3A2416" stroke-width="2" stroke-linejoin="round"/>
+                                </svg>
+                                造詞與造句練習（第 ${setIdx + 1}/${allSets.length} 組）
+                                <span class="sync-status-pill">${syncBadgeText}</span>
+                            </div>
+                            <button class="switch-set-btn" onclick="switchWordSet('${selectedChar}')">
+                                換一批詞語與造句
+                            </button>
+                        </div>
+
+                        <div>
+                            <strong style="font-size: 0.95rem;">常見生活詞語（點擊詞語可聽發音）：</strong>
+                            <div class="vocab-list">
+                                ${activeSet.words.map(w => `<span class="vocab-item" onclick="speakText('${w}')">${w}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <div class="sentence-list-box">
+                            <strong style="font-size: 0.95rem; display: block; margin-bottom: 6px;">造句範例：</strong>
+                            ${activeSet.sentences.length ? activeSet.sentences.map(s => `
+                                <div class="sentence-item">
+                                    <span style="font-weight: 500;">${s}<span class="author-tag">${activeSet.author || '預設例句'}</span></span>
+                                    <button class="mini-speak-btn" onclick="speakText('${s.replace(/'/g, '')}')">朗讀</button>
+                                </div>
+                            `).join('') : '<div style="color:#777; font-size:0.9rem;">此組僅新增造詞，尚無造句。</div>'}
+                        </div>
+
+                        <!-- 我也要來造詞造句（自動同步到試算表與本機） -->
+                        <div class="custom-create-box">
+                            <div style="font-weight: 900; font-size: 0.98rem; color: var(--wood-dark);">
+                                我也要幫「${selectedChar}」造詞與造句（新增可獲得 +5 顆星星）：
+                            </div>
+                            <div class="custom-form-grid">
+                                <input type="text" id="custom-words-input" class="custom-input" placeholder="輸入詞語（多個用逗號隔開）">
+                                <input type="text" id="custom-author-input" class="custom-input" placeholder="輸入你的名字（選填）" value="${state.studentName}">
+                                <input type="text" id="custom-sentence-input" class="custom-input full-span" placeholder="試著用「${selectedChar}」寫一句完整的生活造句吧！">
+                            </div>
+                            <div style="text-align: right; margin-top: 10px;">
+                                <button class="nav-btn" onclick="addCustomWordAndSentence('${selectedChar}')">加入字卡並賺星星</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function switchWordSet(charKey) {
+            const total = getAllSetsForChar(charKey).length;
+            currentSetIndexMap[charKey] = (currentSetIndexMap[charKey] + 1) % total;
+            playSound('correct');
+            renderLearnArea(charKey);
+        }
+
+        /* ================= 4. 狀態管理與音效 ================= */
+        let state = {
+            stars: parseInt(localStorage.getItem('wood_stars') || '0'),
+            completedStages: JSON.parse(localStorage.getItem('wood_stages') || '[false,false,false,false,false]'),
+            totalAnswered: parseInt(localStorage.getItem('wood_total_ans') || '0'),
+            totalCorrect: parseInt(localStorage.getItem('wood_total_cor') || '0'),
+            studentName: localStorage.getItem('wood_student_name') || ''
+        };
+
+        const STAGES = [
+            { id: 1, title: '漢字眼力大考驗', desc: '限時搶答！睜大眼睛，找出長得很像的漢字兄弟！' },
+            { id: 2, title: '加一筆造字大師', desc: '動手放置筆畫，體驗古人如何在木字上加筆畫造字！' },
+            { id: 3, title: '漢字醫生找錯字', desc: '當個森林小醫生，幫生病寫錯的詞語開藥治療！' },
+            { id: 4, title: '木字家族配對王', desc: '翻牌記憶大考驗，把漢字和它的意思配成對！' },
+            { id: 5, title: '漢字偵探猜猜看', desc: '跟著偵探線索一步步推理，找出神秘漢字嫌疑人！' }
+        ];
+
+        function playSound(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'correct') {
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.25, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.4);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, ctx.currentTime);
+                    osc.frequency.setValueAtTime(164.81, ctx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.25, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.35);
+                } else if (type === 'win') {
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+                    osc.frequency.setValueAtTime(1046.50, ctx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.35, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.6);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.6);
+                }
+            } catch(e) {}
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-TW';
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function saveStats() {
+            localStorage.setItem('wood_stars', state.stars);
+            localStorage.setItem('wood_total_ans', state.totalAnswered);
+            localStorage.setItem('wood_total_cor', state.totalCorrect);
+            document.getElementById('user-stars').innerText = state.stars;
+        }
+
+        function saveStudentName() {
+            const nameInput = document.getElementById('cert-student-name');
+            if (nameInput) {
+                state.studentName = nameInput.value.trim();
+                localStorage.setItem('wood_student_name', state.studentName);
+            }
+        }
+
+        function addStars(num) {
+            state.stars += num;
+            saveStats();
+        }
+
+        function updateProgressUI() {
+            const doneCount = state.completedStages.filter(Boolean).length;
+            document.getElementById('stage-progress-text').innerText = `${doneCount} / 5 關`;
+            document.getElementById('stage-progress-bar').style.width = `${(doneCount / 5) * 100}%`;
+        }
+
+        function markStageComplete(stageIdx) {
+            state.completedStages[stageIdx] = true;
+            localStorage.setItem('wood_stages', JSON.stringify(state.completedStages));
+            renderStageGrid();
+            updateProgressUI();
+            checkDoctorBadge();
+        }
+
+        function checkDoctorBadge() {
+            state.completedStages.forEach((done, idx) => {
+                const medalEl = document.getElementById(`medal-${idx}`);
+                if (medalEl) medalEl.classList.toggle('earned', done);
+            });
+
+            const allDone = state.completedStages.every(Boolean);
+            const badgeEl = document.getElementById('doctor-title-text');
+            const certCard = document.getElementById('doctor-certificate');
+            const nameInput = document.getElementById('cert-student-name');
+
+            if (nameInput) nameInput.value = state.studentName;
+
+            if (allDone) {
+                badgeEl.innerText = "榮譽稱號：漢字小博士（已解鎖！）";
+                badgeEl.style.color = "var(--berry-dark)";
+                if (certCard) certCard.classList.add('unlocked');
+            } else {
+                badgeEl.innerText = "漢字小博士（尚未解鎖）";
+                badgeEl.style.color = "var(--grass-dark)";
+                if (certCard) certCard.classList.remove('unlocked');
+            }
+        }
+
+        let modalNextCallback = null;
+
+        function showPage(pageId) {
+            clearInterval(s1Timer);
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (pageId === 'stage1-section') initStage1();
+            if (pageId === 'stage2-section') initStage2();
+            if (pageId === 'stage3-section') initStage3();
+            if (pageId === 'stage4-section') initStage4('easy');
+            if (pageId === 'stage5-section') initStage5();
+        }
+
+        function scrollToStages() {
+            document.getElementById('stage-grid-list').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderStageGrid() {
+            const container = document.getElementById('stage-grid-list');
+            container.innerHTML = STAGES.map((s, idx) => {
+                const done = state.completedStages[idx];
+                return `
+                <div class="stage-card ${done ? 'completed' : ''}">
+                    <span class="stage-status-tag">${done ? '已過關' : '未挑戰'}</span>
+                    <div>
+                        <div class="stage-header">
+                            <div class="stage-num">${s.id}</div>
+                            <div class="stage-title">${s.title}</div>
+                        </div>
+                        <p class="stage-desc">${s.desc}</p>
+                    </div>
+                    <button class="nav-btn ${done ? 'secondary' : ''}" style="width: 100%; justify-content: center; padding: 10px; font-size: 1rem;" onclick="showPage('stage${s.id}-section')">
+                        ${done ? '再玩一次' : '出發挑戰'}
+                    </button>
+                </div>
+            `}).join('');
+        }
+
+        /* ================= 5. 第一關：漢字眼力大考驗 ================= */
+        let s1Questions = [];
+        let s1Index = 0;
+        let s1Timer = null;
+        let s1TimeLeft = 15;
+        let s1Score = 0;
+
+        const S1_QUESTION_BANK = [
+            { display: '上長下短', q: '請問哪一個漢字上方橫畫【較長】，表示樹枝末端？', ans: '末', exp: '末字的上方橫畫較長（上長下短），表示樹枝末端！' },
+            { display: '木＋下橫', q: '指示符號位於樹木【根部】下方，代表根本的是哪個字？', ans: '本', exp: '本字在木字底部加上指示短橫，代表樹根與根本！' },
+            { display: '赤紅色', q: '《說文解字》釋為赤心木，引申為【赤紅色】的是哪個字？', ans: '朱', exp: '朱字的字義代表赤紅色！' },
+            { display: '象形原型', q: '描繪樹木枝幹與樹根全貌的象形基礎字是哪一個？', ans: '木', exp: '木是象形字，描繪整棵樹木的形態！' },
+            { display: '週＿', q: '詞語「週＿」中，代表一週最後一天的正確漢字是？', ans: '末', exp: '週末指一週的末端，應使用「末」！' },
+            { display: '書＿', q: '詞語「書＿」中，代表書籍的正確漢字是？', ans: '本', exp: '書本應使用「本」！' }
+        ];
+
+        function initStage1() {
+            s1Questions = [...S1_QUESTION_BANK].sort(() => Math.random() - 0.5);
+            s1Index = 0;
+            s1Score = 0;
+            loadS1Question();
+        }
+
+        function loadS1Question() {
+            if (s1Index >= s1Questions.length) {
+                finishStage1();
+                return;
+            }
+            clearInterval(s1Timer);
+            s1TimeLeft = 15;
+            document.getElementById('s1-timer').innerText = s1TimeLeft;
+            document.getElementById('s1-progress').innerText = `${s1Index + 1}/${s1Questions.length}`;
+
+            const current = s1Questions[s1Index];
+            document.getElementById('s1-q-text').innerText = current.q;
+            const displayEl = document.getElementById('s1-char-display');
+            displayEl.innerText = current.display;
+            displayEl.style.fontSize = current.display.length > 2 ? '2rem' : '3.2rem';
+
+            const opts = ['木', '本', '末', '朱'];
+            document.getElementById('s1-options-box').innerHTML = opts.map(o => `
+                <button class="opt-btn" onclick="checkS1Answer('${o}')">${o}</button>
+            `).join('');
+
+            s1Timer = setInterval(() => {
+                s1TimeLeft--;
+                document.getElementById('s1-timer').innerText = s1TimeLeft;
+                if (s1TimeLeft <= 0) {
+                    clearInterval(s1Timer);
+                    checkS1Answer('');
+                }
+            }, 1000);
+        }
+
+        function checkS1Answer(selected) {
+            clearInterval(s1Timer);
+            const current = s1Questions[s1Index];
+            state.totalAnswered++;
+
+            if (selected === current.ans) {
+                playSound('correct');
+                s1Score += 10;
+                state.totalCorrect++;
+                addStars(10);
+                showModal('答對了！太厲害啦！', `<p style="font-size:1.15rem; color:var(--grass-dark);">星星 +10 顆</p><p style="margin-top:8px;">${current.exp}</p>`, loadS1Question);
+            } else {
+                playSound('wrong');
+                saveStats();
+                const title = selected === '' ? '時間到囉！' : '差一點點！';
+                showModal(title, `<p style="color:var(--berry-dark);">正確答案是：${current.ans}</p><p style="margin-top:8px;">${current.exp}</p>`, loadS1Question);
+            }
+            s1Index++;
+        }
+
+        function finishStage1() {
+            markStageComplete(0);
+            playSound('win');
+            showModal('第一關過關啦！', `<p>恭喜完成「漢字眼力大考驗」！</p><p style="margin-top:8px;">本關共獲得：<strong>${s1Score}</strong> 顆星星！</p>`, () => showPage('home-section'));
+        }
+
+        /* ================= 6. 第二關：加一筆造字大師 ================= */
+        let s2Targets = ['本', '末', '朱'];
+        let s2TargetIndex = 0;
+        let s2PlacedData = null;
+        let s2SelectedStroke = null;
+
+        function initStage2() {
+            s2TargetIndex = 0;
+            loadS2Target();
+            setupCleanCanvasInteraction();
+        }
+
+        function loadS2Target() {
+            resetStage2Zone();
+            document.getElementById('s2-target-name').innerText = s2Targets[s2TargetIndex];
+        }
+
+        function resetStage2Zone() {
+            s2PlacedData = null;
+            s2SelectedStroke = null;
+            document.querySelectorAll('.draggable-stroke').forEach(el => el.classList.remove('selected-stroke'));
+            const layer = document.getElementById('s2-placed-layer');
+            if (layer) layer.innerHTML = '';
+        }
+
+        function renderPlacedStrokeOnWood(region, strokeType) {
+            const layer = document.getElementById('s2-placed-layer');
+            let svgMarkup = '';
+
+            if (strokeType === 'left-slash') {
+                if (region === 'top-left' || region === 'top') {
+                    svgMarkup = `
+                        <line x1="66" y1="46" x2="146" y2="46" stroke="#8D5524" stroke-width="12" stroke-linecap="round"/>
+                        <path d="M 74 22 L 42 64" stroke="#FF6B6B" stroke-width="14" stroke-linecap="round"/>
+                    `;
+                } else {
+                    svgMarkup = `<path d="M 74 108 L 42 150" stroke="#FF6B6B" stroke-width="14" stroke-linecap="round"/>`;
+                }
+            } else {
+                const yPosMap = {
+                    'top': 44,
+                    'top-left': 44,
+                    'center': 102,
+                    'bottom': 142
+                };
+                const y = yPosMap[region];
+
+                if (strokeType === 'short-horiz') {
+                    svgMarkup = `<line x1="62" y1="${y}" x2="138" y2="${y}" stroke="#FF6B6B" stroke-width="14" stroke-linecap="round"/>`;
+                } else if (strokeType === 'long-horiz') {
+                    svgMarkup = `<line x1="28" y1="${y}" x2="172" y2="${y}" stroke="#FF6B6B" stroke-width="14" stroke-linecap="round"/>`;
+                }
+            }
+
+            layer.innerHTML = svgMarkup;
+            s2PlacedData = { region, stroke: strokeType };
+        }
+
+        function getRegionFromCoords(canvasEl, clientX, clientY) {
+            const rect = canvasEl.getBoundingClientRect();
+            const ratioX = (clientX - rect.left) / rect.width;
+            const ratioY = (clientY - rect.top) / rect.height;
+
+            if (ratioY < 0.45) {
+                return ratioX < 0.48 ? 'top-left' : 'top';
+            }
+            if (ratioY < 0.62) return 'center';
+            return 'bottom';
+        }
+
+        function setupCleanCanvasInteraction() {
+            const strokes = document.querySelectorAll('.draggable-stroke');
+            const canvas = document.getElementById('s2-canvas');
+
+            strokes.forEach(s => {
+                s.ondragstart = (e) => {
+                    e.dataTransfer.setData('strokeType', s.dataset.stroke);
+                };
+                s.onclick = () => {
+                    strokes.forEach(el => el.classList.remove('selected-stroke'));
+                    s.classList.add('selected-stroke');
+                    s2SelectedStroke = s.dataset.stroke;
+                };
+            });
+
+            canvas.ondragover = (e) => e.preventDefault();
+            canvas.ondrop = (e) => {
+                e.preventDefault();
+                const strokeType = e.dataTransfer.getData('strokeType');
+                if (strokeType) {
+                    const region = getRegionFromCoords(canvas, e.clientX, e.clientY);
+                    renderPlacedStrokeOnWood(region, strokeType);
+                }
+            };
+
+            canvas.onclick = (e) => {
+                if (!s2SelectedStroke) {
+                    showModal('小精靈提示', '<p>請先點選下方的一種筆畫（短橫畫、長橫畫或一撇），再直接點擊「木」字上想要放置的位置！</p>');
+                    return;
+                }
+                const region = getRegionFromCoords(canvas, e.clientX, e.clientY);
+                renderPlacedStrokeOnWood(region, s2SelectedStroke);
+            };
+        }
+
+        function checkStage2() {
+            const target = s2Targets[s2TargetIndex];
+            let isCorrect = false;
+
+            if (s2PlacedData) {
+                if (target === '本' && s2PlacedData.region === 'bottom' && s2PlacedData.stroke === 'short-horiz') isCorrect = true;
+                if (target === '末' && (s2PlacedData.region === 'top' || s2PlacedData.region === 'top-left') && s2PlacedData.stroke === 'long-horiz') isCorrect = true;
+                if (target === '朱' && (s2PlacedData.region === 'top-left' || s2PlacedData.region === 'top') && s2PlacedData.stroke === 'left-slash') isCorrect = true;
+            }
+
+            state.totalAnswered++;
+            if (isCorrect) {
+                playSound('correct');
+                state.totalCorrect++;
+                addStars(10);
+                s2TargetIndex++;
+                if (s2TargetIndex < s2Targets.length) {
+                    showModal('造字成功！', `<p style="font-size:1.2rem; color:var(--grass-dark);">成功變出「${target}」字啦！</p><p style="margin-top:8px;">${CARD_CHAR_DATABASE[target].meaning}</p>`, loadS2Target);
+                } else {
+                    markStageComplete(1);
+                    playSound('win');
+                    showModal('第二關過關啦！', '<p>你已經是厲害的造字小大師了！獲得 30 顆星星！</p>', () => showPage('home-section'));
+                }
+            } else {
+                playSound('wrong');
+                saveStats();
+                showModal('再想一想喔！', `<p>提示：想想看「<strong>${target}</strong>」字需要哪一種筆畫（短橫畫、長橫畫或一撇），又要放在木字的上方、左上方還是下方呢？</p>`);
+            }
+        }
+
+        /* ================= 7. 第三關：漢字醫生找錯字 ================= */
+        const CLINIC_CASES = [
+            {
+                words: [{w:'週本', err:true, correct:'末', idx:1}, {w:'根本', err:false}, {w:'木頭', err:false}, {w:'朱紅', err:false}],
+                exp: '「週本」的「本」寫錯了！「週末」指一週的最後末端，要寫成「末」才對。'
+            },
+            {
+                words: [{w:'根末', err:true, correct:'本', idx:1}, {w:'期末', err:false}, {w:'樹木', err:false}, {w:'朱砂', err:false}],
+                exp: '「根末」的「末」寫錯了！樹根在最下面，應該寫成「根本」。'
+            },
+            {
+                words: [{w:'積末', err:true, correct:'木', idx:1}, {w:'書本', err:false}, {w:'本領', err:false}, {w:'朱紅', err:false}],
+                exp: '「積末」的「末」寫錯了！「積木」是用木頭做的玩具，應該寫成「木」。'
+            }
+        ];
+
+        let s3CaseIndex = 0;
+        let s3CurrentWords = [];
+        let s3ActiveTarget = null;
+
+        function initStage3() {
+            s3CaseIndex = 0;
+            loadS3Case();
+        }
+
+        function loadS3Case() {
+            s3ActiveTarget = null;
+            document.getElementById('s3-med-picker').classList.remove('active');
+            const caseData = CLINIC_CASES[s3CaseIndex];
+            document.getElementById('s3-case-num').innerText = `${s3CaseIndex + 1}/${CLINIC_CASES.length}`;
+            s3CurrentWords = caseData.words.map(item => item.w.split(''));
+
+            const container = document.getElementById('s3-word-container');
+            container.innerHTML = s3CurrentWords.map((chars, itemIdx) => `
+                <div class="clinic-item">
+                    <div>
+                        ${chars.map((c, cIdx) => `
+                            <span class="word-char" id="c-${itemIdx}-${cIdx}" onclick="openMedPicker(${itemIdx}, ${cIdx})">${c}</span>
+                        `).join('')}
+                    </div>
+                    <span style="font-size:0.82rem; font-weight:700; color:#6E5341;">點字治療</span>
+                </div>
+            `).join('');
+        }
+
+        function openMedPicker(itemIdx, cIdx) {
+            s3ActiveTarget = { itemIdx, cIdx };
+            document.getElementById('s3-selected-char').innerText = s3CurrentWords[itemIdx][cIdx];
+            document.getElementById('s3-med-picker').classList.add('active');
+        }
+
+        function applyMedChar(newChar) {
+            if (!s3ActiveTarget) return;
+            const { itemIdx, cIdx } = s3ActiveTarget;
+            s3CurrentWords[itemIdx][cIdx] = newChar;
+            const el = document.getElementById(`c-${itemIdx}-${cIdx}`);
+            el.innerText = newChar;
+            el.classList.add('marked-wrong');
+            document.getElementById('s3-med-picker').classList.remove('active');
+        }
+
+        function submitClinicDiagnosis() {
+            const caseData = CLINIC_CASES[s3CaseIndex];
+            let allFixed = true;
+
+            caseData.words.forEach((item, itemIdx) => {
+                const currentWord = s3CurrentWords[itemIdx].join('');
+                if (item.err) {
+                    const expected = item.w.split('');
+                    expected[item.idx] = item.correct;
+                    if (currentWord !== expected.join('')) allFixed = false;
+                } else {
+                    if (currentWord !== item.w) allFixed = false;
+                }
+            });
+
+            state.totalAnswered++;
+            if (allFixed) {
+                playSound('correct');
+                state.totalCorrect++;
+                addStars(10);
+                s3CaseIndex++;
+                if (s3CaseIndex < CLINIC_CASES.length) {
+                    showModal('治療成功！', `<p style="color:var(--grass-dark); font-size:1.15rem;">詞語恢復健康啦！</p><p style="margin-top:8px;">${caseData.exp}</p>`, loadS3Case);
+                } else {
+                    markStageComplete(2);
+                    playSound('win');
+                    showModal('第三關過關啦！', '<p>謝謝森林小醫生治好所有詞語！獲得 30 顆星星！</p>', () => showPage('home-section'));
+                }
+            } else {
+                playSound('wrong');
+                saveStats();
+                showModal('還有生病的字喔！', '<p>再仔細看看哪一個詞語裡的字寫錯了，點一下那個字打開藥箱換掉它吧！</p>');
+            }
+        }
+
+        /* ================= 8. 第四關：木字家族配對王 ================= */
+        let s4Cards = [];
+        let s4Flipped = [];
+        let s4Matched = 0;
+        let s4Flips = 0;
+
+        const S4_DECKS = {
+            easy: [
+                { a: '木', b: '樹木原型' },
+                { a: '本', b: '樹根加一橫' },
+                { a: '末', b: '樹梢加長橫' },
+                { a: '朱', b: '赤心木紅心' },
+                { a: '象形字', b: '依物體形狀造字' },
+                { a: '指事字', b: '木＋指示符號' }
+            ],
+            medium: [
+                { a: '木', b: '描繪樹木全貌' },
+                { a: '本', b: '樹木的根源' },
+                { a: '末', b: '樹枝末端、最後' },
+                { a: '朱', b: '深赤紅色' },
+                { a: '上長下短', b: '末字的筆畫特徵' },
+                { a: '下方指示', b: '本字的筆畫特徵' }
+            ],
+            hard: [
+                { a: '木', b: '積木、木材' },
+                { a: '本', b: '根本、原本' },
+                { a: '末', b: '週末、期末' },
+                { a: '朱', b: '朱紅、朱砂' },
+                { a: '始末', b: '事情的開頭與結尾' },
+                { a: '書本', b: '裝訂成冊的書籍' }
+            ]
+        };
+
+        function initStage4(mode, btnEl = null) {
+            if (btnEl) {
+                document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+                btnEl.classList.add('active');
+            }
+            s4Matched = 0;
+            s4Flips = 0;
+            s4Flipped = [];
+            document.getElementById('s4-matched-count').innerText = s4Matched;
+            document.getElementById('s4-flip-count').innerText = s4Flips;
+
+            const pairs = S4_DECKS[mode] || S4_DECKS.easy;
+            let deck = [];
+            pairs.forEach((p, idx) => {
+                deck.push({ id: idx, text: p.a });
+                deck.push({ id: idx, text: p.b });
+            });
+            deck.sort(() => Math.random() - 0.5);
+            s4Cards = deck;
+
+            const grid = document.getElementById('s4-card-grid');
+            grid.innerHTML = deck.map((c, idx) => `
+                <div class="memory-card" id="s4-card-${idx}" onclick="flipS4Card(${idx})">
+                    <div class="card-front">
+                        <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+                            <path d="M20 6 C30 6 34 16 28 26 C24 32 16 32 12 26 C6 16 10 6 20 6 Z" fill="#6BCB77" stroke="#3A2416" stroke-width="3"/>
+                            <line x1="20" y1="12" x2="20" y2="35" stroke="#3A2416" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="card-back">${c.text}</div>
+                </div>
+            `).join('');
+        }
+
+        function flipS4Card(idx) {
+            const cardEl = document.getElementById(`s4-card-${idx}`);
+            if (cardEl.classList.contains('flipped') || cardEl.classList.contains('matched') || s4Flipped.length >= 2) return;
+
+            cardEl.classList.add('flipped');
+            s4Flipped.push({ idx, data: s4Cards[idx] });
+
+            if (s4Flipped.length === 2) {
+                s4Flips++;
+                document.getElementById('s4-flip-count').innerText = s4Flips;
+
+                const [first, second] = s4Flipped;
+                if (first.data.id === second.data.id) {
+                    playSound('correct');
+                    document.getElementById(`s4-card-${first.idx}`).classList.add('matched');
+                    document.getElementById(`s4-card-${second.idx}`).classList.add('matched');
+                    s4Flipped = [];
+                    s4Matched++;
+                    document.getElementById('s4-matched-count').innerText = s4Matched;
+
+                    if (s4Matched >= 6) {
+                        markStageComplete(3);
+                        addStars(20);
+                        playSound('win');
+                        showModal('第四關過關啦！', '<p>超級記憶力！全部卡片都配對成功了！獲得 20 顆星星！</p>', () => showPage('home-section'));
+                    }
+                } else {
+                    playSound('wrong');
+                    setTimeout(() => {
+                        document.getElementById(`s4-card-${first.idx}`)?.classList.remove('flipped');
+                        document.getElementById(`s4-card-${second.idx}`)?.classList.remove('flipped');
+                        s4Flipped = [];
+                    }, 850);
+                }
+            }
+        }
+
+        /* ================= 9. 第五關：漢字偵探猜猜看 ================= */
+        const DETECTIVE_CASES = [
+            {
+                target: '末',
+                clues: [
+                    '線索 1：我的指示符號加在「木」字最頂端的樹梢位置。',
+                    '線索 2：我的字形上方橫畫【較長】，表示樹枝已經長到末端。',
+                    '線索 3：我可以組成「週末」、「期末」這兩個常見詞語。'
+                ]
+            },
+            {
+                target: '朱',
+                clues: [
+                    '線索 1：我與傳統文化中的「顏色」密切相關。',
+                    '線索 2：《說文解字》說我是赤心木，古字在木幹中央標記紅色樹心。',
+                    '線索 3：宮殿大門上濃厚的「赤紅色」就是用我來形容。'
+                ]
+            },
+            {
+                target: '本',
+                clues: [
+                    '線索 1：我的意思與「根本」、「根源」有關。',
+                    '線索 2：我的指示短橫加在「木」字最下方的樹根處。',
+                    '線索 3：我們每天上課都會用到的「書＿」就是用我組成的。'
+                ]
+            }
+        ];
+
+        let s5CaseIdx = 0;
+
+        function initStage5() {
+            s5CaseIdx = 0;
+            loadS5Case();
+        }
+
+        function loadS5Case() {
+            const current = DETECTIVE_CASES[s5CaseIdx];
+            document.getElementById('s5-case-progress').innerText = `${s5CaseIdx + 1}/${DETECTIVE_CASES.length}`;
+
+            const clueBox = document.getElementById('s5-clues-container');
+            clueBox.innerHTML = current.clues.map((c, i) => `
+                <div class="clue-paper" id="clue-${i}">${c}</div>
+            `).join('');
+
+            current.clues.forEach((_, i) => {
+                setTimeout(() => {
+                    document.getElementById(`clue-${i}`)?.classList.add('show');
+                }, i * 180);
+            });
+
+            const opts = ['木', '本', '末', '朱'];
+            document.getElementById('s5-suspect-options').innerHTML = opts.map(o => `
+                <button class="opt-btn" onclick="checkS5Answer('${o}')">${o}</button>
+            `).join('');
+        }
+
+        function checkS5Answer(selected) {
+            const current = DETECTIVE_CASES[s5CaseIdx];
+            state.totalAnswered++;
+
+            if (selected === current.target) {
+                playSound('correct');
+                state.totalCorrect++;
+                addStars(10);
+                s5CaseIdx++;
+                if (s5CaseIdx < DETECTIVE_CASES.length) {
+                    showModal('偵探破案啦！', `<p style="color:var(--grass-dark); font-size:1.15rem;">推理完全正確！神秘漢字就是「${current.target}」！</p>`, loadS5Case);
+                } else {
+                    markStageComplete(4);
+                    playSound('win');
+                    showModal('所有案件全部破案！', '<p>太棒了！快點右上角的「榮譽徽章」領取你的專屬榮譽證書吧！</p>', () => showPage('home-section'));
+                }
+            } else {
+                playSound('wrong');
+                saveStats();
+                showModal('猜錯囉！', '<p>再讀一次偵探筆記本上的三條線索，一定能找到答案！</p>');
+            }
+        }
+
+        /* ================= 10. 彈窗與紀錄控制 ================= */
+        function showModal(title, bodyHTML, onClose = null) {
+            document.getElementById('modal-title').innerHTML = title;
+            document.getElementById('modal-body').innerHTML = bodyHTML;
+            modalNextCallback = onClose;
+            document.getElementById('app-modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('app-modal').classList.remove('active');
+            if (typeof modalNextCallback === 'function') {
+                const cb = modalNextCallback;
+                modalNextCallback = null;
+                cb();
+            }
+        }
+
+        function openRecordModal() {
+            document.getElementById('rec-stars').innerText = state.stars;
+            document.getElementById('rec-correct').innerText = state.totalCorrect;
+            const acc = state.totalAnswered > 0 ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+            document.getElementById('rec-accuracy').innerText = `${acc}%`;
+            checkDoctorBadge();
+            document.getElementById('record-modal').classList.add('active');
+        }
+
+        function closeRecordModal() {
+            saveStudentName();
+            document.getElementById('record-modal').classList.remove('active');
+        }
+
+        function resetAllProgress() {
+            if (confirm('確定要清空所有遊戲紀錄與星星數嗎？')) {
+                localStorage.clear();
+                state = { stars: 0, completedStages: [false,false,false,false,false], totalAnswered: 0, totalCorrect: 0, studentName: '' };
+                localCustomSets = { '木': [], '本': [], '末': [], '朱': [], '未': [] };
+                document.getElementById('user-stars').innerText = 0;
+                renderStageGrid();
+                updateProgressUI();
+                closeRecordModal();
+            }
+        }
+
+        window.onload = function() {
+            document.getElementById('user-stars').innerText = state.stars;
+            renderStageGrid();
+            updateProgressUI();
+            resetInteractiveTree();
+            renderLearnArea('木');
+            fetchFromGoogleSheet();
+        };
+    </script>
+</body>
+</html>
