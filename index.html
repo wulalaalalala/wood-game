@@ -22,7 +22,6 @@
             --wood-dark: #8D5524;
             --cream-paper: #FFFDF5;
             --card-white: #FFFFFF;
-            --lavender-ai: #E6DCFF;
 
             --sticker-shadow: 0 5px 0 var(--ink-outline);
             --sticker-shadow-lg: 0 8px 0 var(--ink-outline);
@@ -701,7 +700,7 @@
             flex-wrap: wrap;
         }
 
-        /* ================= 模式二：五字繪本卡片 + AI造詞造句 ================= */
+        /* ================= 模式二：五字繪本卡片 + 造詞造句 ================= */
         .char-nav {
             display: flex;
             justify-content: center;
@@ -825,7 +824,7 @@
             box-shadow: var(--sticker-shadow-sm);
         }
 
-        /* AI 智慧造詞與造句專區 */
+        /* 造詞與造句練習專區 */
         .ai-studio-panel {
             background: #F6F2FF;
             border: 3px solid var(--ink-outline);
@@ -885,21 +884,6 @@
         .ai-gen-btn:disabled {
             opacity: 0.6;
             cursor: wait;
-        }
-
-        .ai-key-btn {
-            background: #FFFFFF;
-            color: var(--ink-outline);
-            border: 2px solid var(--ink-outline);
-            padding: 6px 12px;
-            border-radius: 99px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            cursor: pointer;
-        }
-
-        .ai-key-btn:hover {
-            background: #EFEFEF;
         }
 
         .vocab-list {
@@ -1407,15 +1391,6 @@
             to { transform: rotate(6deg) scale(1.08); }
         }
 
-        .api-input {
-            width: 100%;
-            padding: 10px 14px;
-            border-radius: 12px;
-            border: 3px solid var(--ink-outline);
-            font-size: 0.95rem;
-            margin: 12px 0;
-        }
-
         /* ================= 響應式微調 ================= */
         @media (max-width: 640px) {
             header { padding: 10px 14px; }
@@ -1499,7 +1474,7 @@
                 </div>
 
                 <p class="hero-desc">
-                    這五位長得很像的漢字兄弟，秘密就藏在樹木的不同部位與筆畫裡！快來探索互動大樹、翻閱 AI 造詞造句繪本卡片，或挑戰五大闖關遊戲吧！
+                    這五位長得很像的漢字兄弟，秘密就藏在樹木的不同部位與筆畫裡！快來探索互動大樹、翻閱五字繪本卡片，或挑戰五大闖關遊戲吧！
                 </p>
 
                 <div class="hero-actions">
@@ -1660,7 +1635,7 @@
                 </div>
             </div>
 
-            <!-- 子模式 B：五字繪本卡片（含 AI 造詞與造句生成器） -->
+            <!-- 子模式 B：五字繪本卡片 -->
             <div id="subview-cards" class="learn-subview">
                 <h2 class="section-heading" style="justify-content: center;">漢字家族繪本探索館</h2>
                 <div class="char-nav" id="char-tabs"></div>
@@ -1839,22 +1814,6 @@
         </div>
     </div>
 
-    <!-- Gemini API Key 設定彈窗（選填，留空即使用內建 AI 擴充詞庫） -->
-    <div class="modal-overlay" id="api-modal">
-        <div class="modal-content">
-            <h2 class="modal-title">AI 造詞造句引擎設定</h2>
-            <p style="font-size: 0.92rem; font-weight: 700; color: #5E4637; line-height: 1.6;">
-                目前預設已啟用「內建智慧詞庫引擎」，免金鑰即可隨機生成多組詞語與例句。<br>
-                若輸入你的 Google Gemini API Key（僅存於本機瀏覽器），則會連線即時生成無限新例句：
-            </p>
-            <input type="password" id="gemini-api-input" class="api-input" placeholder="貼上 AIzaSy... 金鑰（留空則使用內建詞庫）">
-            <div style="display: flex; justify-content: center; gap: 10px; margin-top: 10px;">
-                <button class="btn-large btn-primary" onclick="saveApiKey()">儲存設定</button>
-                <button class="btn-large btn-ghost" onclick="closeApiModal()">取消</button>
-            </div>
-        </div>
-    </div>
-
     <!-- 學習紀錄與成就彈窗 -->
     <div class="modal-overlay" id="record-modal">
         <div class="modal-content">
@@ -1944,7 +1903,7 @@
             }
         };
 
-        /* ================= 2. 五字繪本卡片 + AI 擴充造詞造句資料庫 ================= */
+        /* ================= 2. 五字繪本卡片 + 造詞造句資料庫 ================= */
         const CARD_CHAR_DATABASE = {
             '木': {
                 char: '木',
@@ -1952,7 +1911,7 @@
                 type: '象形字',
                 meaning: '畫出整棵小樹的樣子，上面有樹枝樹葉、中間是樹幹、下面有伸進泥土的樹根。',
                 comparison: '「木」是木字家族的大家長！其他四位兄弟都是在「木」身上加上特別的筆畫變出來的。',
-                aiSets: [
+                wordSets: [
                     {
                         words: ['樹木', '木頭', '木材', '積木'],
                         sentences: [
@@ -1991,7 +1950,7 @@
                 type: '指事字',
                 meaning: '在「木」字最下面的樹根位置加上一橫記號，代表樹木的根本、根源。',
                 comparison: '跟「末」剛好相反：「本」的記號在下面樹根，「末」的記號在上面樹梢！',
-                aiSets: [
+                wordSets: [
                     {
                         words: ['根本', '書本', '本領', '原本'],
                         sentences: [
@@ -2028,7 +1987,7 @@
                 type: '指事字',
                 meaning: '在「木」字的樹梢頂端加上長長的橫畫記號，表示樹枝末端、最後。',
                 comparison: '超級比一比：末字「上長下短」（樹梢長出頭了）；未字「上短下長」！',
-                aiSets: [
+                wordSets: [
                     {
                         words: ['末端', '週末', '期末', '始末'],
                         sentences: [
@@ -2065,7 +2024,7 @@
                 type: '指事字',
                 meaning: '像小樹的新芽剛長出來、枝葉還沒長茂盛的樣子，引申為「尚未、未來」。',
                 comparison: '超級比一比：未字「上短下長」（小新芽短短的，還沒長大）！',
-                aiSets: [
+                wordSets: [
                     {
                         words: ['未來', '尚未', '未必', '未成年'],
                         sentences: [
@@ -2102,7 +2061,7 @@
                 type: '指事字（赤心木）',
                 meaning: '《說文解字》釋「朱」為赤心木，古字在木幹中央標記紅色木心，演變至今成為現代楷書「朱」，引申為赤紅色。',
                 comparison: '「朱」代表亮麗的赤紅色，現代楷書上方帶有左撇與兩橫，注意與古文字赤心木造字原理的演變關係。',
-                aiSets: [
+                wordSets: [
                     {
                         words: ['朱紅', '朱紅色', '朱砂', '朱門'],
                         sentences: [
@@ -2228,8 +2187,8 @@
             }, 950);
         }
 
-        /* ================= AI 造詞與造句渲染與生成邏輯 ================= */
-        function renderLearnArea(selectedChar, customAiPayload = null) {
+        /* ================= 造詞與造句渲染與切換邏輯 ================= */
+        function renderLearnArea(selectedChar) {
             currentCardChar = selectedChar;
             const tabs = document.getElementById('char-tabs');
             tabs.innerHTML = Object.keys(CARD_CHAR_DATABASE).map(c => `
@@ -2237,8 +2196,8 @@
             `).join('');
 
             const data = CARD_CHAR_DATABASE[selectedChar];
-            const setIdx = currentSetIndexMap[selectedChar] % data.aiSets.length;
-            const activeSet = customAiPayload || data.aiSets[setIdx];
+            const setIdx = currentSetIndexMap[selectedChar] % data.wordSets.length;
+            const activeSet = data.wordSets[setIdx];
 
             const detailBox = document.getElementById('char-detail-container');
             detailBox.innerHTML = `
@@ -2268,32 +2227,31 @@
                         ${data.comparison}
                     </div>
 
-                    <!-- AI 智慧造詞與造句面板 -->
+                    <!-- 造詞與造句練習面板 -->
                     <div class="ai-studio-panel">
                         <div class="ai-studio-header">
                             <div class="ai-title-badge">
                                 <svg class="inline-svg" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
                                     <polygon points="12,2 14.5,9.5 22,12 14.5,14.5 12,22 9.5,14.5 2,12 9.5,9.5" fill="#FFD93D" stroke="#3A2416" stroke-width="2" stroke-linejoin="round"/>
                                 </svg>
-                                AI 智慧造詞與造句助手
+                                造詞與造句練習
                             </div>
                             <div class="ai-action-group">
-                                <button class="ai-gen-btn" id="btn-ai-generate" onclick="generateAiContent('${selectedChar}')">
-                                    AI 換一批詞語與造句
+                                <button class="ai-gen-btn" onclick="switchWordSet('${selectedChar}')">
+                                    換一批詞語與造句
                                 </button>
-                                <button class="ai-key-btn" onclick="openApiModal()">設定 AI 金鑰</button>
                             </div>
                         </div>
 
                         <div>
-                            <strong style="font-size: 0.95rem;">AI 精選造詞（點擊詞語可聽發音）：</strong>
+                            <strong style="font-size: 0.95rem;">常見生活詞語（點擊詞語可聽發音）：</strong>
                             <div class="vocab-list">
                                 ${activeSet.words.map(w => `<span class="vocab-item" onclick="speakText('${w}')">${w}</span>`).join('')}
                             </div>
                         </div>
 
                         <div class="ai-sentence-box">
-                            <strong style="font-size: 0.95rem; display: block; margin-bottom: 6px;">AI 生活化造句範例：</strong>
+                            <strong style="font-size: 0.95rem; display: block; margin-bottom: 6px;">造句範例：</strong>
                             ${activeSet.sentences.map(s => `
                                 <div class="ai-sentence-item">
                                     <span style="font-weight: 500;">${s}</span>
@@ -2306,64 +2264,10 @@
             `;
         }
 
-        async function generateAiContent(charKey) {
-            const btn = document.getElementById('btn-ai-generate');
-            const apiKey = localStorage.getItem('wood_gemini_api_key');
-
-            // 若使用者有設定真實 Gemini API Key，則即時呼叫 Gemini API 生成全新造詞與造句
-            if (apiKey && apiKey.trim().length > 10) {
-                btn.disabled = true;
-                btn.innerText = 'AI 思考創作中...';
-                try {
-                    const promptText = `你是一位台灣國小低中年級華語老師。請針對繁體漢字「${charKey}」（字義：${CARD_CHAR_DATABASE[charKey].meaning}），為小學生設計 4 個不重複的常見生活造詞，以及 2 句適合國小學生的生活化造句。請嚴格以純 JSON 格式回覆，不要包含任何 Markdown 標記，格式如下：{"words":["詞語1","詞語2","詞語3","詞語4"],"sentences":["造句1。","造句2。"]}`;
-
-                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey.trim())}`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            contents: [{ parts: [{ text: promptText }] }]
-                        })
-                    });
-
-                    const result = await response.json();
-                    const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-                    const cleanedJson = rawText.replace(/```json|```/g, '').trim();
-                    const parsed = JSON.parse(cleanedJson);
-
-                    if (Array.isArray(parsed.words) && Array.isArray(parsed.sentences)) {
-                        playSound('correct');
-                        renderLearnArea(charKey, parsed);
-                        return;
-                    }
-                } catch (err) {
-                    console.warn('API 呼叫失敗，自動切換為內建智慧詞庫', err);
-                }
-            }
-
-            // 預設免金鑰模式：輪替切換內建多組 AI 擴充詞庫與例句
-            currentSetIndexMap[charKey] = (currentSetIndexMap[charKey] + 1) % CARD_CHAR_DATABASE[charKey].aiSets.length;
+        function switchWordSet(charKey) {
+            currentSetIndexMap[charKey] = (currentSetIndexMap[charKey] + 1) % CARD_CHAR_DATABASE[charKey].wordSets.length;
             playSound('correct');
             renderLearnArea(charKey);
-        }
-
-        function openApiModal() {
-            document.getElementById('gemini-api-input').value = localStorage.getItem('wood_gemini_api_key') || '';
-            document.getElementById('api-modal').classList.add('active');
-        }
-
-        function closeApiModal() {
-            document.getElementById('api-modal').classList.remove('active');
-        }
-
-        function saveApiKey() {
-            const val = document.getElementById('gemini-api-input').value.trim();
-            if (val) {
-                localStorage.setItem('wood_gemini_api_key', val);
-            } else {
-                localStorage.removeItem('wood_gemini_api_key');
-            }
-            closeApiModal();
-            showModal('設定已儲存', val ? '<p>已成功綁定 Gemini API Key！現在點擊「AI 換一批詞語與造句」將會即時為你創作全新例句！</p>' : '<p>已切換為免金鑰的內建智慧詞庫模式！</p>');
         }
 
         /* ================= 4. 狀態管理與音效 ================= */
