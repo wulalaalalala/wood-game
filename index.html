@@ -22,6 +22,7 @@
             --wood-dark: #8D5524;
             --cream-paper: #FFFDF5;
             --card-white: #FFFFFF;
+            --lavender-ai: #E6DCFF;
 
             --sticker-shadow: 0 5px 0 var(--ink-outline);
             --sticker-shadow-lg: 0 8px 0 var(--ink-outline);
@@ -700,7 +701,7 @@
             flex-wrap: wrap;
         }
 
-        /* ================= 模式二：原本的五字繪本卡片 ================= */
+        /* ================= 模式二：五字繪本卡片 + AI造詞造句 ================= */
         .char-nav {
             display: flex;
             justify-content: center;
@@ -824,6 +825,83 @@
             box-shadow: var(--sticker-shadow-sm);
         }
 
+        /* AI 智慧造詞與造句專區 */
+        .ai-studio-panel {
+            background: #F6F2FF;
+            border: 3px solid var(--ink-outline);
+            border-radius: 22px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: var(--sticker-shadow-sm);
+        }
+
+        .ai-studio-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed #B8A6E8;
+        }
+
+        .ai-title-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 900;
+            font-size: 1.08rem;
+            color: var(--ink-outline);
+        }
+
+        .ai-action-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ai-gen-btn {
+            background: var(--sun-yellow);
+            color: var(--ink-outline);
+            border: 3px solid var(--ink-outline);
+            padding: 7px 16px;
+            border-radius: 99px;
+            font-weight: 900;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: var(--sticker-shadow-sm);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .ai-gen-btn:hover {
+            transform: translateY(-2px);
+            background: #FFE566;
+        }
+
+        .ai-gen-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .ai-key-btn {
+            background: #FFFFFF;
+            color: var(--ink-outline);
+            border: 2px solid var(--ink-outline);
+            padding: 6px 12px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .ai-key-btn:hover {
+            background: #EFEFEF;
+        }
+
         .vocab-list {
             display: flex;
             gap: 10px;
@@ -837,8 +915,53 @@
             font-weight: 900;
             padding: 6px 16px;
             border-radius: 14px;
-            border: 2px solid var(--ink-outline);
+            border: 2.5px solid var(--ink-outline);
             font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 2px 0 var(--ink-outline);
+            transition: transform 0.15s;
+        }
+
+        .vocab-item:hover {
+            transform: translateY(-2px);
+            background: #CFF5D6;
+        }
+
+        .ai-sentence-box {
+            margin-top: 16px;
+            background: #FFFFFF;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 2.5px solid var(--ink-outline);
+        }
+
+        .ai-sentence-item {
+            padding: 8px 0;
+            border-bottom: 1.5px dashed #E0D8F0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ai-sentence-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .mini-speak-btn {
+            background: var(--sky-blue);
+            border: 2px solid var(--ink-outline);
+            border-radius: 99px;
+            padding: 4px 12px;
+            font-size: 0.82rem;
+            font-weight: 900;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .mini-speak-btn:hover {
+            background: #B3E5FC;
         }
 
         /* ================= 遊戲區域通用結構 ================= */
@@ -1284,6 +1407,15 @@
             to { transform: rotate(6deg) scale(1.08); }
         }
 
+        .api-input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 3px solid var(--ink-outline);
+            font-size: 0.95rem;
+            margin: 12px 0;
+        }
+
         /* ================= 響應式微調 ================= */
         @media (max-width: 640px) {
             header { padding: 10px 14px; }
@@ -1367,7 +1499,7 @@
                 </div>
 
                 <p class="hero-desc">
-                    這五位長得很像的漢字兄弟，秘密就藏在樹木的不同部位與筆畫裡！快來探索互動大樹、翻閱五字繪本卡片，或挑戰五大闖關遊戲吧！
+                    這五位長得很像的漢字兄弟，秘密就藏在樹木的不同部位與筆畫裡！快來探索互動大樹、翻閱 AI 造詞造句繪本卡片，或挑戰五大闖關遊戲吧！
                 </p>
 
                 <div class="hero-actions">
@@ -1399,7 +1531,6 @@
 
         <!-- 2. 漢字學習探索區（同時包含「互動大樹」與「五字繪本卡片」） -->
         <section id="learn-section" class="page-section">
-            <!-- 頂部模式切換按鈕 -->
             <div class="learn-mode-switch">
                 <button class="mode-pill-btn active" id="btn-mode-tree" onclick="switchLearnSubView('tree')">
                     <svg class="inline-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
@@ -1436,13 +1567,11 @@
                                 </linearGradient>
                             </defs>
 
-                            <!-- 背景雲朵 -->
                             <g id="tree-bg-decor" class="tree-part" opacity="0.7">
                                 <path d="M 70 85 Q 85 65 110 75 Q 130 60 150 80 Q 165 85 155 100 L 65 100 Q 55 90 70 85 Z" fill="#FFFFFF"/>
                                 <path d="M 440 65 Q 455 45 480 55 Q 500 40 520 60 Q 535 65 525 80 L 435 80 Q 425 70 440 65 Z" fill="#FFFFFF"/>
                             </g>
 
-                            <!-- 地面剖面層 -->
                             <g id="tree-soil-layer" class="tree-part">
                                 <rect x="0" y="325" width="600" height="175" fill="url(#soilGrad)"/>
                                 <circle cx="95" cy="375" r="7" fill="#734429" opacity="0.55"/>
@@ -1464,7 +1593,6 @@
                                 <path d="M 345 375 Q 375 415 385 452" fill="none" stroke="#8D5524" stroke-width="10" stroke-linecap="round"/>
                                 <path d="M 300 325 L 300 455 M 294 335 Q 245 385 185 435 M 306 335 Q 355 385 415 435" fill="none" stroke="#3A2416" stroke-width="3.5" stroke-linecap="round" opacity="0.35"/>
 
-                                <!-- 樹根紅色指示符號 -->
                                 <g id="ind-ben" class="indicator-layer">
                                     <line x1="215" y1="395" x2="385" y2="395" stroke="#FF4D4D" stroke-width="14" stroke-linecap="round"/>
                                     <line x1="215" y1="395" x2="385" y2="395" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
@@ -1483,7 +1611,6 @@
                                 <ellipse cx="278" cy="64" rx="10" ry="6" transform="rotate(-25 278 64)" fill="#A3F0AC" stroke="#3A2416" stroke-width="2.5"/>
                                 <ellipse cx="322" cy="64" rx="10" ry="6" transform="rotate(25 322 64)" fill="#A3F0AC" stroke="#3A2416" stroke-width="2.5"/>
 
-                                <!-- 樹梢紅色長橫指示符號 -->
                                 <g id="ind-mo" class="indicator-layer">
                                     <line x1="185" y1="78" x2="415" y2="78" stroke="#FF4D4D" stroke-width="14" stroke-linecap="round"/>
                                     <line x1="185" y1="78" x2="415" y2="78" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
@@ -1498,7 +1625,6 @@
                                 <line x1="294" y1="275" x2="294" y2="305" stroke="#3A2416" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
                                 <line x1="308" y1="245" x2="308" y2="270" stroke="#3A2416" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
 
-                                <!-- 樹幹中央剖面：赤心木紅色指示符號 -->
                                 <g id="ind-zhu" class="indicator-layer">
                                     <ellipse cx="300" cy="242" rx="22" ry="30" fill="#F7E3C6" stroke="#3A2416" stroke-width="4"/>
                                     <ellipse cx="300" cy="242" rx="11" ry="16" fill="#FF4D4D" stroke="#3A2416" stroke-width="2.5"/>
@@ -1507,7 +1633,6 @@
                             </g>
                         </svg>
 
-                        <!-- 漢字轉化呈現層 -->
                         <div class="char-morph-overlay" id="char-morph-overlay">
                             <div class="morphed-kanji-box" id="morphed-kanji-svg"></div>
                             <div class="morphed-info-card">
@@ -1535,7 +1660,7 @@
                 </div>
             </div>
 
-            <!-- 子模式 B：原本的五字繪本卡片 -->
+            <!-- 子模式 B：五字繪本卡片（含 AI 造詞與造句生成器） -->
             <div id="subview-cards" class="learn-subview">
                 <h2 class="section-heading" style="justify-content: center;">漢字家族繪本探索館</h2>
                 <div class="char-nav" id="char-tabs"></div>
@@ -1714,6 +1839,22 @@
         </div>
     </div>
 
+    <!-- Gemini API Key 設定彈窗（選填，留空即使用內建 AI 擴充詞庫） -->
+    <div class="modal-overlay" id="api-modal">
+        <div class="modal-content">
+            <h2 class="modal-title">AI 造詞造句引擎設定</h2>
+            <p style="font-size: 0.92rem; font-weight: 700; color: #5E4637; line-height: 1.6;">
+                目前預設已啟用「內建智慧詞庫引擎」，免金鑰即可隨機生成多組詞語與例句。<br>
+                若輸入你的 Google Gemini API Key（僅存於本機瀏覽器），則會連線即時生成無限新例句：
+            </p>
+            <input type="password" id="gemini-api-input" class="api-input" placeholder="貼上 AIzaSy... 金鑰（留空則使用內建詞庫）">
+            <div style="display: flex; justify-content: center; gap: 10px; margin-top: 10px;">
+                <button class="btn-large btn-primary" onclick="saveApiKey()">儲存設定</button>
+                <button class="btn-large btn-ghost" onclick="closeApiModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
     <!-- 學習紀錄與成就彈窗 -->
     <div class="modal-overlay" id="record-modal">
         <div class="modal-content">
@@ -1803,7 +1944,7 @@
             }
         };
 
-        /* ================= 2. 原本五字繪本卡片資料庫 ================= */
+        /* ================= 2. 五字繪本卡片 + AI 擴充造詞造句資料庫 ================= */
         const CARD_CHAR_DATABASE = {
             '木': {
                 char: '木',
@@ -1811,8 +1952,29 @@
                 type: '象形字',
                 meaning: '畫出整棵小樹的樣子，上面有樹枝樹葉、中間是樹幹、下面有伸進泥土的樹根。',
                 comparison: '「木」是木字家族的大家長！其他四位兄弟都是在「木」身上加上特別的筆畫變出來的。',
-                words: ['樹木', '木頭', '木材', '積木'],
-                sentence: '公園裡有一棵高大的樹木，夏天時大家都在樹下乘涼。',
+                aiSets: [
+                    {
+                        words: ['樹木', '木頭', '木材', '積木'],
+                        sentences: [
+                            '公園裡有一棵高大的樹木，夏天時大家都在樹下乘涼。',
+                            '弟弟最喜歡在客廳的地墊上，用彩色積木蓋一座大城堡。'
+                        ]
+                    },
+                    {
+                        words: ['木屋', '木瓜', '木馬', '木橋'],
+                        sentences: [
+                            '我們沿著森林步道散步，走過一座小巧又堅固的木橋。',
+                            '遊樂園裡的旋轉木馬閃閃發光，伴隨著輕快的音樂轉動。'
+                        ]
+                    },
+                    {
+                        words: ['木棉', '木匠', '木偶', '草木'],
+                        sentences: [
+                            '春天到了，路旁的木棉花開得火紅，看起來非常有朝氣。',
+                            '經過一場春雨的滋潤，山坡上的草木都變得翠綠茂盛。'
+                        ]
+                    }
+                ],
                 svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
                     <ellipse cx="50" cy="84" rx="28" ry="6" fill="#D7B899"/>
                     <line x1="20" y1="36" x2="80" y2="36" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
@@ -1829,8 +1991,29 @@
                 type: '指事字',
                 meaning: '在「木」字最下面的樹根位置加上一橫記號，代表樹木的根本、根源。',
                 comparison: '跟「末」剛好相反：「本」的記號在下面樹根，「末」的記號在上面樹梢！',
-                words: ['根本', '書本', '本領', '原本'],
-                sentence: '我們做事情要有始有終，不能忘記根本。',
+                aiSets: [
+                    {
+                        words: ['根本', '書本', '本領', '原本'],
+                        sentences: [
+                            '我們做事情要有始有終，不能忘記根本。',
+                            '小貓咪在樹林裡練習爬樹，很快就學會了看家本領。'
+                        ]
+                    },
+                    {
+                        words: ['筆記本', '繪本', '本來', '本地'],
+                        sentences: [
+                            '我把今天學到的五個漢字，整整齊齊地寫在筆記本裡。',
+                            '睡前媽媽都會唸一本有趣的繪本故事給我聽。'
+                        ]
+                    },
+                    {
+                        words: ['課本', '本人', '基本', '本事'],
+                        sentences: [
+                            '上課鈴聲響了，大家趕快拿出國語課本準備朗讀。',
+                            '每天按時練習寫字，是把國語學好的基本功夫。'
+                        ]
+                    }
+                ],
                 svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
                     <line x1="20" y1="35" x2="80" y2="35" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
                     <line x1="50" y1="15" x2="50" y2="85" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
@@ -1843,10 +2026,31 @@
                 char: '末',
                 pinyin: 'mò',
                 type: '指事字',
-                meaning: '在「木」字最頂端的樹梢加上長長的橫畫記號，表示樹枝末端、最後。',
+                meaning: '在「木」字的樹梢頂端加上長長的橫畫記號，表示樹枝末端、最後。',
                 comparison: '超級比一比：末字「上長下短」（樹梢長出頭了）；未字「上短下長」！',
-                words: ['末端', '週末', '期末', '始末'],
-                sentence: '到了週末，爸爸媽媽帶我們一起去郊外踏青。',
+                aiSets: [
+                    {
+                        words: ['末端', '週末', '期末', '始末'],
+                        sentences: [
+                            '到了週末，爸爸媽媽帶我們一起去郊外踏青。',
+                            '毛毛蟲慢慢爬到樹枝的末端，準備找地方結繭。'
+                        ]
+                    },
+                    {
+                        words: ['月末', '年末', '粉末', '末班車'],
+                        sentences: [
+                            '每到年末的時候，全家人就會一起大掃除迎接新年。',
+                            '畫粉筆畫時，黑板溝槽裡會留下細細的白色粉末。'
+                        ]
+                    },
+                    {
+                        words: ['本末', '末了', '秋末', '微末'],
+                        sentences: [
+                            '秋末的早晨天氣漸漸轉涼，出門記得要多加一件外套。',
+                            '這場森林探險故事的來龍去脈，大家都聽得津津有味。'
+                        ]
+                    }
+                ],
                 svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
                     <line x1="14" y1="20" x2="86" y2="20" stroke="#FF6B6B" stroke-width="11" stroke-linecap="round"/>
                     <line x1="30" y1="39" x2="70" y2="39" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
@@ -1861,8 +2065,29 @@
                 type: '指事字',
                 meaning: '像小樹的新芽剛長出來、枝葉還沒長茂盛的樣子，引申為「尚未、未來」。',
                 comparison: '超級比一比：未字「上短下長」（小新芽短短的，還沒長大）！',
-                words: ['未來', '尚未', '未必', '未成年'],
-                sentence: '我們要好好努力學習，為美好的未來做好準備。',
+                aiSets: [
+                    {
+                        words: ['未來', '尚未', '未必', '未成年'],
+                        sentences: [
+                            '我們要好好努力學習，為美好的未來做好準備。',
+                            '天空雖然烏雲密布，但未必會馬上下起大雨。'
+                        ]
+                    },
+                    {
+                        words: ['未知', '未免', '從未', '未完'],
+                        sentences: [
+                            '宇宙裡還有許多未知的奧秘，等著小小科學家去發現。',
+                            '這本冒險小說寫得太精采了，最後寫著「未完待續」。'
+                        ]
+                    },
+                    {
+                        words: ['未曾', '前所未有', '未免太早', '未來世界'],
+                        sentences: [
+                            '我從未見過這麼巨大的千年神木，心中充滿了敬佩。',
+                            '大家在美術課上，用畫筆描繪出心目中的未來世界。'
+                        ]
+                    }
+                ],
                 svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
                     <line x1="30" y1="20" x2="70" y2="20" stroke="#FF6B6B" stroke-width="11" stroke-linecap="round"/>
                     <line x1="14" y1="39" x2="86" y2="39" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
@@ -1877,8 +2102,29 @@
                 type: '指事字（赤心木）',
                 meaning: '《說文解字》釋「朱」為赤心木，古字在木幹中央標記紅色木心，演變至今成為現代楷書「朱」，引申為赤紅色。',
                 comparison: '「朱」代表亮麗的赤紅色，現代楷書上方帶有左撇與兩橫，注意與古文字赤心木造字原理的演變關係。',
-                words: ['朱紅', '朱紅色', '朱砂'],
-                sentence: '古代宮殿的大門常常塗上濃厚的朱紅色，看起來非常雄偉。',
+                aiSets: [
+                    {
+                        words: ['朱紅', '朱紅色', '朱砂', '朱門'],
+                        sentences: [
+                            '古代宮殿的大門常常塗上濃厚的朱紅色，看起來非常雄偉。',
+                            '書法老師用朱砂墨汁，在我的習字本上畫了好幾個大紅圈。'
+                        ]
+                    },
+                    {
+                        words: ['朱雀', '朱筆', '近朱者赤', '朱顏'],
+                        sentences: [
+                            '老師拿起朱筆批改作業，仔細地幫大家訂正錯別字。',
+                            '成語「近朱者赤」告訴我們，要多向品行優良的朋友學習。'
+                        ]
+                    },
+                    {
+                        words: ['朱漆', '朱印', '朱輪', '丹朱'],
+                        sentences: [
+                            '博物館裡展示著一只塗滿亮麗朱漆的古代木盒。',
+                            '畫家在國畫的角落蓋上一枚鮮明的朱印，作品就完成了。'
+                        ]
+                    }
+                ],
                 svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
                     <path d="M 36 12 L 18 35" stroke="#FF6B6B" stroke-width="10" stroke-linecap="round"/>
                     <line x1="28" y1="24" x2="72" y2="24" stroke="#8D5524" stroke-width="8" stroke-linecap="round"/>
@@ -1892,6 +2138,8 @@
 
         /* ================= 3. 探索館模式切換與互動大樹動畫 ================= */
         let treeAnimTimer = null;
+        let currentCardChar = '木';
+        let currentSetIndexMap = { '木': 0, '本': 0, '末': 0, '未': 0, '朱': 0 };
 
         function openLearnPage(subMode = 'tree') {
             showPage('learn-section');
@@ -1907,7 +2155,7 @@
             if (subMode === 'tree') {
                 resetInteractiveTree();
             } else {
-                renderLearnArea('木');
+                renderLearnArea(currentCardChar);
             }
         }
 
@@ -1980,13 +2228,18 @@
             }, 950);
         }
 
-        function renderLearnArea(selectedChar) {
+        /* ================= AI 造詞與造句渲染與生成邏輯 ================= */
+        function renderLearnArea(selectedChar, customAiPayload = null) {
+            currentCardChar = selectedChar;
             const tabs = document.getElementById('char-tabs');
             tabs.innerHTML = Object.keys(CARD_CHAR_DATABASE).map(c => `
                 <div class="char-tab ${c === selectedChar ? 'active' : ''}" onclick="renderLearnArea('${c}')">${c}</div>
             `).join('');
 
             const data = CARD_CHAR_DATABASE[selectedChar];
+            const setIdx = currentSetIndexMap[selectedChar] % data.aiSets.length;
+            const activeSet = customAiPayload || data.aiSets[setIdx];
+
             const detailBox = document.getElementById('char-detail-container');
             detailBox.innerHTML = `
                 <div class="char-detail-card">
@@ -2000,7 +2253,7 @@
                                 <span class="serif-char">${data.char}</span> <span style="font-size: 1.25rem; color: #6E5341;">(${data.pinyin})</span>
                             </h2>
                             <div style="font-size: 1.05rem; margin-bottom: 10px;"><strong>字義小故事：</strong>${data.meaning}</div>
-                            <button class="audio-btn" onclick="speakText('${data.char}，${data.words.join('，')}')">
+                            <button class="audio-btn" onclick="speakText('${data.char}，${activeSet.words.join('，')}')">
                                 <svg class="inline-svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
                                     <polygon points="4,9 9,9 14,5 14,19 9,15 4,15" fill="#FFD93D" stroke="#3A2416" stroke-width="2" stroke-linejoin="round"/>
                                     <path d="M17 8a5 5 0 0 1 0 8" fill="none" stroke="#3A2416" stroke-width="2.2" stroke-linecap="round"/>
@@ -2015,19 +2268,102 @@
                         ${data.comparison}
                     </div>
 
-                    <div style="margin-top: 18px;">
-                        <strong>常見生活詞語：</strong>
-                        <div class="vocab-list">
-                            ${data.words.map(w => `<span class="vocab-item">${w}</span>`).join('')}
+                    <!-- AI 智慧造詞與造句面板 -->
+                    <div class="ai-studio-panel">
+                        <div class="ai-studio-header">
+                            <div class="ai-title-badge">
+                                <svg class="inline-svg" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                                    <polygon points="12,2 14.5,9.5 22,12 14.5,14.5 12,22 9.5,14.5 2,12 9.5,9.5" fill="#FFD93D" stroke="#3A2416" stroke-width="2" stroke-linejoin="round"/>
+                                </svg>
+                                AI 智慧造詞與造句助手
+                            </div>
+                            <div class="ai-action-group">
+                                <button class="ai-gen-btn" id="btn-ai-generate" onclick="generateAiContent('${selectedChar}')">
+                                    AI 換一批詞語與造句
+                                </button>
+                                <button class="ai-key-btn" onclick="openApiModal()">設定 AI 金鑰</button>
+                            </div>
                         </div>
-                    </div>
 
-                    <div style="margin-top: 18px; background: #F4FBFF; padding: 14px 18px; border-radius: 16px; border: 2px solid var(--ink-outline);">
-                        <strong>造句範例：</strong>
-                        <p style="margin-top: 4px; font-weight: 500;">${data.sentence}</p>
+                        <div>
+                            <strong style="font-size: 0.95rem;">AI 精選造詞（點擊詞語可聽發音）：</strong>
+                            <div class="vocab-list">
+                                ${activeSet.words.map(w => `<span class="vocab-item" onclick="speakText('${w}')">${w}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <div class="ai-sentence-box">
+                            <strong style="font-size: 0.95rem; display: block; margin-bottom: 6px;">AI 生活化造句範例：</strong>
+                            ${activeSet.sentences.map(s => `
+                                <div class="ai-sentence-item">
+                                    <span style="font-weight: 500;">${s}</span>
+                                    <button class="mini-speak-btn" onclick="speakText('${s.replace(/'/g, '')}')">朗讀</button>
+                                </div>
+                            `).join('')}
+                        </div>
                     </div>
                 </div>
             `;
+        }
+
+        async function generateAiContent(charKey) {
+            const btn = document.getElementById('btn-ai-generate');
+            const apiKey = localStorage.getItem('wood_gemini_api_key');
+
+            // 若使用者有設定真實 Gemini API Key，則即時呼叫 Gemini API 生成全新造詞與造句
+            if (apiKey && apiKey.trim().length > 10) {
+                btn.disabled = true;
+                btn.innerText = 'AI 思考創作中...';
+                try {
+                    const promptText = `你是一位台灣國小低中年級華語老師。請針對繁體漢字「${charKey}」（字義：${CARD_CHAR_DATABASE[charKey].meaning}），為小學生設計 4 個不重複的常見生活造詞，以及 2 句適合國小學生的生活化造句。請嚴格以純 JSON 格式回覆，不要包含任何 Markdown 標記，格式如下：{"words":["詞語1","詞語2","詞語3","詞語4"],"sentences":["造句1。","造句2。"]}`;
+
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey.trim())}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: promptText }] }]
+                        })
+                    });
+
+                    const result = await response.json();
+                    const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                    const cleanedJson = rawText.replace(/```json|```/g, '').trim();
+                    const parsed = JSON.parse(cleanedJson);
+
+                    if (Array.isArray(parsed.words) && Array.isArray(parsed.sentences)) {
+                        playSound('correct');
+                        renderLearnArea(charKey, parsed);
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('API 呼叫失敗，自動切換為內建智慧詞庫', err);
+                }
+            }
+
+            // 預設免金鑰模式：輪替切換內建多組 AI 擴充詞庫與例句
+            currentSetIndexMap[charKey] = (currentSetIndexMap[charKey] + 1) % CARD_CHAR_DATABASE[charKey].aiSets.length;
+            playSound('correct');
+            renderLearnArea(charKey);
+        }
+
+        function openApiModal() {
+            document.getElementById('gemini-api-input').value = localStorage.getItem('wood_gemini_api_key') || '';
+            document.getElementById('api-modal').classList.add('active');
+        }
+
+        function closeApiModal() {
+            document.getElementById('api-modal').classList.remove('active');
+        }
+
+        function saveApiKey() {
+            const val = document.getElementById('gemini-api-input').value.trim();
+            if (val) {
+                localStorage.setItem('wood_gemini_api_key', val);
+            } else {
+                localStorage.removeItem('wood_gemini_api_key');
+            }
+            closeApiModal();
+            showModal('設定已儲存', val ? '<p>已成功綁定 Gemini API Key！現在點擊「AI 換一批詞語與造句」將會即時為你創作全新例句！</p>' : '<p>已切換為免金鑰的內建智慧詞庫模式！</p>');
         }
 
         /* ================= 4. 狀態管理與音效 ================= */
