@@ -1002,7 +1002,7 @@
             background: #B3E5FC;
         }
 
-        /* 學生／老師自訂造詞造句表單（單欄簡潔設計） */
+        /* 學生／老師自訂造詞造句表單 */
         .custom-create-box {
             margin-top: 16px;
             background: #FFFDF5;
@@ -1776,7 +1776,7 @@
                                         <polygon points="4,9 9,9 14,5 14,19 9,15 4,15" fill="#FFD93D" stroke="#3A2416" stroke-width="2" stroke-linejoin="round"/>
                                         <path d="M17 8a5 5 0 0 1 0 8" fill="none" stroke="#3A2416" stroke-width="2.2" stroke-linecap="round"/>
                                     </svg>
-                                    聽發音與詞語
+                                    點擊聽發音
                                 </button>
                             </div>
                         </div>
@@ -1790,7 +1790,7 @@
                 </div>
             </div>
 
-            <!-- 子模式 B：字卡（含「未」補充教材＋試算表同步與自訂造詞造句） -->
+            <!-- 子模式 B：字卡 -->
             <div id="subview-cards" class="learn-subview">
                 <h2 class="section-heading" style="justify-content: center;">漢字家族繪本探索館</h2>
                 <div class="char-nav" id="char-tabs"></div>
@@ -2031,10 +2031,13 @@
                     cloudSheetSets = { '木': [], '本': [], '末': [], '朱': [], '未': [] };
                     rows.forEach(item => {
                         if (cloudSheetSets[item.char]) {
+                            // 將原本預設的「老師精選」或「雲端試算表」統一標示為「預設例句」，其餘自訂新增則不顯示標籤
+                            const rawAuthor = (item.author || '').trim();
+                            const displayTag = (rawAuthor === '老師精選' || rawAuthor === '雲端試算表' || rawAuthor === '預設例句') ? '預設例句' : '';
                             cloudSheetSets[item.char].push({
                                 words: item.words && item.words.length ? item.words : [item.char],
                                 sentences: item.sentence ? [item.sentence] : [],
-                                author: item.author || '雲端試算表'
+                                tag: displayTag
                             });
                         }
                     });
@@ -2054,7 +2057,6 @@
 
             const rawWords = wordInput.value.trim();
             const rawSentence = sentInput.value.trim();
-            const authorName = state.studentName || '自訂創作';
 
             if (!rawWords && !rawSentence) {
                 showModal('請輸入內容喔', '<p>請至少輸入一個「造詞」或一句「造句」，再按下新增按鈕！</p>');
@@ -2065,7 +2067,7 @@
             const newEntry = {
                 words: wordArray,
                 sentences: rawSentence ? [rawSentence] : [],
-                author: authorName
+                tag: '' // 之後添加的不特別標記
             };
 
             if (!localCustomSets[charKey]) localCustomSets[charKey] = [];
@@ -2089,7 +2091,7 @@
                             char: charKey,
                             words: wordArray.join(','),
                             sentence: rawSentence,
-                            author: authorName
+                            author: ''
                         })
                     });
                 } catch (e) {
@@ -2176,7 +2178,7 @@
                             '公園裡有一棵高大的樹木，夏天時大家都在樹下乘涼。',
                             '弟弟最喜歡在客廳的地墊上，用彩色積木蓋一座大城堡。'
                         ],
-                        author: '預設例句'
+                        tag: '預設例句'
                     },
                     {
                         words: ['木屋', '木瓜', '木馬', '木橋'],
@@ -2184,7 +2186,7 @@
                             '我們沿著森林步道散步，走過一座小巧又堅固的木橋。',
                             '遊樂園裡的旋轉木馬閃閃發光，伴隨著輕快的音樂轉動。'
                         ],
-                        author: '預設例句'
+                        tag: '預設例句'
                     }
                 ],
                 svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
@@ -2211,7 +2213,7 @@
                             '我們做事情要有始有終，不能忘記根本。',
                             '小貓咪在樹林裡練習爬樹，很快就學會了看家本領。'
                         ],
-                        author: '預設例句'
+                        tag: '預設例句'
                     },
                     {
                         words: ['筆記本', '繪本', '本來', '本地'],
@@ -2219,7 +2221,7 @@
                             '我把今天學到的漢字，整整齊齊地寫在筆記本裡。',
                             '睡前媽媽都會唸一本有趣的繪本故事給我聽。'
                         ],
-                        author: '預設例句'
+                        tag: '預設例句'
                     }
                 ],
                 svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
@@ -2244,7 +2246,7 @@
                             '到了週末，爸爸媽媽帶我們一起去郊外踏青。',
                             '毛毛蟲慢慢爬到樹枝的末端，準備找地方結繭。'
                         ],
-                        author: '預設例句'
+                        tag: '預設例句'
                     },
                     {
                         words: ['月末', '年末', '粉末', '末班車'],
@@ -2252,7 +2254,7 @@
                             '每到年末的時候，全家人就會一起大掃除迎接新年。',
                             '畫粉筆畫時，黑板溝槽裡會留下細細的白色粉末。'
                         ],
-                        author: '預設例句'
+                        tag: '預設例句'
                     }
                 ],
                 svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
@@ -2277,7 +2279,7 @@
                             '古代宮殿的大門常常塗上濃厚的朱紅色，看起來非常雄偉。',
                             '書法老師用朱砂墨汁，在我的習字本上畫了好幾個大紅圈。'
                         ],
-                        author: '預設例句'
+                        tag: '預設例句'
                     },
                     {
                         words: ['朱雀', '朱筆', '近朱者赤', '朱顏'],
@@ -2285,7 +2287,7 @@
                             '老師拿起朱筆批改作業，仔細地幫大家訂正錯別字。',
                             '成語「近朱者赤」告訴我們，要多向品行優良的朋友學習。'
                         ],
-                        author: '預設例句'
+                        tag: '預設例句'
                     }
                 ],
                 svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
@@ -2312,7 +2314,7 @@
                             '我們要好好努力學習，為美好的未來做好準備。',
                             '天空雖然烏雲密布，但未必會馬上下起大雨。'
                         ],
-                        author: '預設例句'
+                        tag: '預設例句'
                     },
                     {
                         words: ['未知', '未免', '從未', '未完'],
@@ -2320,7 +2322,7 @@
                             '宇宙裡還有許多未知的奧秘，等著小小科學家去發現。',
                             '這本冒險小說寫得太精采了，最後寫著「未完待續」。'
                         ],
-                        author: '預設例句'
+                        tag: '預設例句'
                     }
                 ],
                 svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
@@ -2425,7 +2427,8 @@
                 document.getElementById('morphed-char-title').innerText = `${data.char} (${data.pinyin})`;
                 document.getElementById('morphed-char-type').innerText = data.type;
                 document.getElementById('morphed-char-desc').innerText = data.meaning;
-                document.getElementById('morphed-audio-btn').onclick = () => speakText(`${data.char}，${data.words.join('，')}`);
+                // 只唸該單字的讀音
+                document.getElementById('morphed-audio-btn').onclick = () => speakText(data.char);
 
                 document.getElementById('char-morph-overlay').classList.add('active');
                 document.getElementById('reset-tree-btn').style.display = 'inline-flex';
@@ -2459,6 +2462,8 @@
             ` : '';
 
             const syncBadgeText = isSheetConnected ? '雲端試算表已連線' : '本機與內建詞庫';
+            // 僅有「預設例句」才顯示標籤，之後新增的不特別標記
+            const tagHTML = activeSet.tag ? `<span class="author-tag">${activeSet.tag}</span>` : '';
 
             const detailBox = document.getElementById('char-detail-container');
             detailBox.innerHTML = `
@@ -2474,7 +2479,8 @@
                                 <span class="serif-char">${data.char}</span> <span style="font-size: 1.25rem; color: #6E5341;">(${data.pinyin})</span>
                             </h2>
                             <div style="font-size: 1.05rem; margin-bottom: 10px;"><strong>字義小故事：</strong>${data.meaning}</div>
-                            <button class="audio-btn" onclick="speakText('${data.char}，${activeSet.words.join('，')}')">
+                            <!-- 點擊聽發音：只播放該單字的讀音，不唸詞語 -->
+                            <button class="audio-btn" onclick="speakText('${data.char}')">
                                 <svg class="inline-svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
                                     <polygon points="4,9 9,9 14,5 14,19 9,15 4,15" fill="#FFD93D" stroke="#3A2416" stroke-width="2" stroke-linejoin="round"/>
                                     <path d="M17 8a5 5 0 0 1 0 8" fill="none" stroke="#3A2416" stroke-width="2.2" stroke-linecap="round"/>
@@ -2515,13 +2521,13 @@
                             <strong style="font-size: 0.95rem; display: block; margin-bottom: 6px;">造句範例：</strong>
                             ${activeSet.sentences.length ? activeSet.sentences.map(s => `
                                 <div class="sentence-item">
-                                    <span style="font-weight: 500;">${s}<span class="author-tag">${activeSet.author || '預設例句'}</span></span>
+                                    <span style="font-weight: 500;">${s}${tagHTML}</span>
                                     <button class="mini-speak-btn" onclick="speakText('${s.replace(/'/g, '')}')">朗讀</button>
                                 </div>
                             `).join('') : '<div style="color:#777; font-size:0.9rem;">此組僅新增造詞，尚無造句。</div>'}
                         </div>
 
-                        <!-- 我也要來造詞造句（已移除輸入名字欄位） -->
+                        <!-- 我也要來造詞造句 -->
                         <div class="custom-create-box">
                             <div style="font-weight: 900; font-size: 0.98rem; color: var(--wood-dark);">
                                 我也要幫「${selectedChar}」造詞與造句（新增可獲得 +5 顆星星）：
