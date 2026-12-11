@@ -6,7 +6,7 @@
     <title>木字家族大冒險——童趣繪本漢字森林</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --ink-outline: #3A2416;
@@ -35,7 +35,7 @@
         }
 
         body {
-            font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
             background-color: #E8F8FF;
             color: var(--ink-outline);
             line-height: 1.65;
@@ -47,11 +47,6 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-        }
-
-        .fun-title {
-            font-family: "ZCOOL KuaiLe", "Noto Sans TC", cursive, sans-serif;
-            letter-spacing: 1.5px;
         }
 
         .serif-char {
@@ -104,9 +99,9 @@
         }
 
         .logo-title {
-            font-family: "ZCOOL KuaiLe", "Noto Sans TC", sans-serif;
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             font-weight: 900;
+            letter-spacing: 1px;
             color: var(--ink-outline);
             text-shadow: 2px 2px 0 #FFFFFF;
         }
@@ -305,8 +300,9 @@
         }
 
         .hero-title {
-            font-family: "ZCOOL KuaiLe", "Noto Sans TC", sans-serif;
-            font-size: 2.2rem;
+            font-size: 2.15rem;
+            font-weight: 900;
+            letter-spacing: 1px;
             color: var(--ink-outline);
             margin-bottom: 14px;
             text-shadow: 3px 3px 0 var(--sun-yellow);
@@ -407,9 +403,9 @@
 
         /* ================= 關卡地圖網格 ================= */
         .section-heading {
-            font-family: "ZCOOL KuaiLe", "Noto Sans TC", sans-serif;
             color: var(--ink-outline);
-            font-size: 1.65rem;
+            font-size: 1.6rem;
+            font-weight: 900;
             margin-bottom: 18px;
             display: flex;
             align-items: center;
@@ -559,8 +555,8 @@
         }
 
         .tree-prompt-text {
-            font-family: "ZCOOL KuaiLe", "Noto Sans TC", sans-serif;
-            font-size: 1.75rem;
+            font-size: 1.65rem;
+            font-weight: 900;
             color: var(--ink-outline);
             text-align: center;
             margin-bottom: 14px;
@@ -1006,7 +1002,7 @@
             background: #B3E5FC;
         }
 
-        /* 學生／老師自訂造詞造句表單 */
+        /* 學生／老師自訂造詞造句表單（單欄簡潔設計） */
         .custom-create-box {
             margin-top: 16px;
             background: #FFFDF5;
@@ -1015,26 +1011,22 @@
             padding: 14px 16px;
         }
 
-        .custom-form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+        .custom-form-stack {
+            display: flex;
+            flex-direction: column;
             gap: 10px;
             margin-top: 10px;
         }
 
         .custom-input {
             width: 100%;
-            padding: 9px 12px;
+            padding: 10px 14px;
             border-radius: 12px;
             border: 2.5px solid var(--ink-outline);
             font-family: "Noto Sans TC", sans-serif;
             font-size: 0.95rem;
             font-weight: 700;
             background: #FFFFFF;
-        }
-
-        .custom-input.full-span {
-            grid-column: 1 / -1;
         }
 
         /* ================= 遊戲區域通用結構 ================= */
@@ -1058,8 +1050,7 @@
         }
 
         .game-title {
-            font-family: "ZCOOL KuaiLe", "Noto Sans TC", sans-serif;
-            font-size: 1.6rem;
+            font-size: 1.55rem;
             font-weight: 900;
             color: var(--ink-outline);
             display: flex;
@@ -1442,7 +1433,8 @@
             align-items: center;
             justify-content: center;
             z-index: 200;
-            padding: 20px;
+            padding: 24px 16px;
+            overflow-y: auto;
         }
 
         .modal-overlay.active {
@@ -1459,15 +1451,16 @@
             text-align: center;
             border: 4px solid var(--ink-outline);
             box-shadow: var(--sticker-shadow-lg);
-            max-height: 90vh;
-            overflow-y: auto;
+            margin: auto;
         }
 
         .modal-title {
-            font-family: "ZCOOL KuaiLe", "Noto Sans TC", sans-serif;
-            font-size: 1.85rem;
+            font-family: "Noto Sans TC", "PingFang TC", sans-serif;
+            font-size: 1.75rem;
+            font-weight: 900;
+            letter-spacing: 1px;
             color: var(--ink-outline);
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .mini-badges-row {
@@ -1498,7 +1491,7 @@
             background: linear-gradient(180deg, #FFFDF5 0%, #FFF6D6 100%);
             border: 4px double var(--ink-outline);
             border-radius: 20px;
-            padding: 18px 16px;
+            padding: 20px 18px;
             margin: 14px 0;
             box-shadow: var(--sticker-shadow-sm);
             display: none;
@@ -1509,24 +1502,42 @@
             animation: popIn 0.35s ease;
         }
 
+        .cert-heading {
+            font-family: "Noto Serif TC", "DFKai-SB", serif;
+            font-size: 1.45rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--berry-dark);
+            margin-bottom: 10px;
+        }
+
+        .cert-body-text {
+            font-family: "Noto Serif TC", "DFKai-SB", serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.95;
+            color: var(--ink-outline);
+        }
+
         .cert-name-input {
             border: none;
             border-bottom: 3px solid var(--ink-outline);
-            background: transparent;
-            font-family: "Noto Serif TC", serif;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 6px 6px 0 0;
+            font-family: "Noto Serif TC", "DFKai-SB", serif;
             font-size: 1.25rem;
             font-weight: 900;
             text-align: center;
-            width: 150px;
+            width: 155px;
             color: var(--berry-dark);
-            padding: 2px 6px;
+            padding: 2px 8px;
             outline: none;
         }
 
         .badge-unlocked {
-            margin: 6px auto;
-            width: 78px;
-            height: 78px;
+            margin: 4px auto;
+            width: 74px;
+            height: 74px;
             animation: wiggle 1.2s infinite alternate ease-in-out;
         }
 
@@ -1548,7 +1559,6 @@
             .card-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
             .memory-card { height: 86px; font-size: 1rem; }
             .mini-badges-row { grid-template-columns: repeat(3, 1fr); }
-            .custom-form-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -1780,7 +1790,7 @@
                 </div>
             </div>
 
-            <!-- 子模式 B：字卡（含「未」補充教材＋自訂與試算表同步造詞造句） -->
+            <!-- 子模式 B：字卡（含「未」補充教材＋試算表同步與自訂造詞造句） -->
             <div id="subview-cards" class="learn-subview">
                 <h2 class="section-heading" style="justify-content: center;">漢字家族繪本探索館</h2>
                 <div class="char-nav" id="char-tabs"></div>
@@ -1964,7 +1974,7 @@
             <h2 class="modal-title">森林探險榮譽徽章</h2>
             <div id="badge-display-area" style="margin: 8px 0;">
                 <div class="badge-unlocked" id="doctor-badge">
-                    <svg viewBox="0 0 100 100" width="78" height="78" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" width="74" height="74" aria-hidden="true">
                         <polygon points="50,18 92,38 50,58 8,38" fill="#4DA8DA" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/>
                         <path d="M 24 46 V 68 Q 50 82 76 68 V 46" fill="#FFD93D" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/>
                         <line x1="86" y1="40" x2="86" y2="70" stroke="#FF6B6B" stroke-width="4" stroke-linecap="round"/>
@@ -1984,10 +1994,8 @@
             </div>
 
             <div class="certificate-card" id="doctor-certificate">
-                <div style="font-family: 'ZCOOL KuaiLe', sans-serif; font-size: 1.35rem; color: var(--berry-dark); margin-bottom: 6px;">
-                    木字家族森林・榮譽證書
-                </div>
-                <p style="font-size: 0.95rem; font-weight: 700; line-height: 1.8;">
+                <div class="cert-heading">木字家族森林・榮譽證書</div>
+                <p class="cert-body-text">
                     茲證明 <input type="text" id="cert-student-name" class="cert-name-input" placeholder="輸入你的名字" onchange="saveStudentName()"> 同學<br>
                     順利通過木字家族全部五大挑戰，<br>
                     特頒發「<strong>漢字小博士</strong>」最高榮譽！
@@ -2008,8 +2016,7 @@
 
     <script>
         /* ================= 0. Google 試算表 Apps Script 串接設定 ================= */
-        // 將你在 Google Apps Script 部署取得的「網頁應用程式網址」貼在下方雙引號內：
-        const GOOGLE_SHEET_API_URL = "";
+        const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxHuQhuS4VgigBSeNYVou9w2g6g8cGNhjdbw3OwdTOu0HVVlI1vJoNEpiZP6LxXPHReUA/exec";
 
         let cloudSheetSets = { '木': [], '本': [], '末': [], '朱': [], '未': [] };
         let localCustomSets = JSON.parse(localStorage.getItem('wood_custom_word_sets') || '{"木":[],"本":[],"末":[],"朱":[],"未":[]}');
@@ -2044,11 +2051,10 @@
         async function addCustomWordAndSentence(charKey) {
             const wordInput = document.getElementById('custom-words-input');
             const sentInput = document.getElementById('custom-sentence-input');
-            const authorInput = document.getElementById('custom-author-input');
 
             const rawWords = wordInput.value.trim();
             const rawSentence = sentInput.value.trim();
-            const authorName = authorInput.value.trim() || '小小造句家';
+            const authorName = state.studentName || '自訂創作';
 
             if (!rawWords && !rawSentence) {
                 showModal('請輸入內容喔', '<p>請至少輸入一個「造詞」或一句「造句」，再按下新增按鈕！</p>');
@@ -2062,7 +2068,6 @@
                 author: authorName
             };
 
-            // 1. 立即存入瀏覽器本機並切換顯示
             if (!localCustomSets[charKey]) localCustomSets[charKey] = [];
             localCustomSets[charKey].push(newEntry);
             localStorage.setItem('wood_custom_word_sets', JSON.stringify(localCustomSets));
@@ -2074,7 +2079,6 @@
             playSound('correct');
             renderLearnArea(charKey);
 
-            // 2. 若已設定 Google 試算表網址，同步寫入雲端試算表
             if (GOOGLE_SHEET_API_URL && GOOGLE_SHEET_API_URL.startsWith('http')) {
                 try {
                     await fetch(GOOGLE_SHEET_API_URL, {
@@ -2517,15 +2521,14 @@
                             `).join('') : '<div style="color:#777; font-size:0.9rem;">此組僅新增造詞，尚無造句。</div>'}
                         </div>
 
-                        <!-- 我也要來造詞造句（自動同步到試算表與本機） -->
+                        <!-- 我也要來造詞造句（已移除輸入名字欄位） -->
                         <div class="custom-create-box">
                             <div style="font-weight: 900; font-size: 0.98rem; color: var(--wood-dark);">
                                 我也要幫「${selectedChar}」造詞與造句（新增可獲得 +5 顆星星）：
                             </div>
-                            <div class="custom-form-grid">
+                            <div class="custom-form-stack">
                                 <input type="text" id="custom-words-input" class="custom-input" placeholder="輸入詞語（多個用逗號隔開）">
-                                <input type="text" id="custom-author-input" class="custom-input" placeholder="輸入你的名字（選填）" value="${state.studentName}">
-                                <input type="text" id="custom-sentence-input" class="custom-input full-span" placeholder="試著用「${selectedChar}」寫一句完整的生活造句吧！">
+                                <input type="text" id="custom-sentence-input" class="custom-input" placeholder="試著用「${selectedChar}」寫一句完整的生活造句吧！">
                             </div>
                             <div style="text-align: right; margin-top: 10px;">
                                 <button class="nav-btn" onclick="addCustomWordAndSentence('${selectedChar}')">加入字卡並賺星星</button>
