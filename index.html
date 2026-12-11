@@ -166,7 +166,7 @@
             flex: 1;
             max-width: 960px;
             width: 100%;
-            margin: 26px auto;
+            margin: 22px auto;
             padding: 0 18px 50px;
         }
 
@@ -491,111 +491,179 @@
             flex: 1;
         }
 
-        /* ================= 漢字學習館 ================= */
-        .char-nav {
+        /* ================= 互動大樹探索館（視覺核心） ================= */
+        .tree-stage-wrapper {
+            background: var(--card-white);
+            border-radius: 30px;
+            padding: 24px 20px 30px;
+            border: 4px solid var(--ink-outline);
+            box-shadow: var(--sticker-shadow-lg);
             display: flex;
-            justify-content: center;
-            gap: 14px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
+            flex-direction: column;
+            align-items: center;
         }
 
-        .char-tab {
-            font-family: "Noto Serif TC", serif;
-            font-size: 1.8rem;
-            width: 66px;
-            height: 66px;
-            border-radius: 20px;
-            border: 3px solid var(--ink-outline);
-            background: #FFFFFF;
+        .tree-prompt-text {
+            font-family: "ZCOOL KuaiLe", "Noto Sans TC", sans-serif;
+            font-size: 1.75rem;
             color: var(--ink-outline);
+            text-align: center;
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+        }
+
+        /* 大樹舞台佔視覺核心（約70%畫面高度/寬度比例） */
+        .interactive-tree-stage {
+            width: 100%;
+            max-width: 680px;
+            min-height: 460px;
+            height: 64vh;
+            max-height: 580px;
+            border-radius: 26px;
+            border: 4px solid var(--ink-outline);
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(180deg, #DCF4FF 0%, #F4FCE8 64%, #D9B382 64%, #B5835A 100%);
+            box-shadow: inset 0 4px 12px rgba(58, 36, 22, 0.08);
+            user-select: none;
+        }
+
+        #hero-tree-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* 樹木各部位平滑過渡動畫 */
+        .tree-part {
+            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.45s ease;
+            transform-origin: center;
+        }
+
+        .clickable-zone {
             cursor: pointer;
+        }
+
+        .clickable-zone:hover {
+            filter: brightness(1.06) drop-shadow(0 0 8px rgba(255, 217, 61, 0.7));
+        }
+
+        /* 淡化其他部位 */
+        .dimmed {
+            opacity: 0.22 !important;
+        }
+
+        /* 高亮選中部位 */
+        .highlighted {
+            opacity: 1 !important;
+            filter: drop-shadow(0 0 12px rgba(255, 107, 107, 0.65));
+        }
+
+        /* 指示符號淡入動畫 */
+        .indicator-layer {
+            opacity: 0;
+            transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+
+        .indicator-layer.visible {
+            opacity: 1;
+        }
+
+        /* 漢字漸變浮現層 */
+        .char-morph-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            transform: scale(0.86);
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: rgba(255, 253, 245, 0.84);
+            backdrop-filter: blur(2px);
+        }
+
+        .char-morph-overlay.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .morphed-kanji-box {
+            width: 220px;
+            height: 220px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 900;
-            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: var(--sticker-shadow-sm);
+            margin-bottom: 8px;
         }
 
-        .char-tab:hover {
-            transform: translateY(-3px) rotate(3deg);
-            background: #FFF9D6;
-        }
-
-        .char-tab.active {
-            background: var(--sun-yellow);
-            transform: translateY(-4px) scale(1.1);
+        .morphed-info-card {
+            background: #FFFFFF;
+            border: 3px solid var(--ink-outline);
+            border-radius: 20px;
+            padding: 14px 22px;
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
             box-shadow: var(--sticker-shadow);
         }
 
-        .char-detail-card {
-            background: var(--card-white);
-            border-radius: 28px;
-            padding: 28px;
-            border: 4px solid var(--ink-outline);
-            box-shadow: var(--sticker-shadow-lg);
-        }
-
-        .char-display-box {
+        .morphed-title-row {
             display: flex;
             align-items: center;
-            gap: 28px;
-            background: #FFFDF2;
-            padding: 24px;
-            border-radius: 22px;
-            margin-bottom: 22px;
-            border: 3px dashed var(--wood-caramel);
-            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 6px;
         }
 
-        .tian-ge-box {
-            width: 176px;
-            height: 176px;
-            background-color: #FFFFFF;
-            border: 4px solid var(--berry-red);
-            border-radius: 22px;
-            padding: 14px;
-            position: relative;
-            box-shadow: var(--sticker-shadow-sm);
-            margin: 0 auto;
-            background-image:
-                linear-gradient(to right, transparent 49%, rgba(255, 107, 107, 0.3) 49%, rgba(255, 107, 107, 0.3) 51%, transparent 51%),
-                linear-gradient(to bottom, transparent 49%, rgba(255, 107, 107, 0.3) 49%, rgba(255, 107, 107, 0.3) 51%, transparent 51%);
-        }
-
-        .char-info-meta {
-            flex: 1;
-            min-width: 250px;
-        }
-
-        .char-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--grass-green);
-            color: var(--ink-outline);
-            padding: 4px 14px;
-            border-radius: 99px;
+        .morphed-char-text {
+            font-family: "Noto Serif TC", serif;
+            font-size: 2rem;
             font-weight: 900;
-            font-size: 0.88rem;
-            margin-bottom: 10px;
+            color: var(--ink-outline);
+        }
+
+        .morphed-badge {
+            background: var(--grass-green);
             border: 2px solid var(--ink-outline);
+            border-radius: 99px;
+            padding: 2px 12px;
+            font-size: 0.85rem;
+            font-weight: 900;
+        }
+
+        .morphed-desc {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #4E3728;
+            line-height: 1.55;
+        }
+
+        .tree-controls-bar {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 20px;
+            flex-wrap: wrap;
         }
 
         .audio-btn {
             background: var(--sky-blue);
             border: 3px solid var(--ink-outline);
             color: var(--ink-outline);
-            padding: 8px 18px;
+            padding: 6px 16px;
             border-radius: 99px;
             cursor: pointer;
             font-weight: 900;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            margin-top: 10px;
+            margin-top: 8px;
             box-shadow: var(--sticker-shadow-sm);
             transition: all 0.15s;
         }
@@ -603,33 +671,6 @@
         .audio-btn:hover {
             transform: translateY(-2px);
             background: #B3E5FC;
-        }
-
-        .comparison-box {
-            background: #FFF6CC;
-            border: 3px solid var(--ink-outline);
-            padding: 16px 20px;
-            border-radius: 18px;
-            margin: 18px 0;
-            font-size: 1rem;
-            box-shadow: var(--sticker-shadow-sm);
-        }
-
-        .vocab-list {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 10px;
-        }
-
-        .vocab-item {
-            background: #E8F8EC;
-            color: var(--ink-outline);
-            font-weight: 900;
-            padding: 6px 16px;
-            border-radius: 14px;
-            border: 2px solid var(--ink-outline);
-            font-size: 1rem;
         }
 
         /* ================= 遊戲區域通用結構 ================= */
@@ -760,7 +801,7 @@
             box-shadow: 0 1px 0 var(--ink-outline);
         }
 
-        /* ================= 第二關：加一筆造字大師（無框純淨畫布） ================= */
+        /* ================= 第二關：加一筆造字大師 ================= */
         .drag-workspace {
             display: flex;
             flex-direction: column;
@@ -1081,6 +1122,9 @@
             .logo-title { font-size: 1.15rem; }
             .nav-btn span.btn-text { display: none; }
             .hero-title { font-size: 1.65rem; }
+            .interactive-tree-stage { height: 56vh; min-height: 400px; }
+            .tree-prompt-text { font-size: 1.4rem; }
+            .morphed-kanji-box { width: 170px; height: 170px; }
             .quiz-options { grid-template-columns: repeat(3, 1fr); }
             .card-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
             .memory-card { height: 86px; font-size: 1rem; }
@@ -1155,11 +1199,11 @@
                 </div>
 
                 <p class="hero-desc">
-                    這五位長得很像的漢字兄弟，秘密就藏在「那一筆指示符號」的位置與長短裡！快翻開漢字繪本或挑戰五大關卡，蒐集滿天星星吧！
+                    這五位長得很像的漢字兄弟，秘密就藏在樹木的不同部位裡！快走進互動大樹森林或挑戰五大關卡，蒐集滿天星星吧！
                 </p>
 
                 <div class="hero-actions">
-                    <button class="btn-large btn-primary" onclick="showPage('learn-section')">翻開漢字繪本館</button>
+                    <button class="btn-large btn-primary" onclick="showPage('learn-section')">探索互動大樹</button>
                     <button class="btn-large btn-secondary" onclick="scrollToStages()">進入森林闖關</button>
                 </div>
             </div>
@@ -1184,13 +1228,138 @@
             <div class="stage-grid" id="stage-grid-list"></div>
         </section>
 
-        <!-- 2. 漢字學習區塊 -->
+        <!-- 2. 互動大樹探索區（無按鈕、純樹木部位點擊互動） -->
         <section id="learn-section" class="page-section">
-            <h2 class="section-heading" style="justify-content: center;">漢字家族繪本探索館</h2>
-            <div class="char-nav" id="char-tabs"></div>
-            <div id="char-detail-container"></div>
-            <div style="text-align: center; margin-top: 26px;">
-                <button class="btn-large btn-secondary" onclick="showPage('home-section')">返回探險地圖</button>
+            <div class="tree-stage-wrapper">
+                <!-- 畫面上方僅呈現簡單引導語 -->
+                <h2 class="tree-prompt-text">看看這棵大樹！你發現了什麼？</h2>
+
+                <!-- 中央佔比約70%的完整大型樹木與地下剖面舞台 -->
+                <div class="interactive-tree-stage" id="tree-stage-box">
+                    <svg id="hero-tree-svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
+                        <defs>
+                            <!-- 泥土剖面漸層與紋理 -->
+                            <linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#C89666"/>
+                                <stop offset="100%" stop-color="#8C583A"/>
+                            </linearGradient>
+                            <!-- 樹冠漸層 -->
+                            <linearGradient id="canopyGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#7EE08A"/>
+                                <stop offset="100%" stop-color="#4BAE5A"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- 背景雲朵（裝飾用） -->
+                        <g id="tree-bg-decor" class="tree-part" opacity="0.7">
+                            <path d="M 70 85 Q 85 65 110 75 Q 130 60 150 80 Q 165 85 155 100 L 65 100 Q 55 90 70 85 Z" fill="#FFFFFF"/>
+                            <path d="M 440 65 Q 455 45 480 55 Q 500 40 520 60 Q 535 65 525 80 L 435 80 Q 425 70 440 65 Z" fill="#FFFFFF"/>
+                        </g>
+
+                        <!-- 地面剖面層（地平線在 y=325） -->
+                        <g id="tree-soil-layer" class="tree-part">
+                            <!-- 地下泥土剖面 -->
+                            <rect x="0" y="325" width="600" height="175" fill="url(#soilGrad)"/>
+                            <!-- 泥土剖面小石子與土層紋路 -->
+                            <circle cx="95" cy="375" r="7" fill="#734429" opacity="0.55"/>
+                            <circle cx="150" cy="440" r="10" fill="#734429" opacity="0.45"/>
+                            <circle cx="470" cy="390" r="8" fill="#734429" opacity="0.55"/>
+                            <circle cx="520" cy="450" r="12" fill="#734429" opacity="0.4"/>
+                            <path d="M 35 415 Q 90 408 135 420" fill="none" stroke="#734429" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                            <path d="M 430 435 Q 490 425 560 440" fill="none" stroke="#734429" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                            <!-- 地表草皮剖面邊界 -->
+                            <rect x="0" y="317" width="600" height="14" fill="#6BCB77" stroke="#3A2416" stroke-width="3.5"/>
+                        </g>
+
+                        <!-- 1. 地下樹根區域（點擊觸發「本」） -->
+                        <g id="part-roots" class="tree-part clickable-zone" onclick="triggerTreeExplore('本')">
+                            <!-- 擴大透明點擊感應區，方便平板觸控 -->
+                            <rect x="150" y="325" width="300" height="160" fill="transparent"/>
+                            <!-- 主根與左右側根 -->
+                            <path d="M 300 325 L 300 455" fill="none" stroke="#8D5524" stroke-width="20" stroke-linecap="round"/>
+                            <path d="M 294 335 Q 245 385 185 435" fill="none" stroke="#8D5524" stroke-width="16" stroke-linecap="round"/>
+                            <path d="M 306 335 Q 355 385 415 435" fill="none" stroke="#8D5524" stroke-width="16" stroke-linecap="round"/>
+                            <path d="M 255 375 Q 225 415 215 452" fill="none" stroke="#8D5524" stroke-width="10" stroke-linecap="round"/>
+                            <path d="M 345 375 Q 375 415 385 452" fill="none" stroke="#8D5524" stroke-width="10" stroke-linecap="round"/>
+                            <!-- 樹根外框描邊質感 -->
+                            <path d="M 300 325 L 300 455 M 294 335 Q 245 385 185 435 M 306 335 Q 355 385 415 435" fill="none" stroke="#3A2416" stroke-width="3.5" stroke-linecap="round" opacity="0.35"/>
+
+                            <!-- 樹根紅色指示符號（預設隱藏） -->
+                            <g id="ind-ben" class="indicator-layer">
+                                <line x1="215" y1="395" x2="385" y2="395" stroke="#FF4D4D" stroke-width="14" stroke-linecap="round"/>
+                                <line x1="215" y1="395" x2="385" y2="395" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                            </g>
+                        </g>
+
+                        <!-- 2. 樹冠與樹梢區域（點擊觸發「末」） -->
+                        <g id="part-canopy" class="tree-part clickable-zone" onclick="triggerTreeExplore('末')">
+                            <!-- 蓬鬆繪本大樹冠 -->
+                            <circle cx="300" cy="122" r="88" fill="url(#canopyGrad)" stroke="#3A2416" stroke-width="4.5"/>
+                            <circle cx="205" cy="162" r="68" fill="url(#canopyGrad)" stroke="#3A2416" stroke-width="4.5"/>
+                            <circle cx="395" cy="162" r="68" fill="url(#canopyGrad)" stroke="#3A2416" stroke-width="4.5"/>
+                            <circle cx="245" cy="195" r="56" fill="#5CC46B"/>
+                            <circle cx="355" cy="195" r="56" fill="#5CC46B"/>
+                            <circle cx="300" cy="155" r="78" fill="#6BCB77"/>
+                            <!-- 樹冠上方樹梢嫩葉細節 -->
+                            <path d="M 285 68 Q 300 45 315 68" fill="none" stroke="#3A2416" stroke-width="4" stroke-linecap="round"/>
+                            <ellipse cx="278" cy="64" rx="10" ry="6" transform="rotate(-25 278 64)" fill="#A3F0AC" stroke="#3A2416" stroke-width="2.5"/>
+                            <ellipse cx="322" cy="64" rx="10" ry="6" transform="rotate(25 322 64)" fill="#A3F0AC" stroke="#3A2416" stroke-width="2.5"/>
+
+                            <!-- 樹梢紅色長橫指示符號（預設隱藏） -->
+                            <g id="ind-mo" class="indicator-layer">
+                                <line x1="185" y1="78" x2="415" y2="78" stroke="#FF4D4D" stroke-width="14" stroke-linecap="round"/>
+                                <line x1="185" y1="78" x2="415" y2="78" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                            </g>
+                        </g>
+
+                        <!-- 3. 樹幹與分枝區域（點擊樹幹中央觸發「朱」） -->
+                        <g id="part-trunk" class="tree-part clickable-zone" onclick="triggerTreeExplore('朱')">
+                            <!-- 主樹幹與左右主枝 -->
+                            <path d="M 278 325 L 282 165 L 318 165 L 322 325 Z" fill="#A66A38" stroke="#3A2416" stroke-width="4.5" stroke-linejoin="round"/>
+                            <!-- 左右伸展樹枝 -->
+                            <path d="M 286 215 Q 235 190 195 162" fill="none" stroke="#8D5524" stroke-width="18" stroke-linecap="round"/>
+                            <path d="M 314 215 Q 365 190 405 162" fill="none" stroke="#8D5524" stroke-width="18" stroke-linecap="round"/>
+                            <!-- 樹皮紋理 -->
+                            <line x1="294" y1="275" x2="294" y2="305" stroke="#3A2416" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+                            <line x1="308" y1="245" x2="308" y2="270" stroke="#3A2416" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+
+                            <!-- 樹幹中央剖面：赤心木紅色指示符號（預設隱藏） -->
+                            <g id="ind-zhu" class="indicator-layer">
+                                <!-- 樹幹剖面切口圓框 -->
+                                <ellipse cx="300" cy="242" rx="22" ry="30" fill="#F7E3C6" stroke="#3A2416" stroke-width="4"/>
+                                <!-- 赤紅色木心與指示點 -->
+                                <ellipse cx="300" cy="242" rx="11" ry="16" fill="#FF4D4D" stroke="#3A2416" stroke-width="2.5"/>
+                                <circle cx="300" cy="242" r="4" fill="#FFF9D6"/>
+                            </g>
+                        </g>
+                    </svg>
+
+                    <!-- 平滑動畫轉化後的漢字呈現層 -->
+                    <div class="char-morph-overlay" id="char-morph-overlay">
+                        <div class="morphed-kanji-box" id="morphed-kanji-svg"></div>
+                        <div class="morphed-info-card">
+                            <div class="morphed-title-row">
+                                <span class="morphed-char-text" id="morphed-char-title">木 (mù)</span>
+                                <span class="morphed-badge" id="morphed-char-type">象形字</span>
+                            </div>
+                            <p class="morphed-desc" id="morphed-char-desc"></p>
+                            <button class="audio-btn" id="morphed-audio-btn">
+                                <svg class="inline-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                    <polygon points="4,9 9,9 14,5 14,19 9,15 4,15" fill="#FFD93D" stroke="#3A2416" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M17 8a5 5 0 0 1 0 8" fill="none" stroke="#3A2416" stroke-width="2.2" stroke-linecap="round"/>
+                                </svg>
+                                聽發音與詞語
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部操作列：僅提供「看看整棵樹」、重看大樹與返回地圖 -->
+                <div class="tree-controls-bar">
+                    <button class="btn-large btn-primary" onclick="triggerTreeExplore('木')">看看整棵樹</button>
+                    <button class="btn-large btn-ghost" id="reset-tree-btn" style="display: none;" onclick="resetInteractiveTree()">回到大樹觀察</button>
+                    <button class="btn-large btn-secondary" onclick="showPage('home-section')">返回探險地圖</button>
+                </div>
             </div>
         </section>
 
@@ -1230,12 +1399,10 @@
                 <div class="drag-workspace">
                     <div class="clean-char-canvas" id="s2-canvas">
                         <svg id="s2-svg-board" viewBox="0 0 200 200" width="220" height="220">
-                            <!-- 基礎「木」字筆畫 -->
                             <line x1="42" y1="78" x2="158" y2="78" stroke="#8D5524" stroke-width="14" stroke-linecap="round"/>
                             <line x1="100" y1="24" x2="100" y2="176" stroke="#8D5524" stroke-width="14" stroke-linecap="round"/>
                             <path d="M 100 78 Q 56 125 34 152" fill="none" stroke="#8D5524" stroke-width="14" stroke-linecap="round"/>
                             <path d="M 100 78 Q 144 125 166 152" fill="none" stroke="#8D5524" stroke-width="14" stroke-linecap="round"/>
-                            <!-- 動態放置的紅色筆畫層 -->
                             <g id="s2-placed-layer"></g>
                         </svg>
                     </div>
@@ -1399,88 +1566,139 @@
                 char: '木',
                 pinyin: 'mù',
                 type: '象形字',
-                meaning: '畫出整棵小樹的樣子，上面有樹枝樹葉、中間是樹幹、下面有伸進泥土的樹根。',
-                comparison: '「木」是木字家族的大家長！其他四位兄弟都是在「木」身上加上特別的筆畫變出來的。',
+                meaning: '描繪整棵樹木的形態，上方是伸展的枝幹，中間是樹幹，下方是深入地底的樹根。常見詞語：樹木、木頭、積木。',
                 words: ['樹木', '木頭', '木材', '積木'],
-                sentence: '公園裡有一棵高大的樹木，夏天時大家都在樹下乘涼。',
-                svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-                    <ellipse cx="50" cy="84" rx="28" ry="6" fill="#D7B899"/>
-                    <line x1="20" y1="36" x2="80" y2="36" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <line x1="50" y1="16" x2="50" y2="84" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <path d="M 50 36 Q 25 60 16 74" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <path d="M 50 36 Q 75 60 84 74" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <circle cx="24" cy="26" r="6" fill="#6BCB77" stroke="#3A2416" stroke-width="2.5"/>
-                    <circle cx="76" cy="26" r="6" fill="#6BCB77" stroke="#3A2416" stroke-width="2.5"/>
+                svgSVG: `<svg viewBox="0 0 120 120" width="100%" height="100%">
+                    <line x1="22" y1="45" x2="98" y2="45" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="60" y1="16" x2="60" y2="104" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 45 Q 32 76 18 95" fill="none" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 45 Q 88 76 102 95" fill="none" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
                 </svg>`
             },
             '本': {
                 char: '本',
                 pinyin: 'běn',
                 type: '指事字',
-                meaning: '在「木」字最下面的樹根位置加上一橫記號，代表樹木的根本、根源。',
-                comparison: '跟「末」剛好相反：「本」的記號在下面樹根，「末」的記號在上面樹梢！',
+                meaning: '在「木」字的樹根位置加上一條紅色指示符號，表示樹木的根本與根源。常見詞語：根本、書本、原本。',
                 words: ['根本', '書本', '本領', '原本'],
-                sentence: '我們做事情要有始有終，不能忘記根本。',
-                svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-                    <line x1="20" y1="35" x2="80" y2="35" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <line x1="50" y1="15" x2="50" y2="85" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <path d="M 50 35 Q 25 60 15 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <path d="M 50 35 Q 75 60 85 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <line x1="28" y1="70" x2="72" y2="70" stroke="#FF6B6B" stroke-width="11" stroke-linecap="round"/>
+                svgSVG: `<svg viewBox="0 0 120 120" width="100%" height="100%">
+                    <line x1="22" y1="44" x2="98" y2="44" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="60" y1="16" x2="60" y2="104" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 44 Q 32 75 18 94" fill="none" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 44 Q 88 75 102 94" fill="none" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="34" y1="84" x2="86" y2="84" stroke="#FF4D4D" stroke-width="12" stroke-linecap="round"/>
                 </svg>`
             },
             '末': {
                 char: '末',
                 pinyin: 'mò',
                 type: '指事字',
-                meaning: '在「木」字最頂端的樹梢加上長長的橫畫記號，表示樹枝末端、最後。',
-                comparison: '超級比一比：末字「上長下短」（樹梢長出頭了）；未字「上短下長」！',
+                meaning: '在「木」字的樹梢頂端加上一條長橫指示符號，表示樹枝末端與最後（上長下短）。常見詞語：末端、週末、期末。',
                 words: ['末端', '週末', '期末', '始末'],
-                sentence: '到了週末，爸爸媽媽帶我們一起去郊外踏青。',
-                svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-                    <line x1="14" y1="20" x2="86" y2="20" stroke="#FF6B6B" stroke-width="11" stroke-linecap="round"/>
-                    <line x1="30" y1="39" x2="70" y2="39" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <line x1="50" y1="10" x2="50" y2="85" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <path d="M 50 39 Q 25 60 15 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <path d="M 50 39 Q 75 60 85 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                </svg>`
-            },
-            '未': {
-                char: '未',
-                pinyin: 'wèi',
-                type: '指事字',
-                meaning: '像小樹的新芽剛長出來、枝葉還沒長茂盛的樣子，引申為「尚未、未來」。',
-                comparison: '超級比一比：未字「上短下長」（小新芽短短的，還沒長大）！',
-                words: ['未來', '尚未', '未必', '未成年'],
-                sentence: '我們要好好努力學習，為美好的未來做好準備。',
-                svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-                    <line x1="30" y1="20" x2="70" y2="20" stroke="#FF6B6B" stroke-width="11" stroke-linecap="round"/>
-                    <line x1="14" y1="39" x2="86" y2="39" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <line x1="50" y1="10" x2="50" y2="85" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <path d="M 50 39 Q 25 60 15 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <path d="M 50 39 Q 75 60 85 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                svgSVG: `<svg viewBox="0 0 120 120" width="100%" height="100%">
+                    <line x1="16" y1="26" x2="104" y2="26" stroke="#FF4D4D" stroke-width="12" stroke-linecap="round"/>
+                    <line x1="34" y1="48" x2="86" y2="48" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="60" y1="12" x2="60" y2="104" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 48 Q 32 76 18 95" fill="none" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 48 Q 88 76 102 95" fill="none" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
                 </svg>`
             },
             '朱': {
                 char: '朱',
                 pinyin: 'zhū',
-                type: '指事／象形演變',
-                meaning: '在左上方多了一撇，古字標記樹木中心赤色的木心，後來引申為亮麗的「赤紅色」。',
-                comparison: '「朱」代表赤紅色，跟「木」和「未」比起來，左上方多了一道斜撇！',
+                type: '指事字（赤心木）',
+                meaning: '《說文解字》釋「朱」為赤心木，古字在木幹中央加點標示紅色樹心；演變至今成為現代楷書「朱」字。常見詞語：朱紅、朱砂。',
                 words: ['朱紅', '朱紅色', '朱砂'],
-                sentence: '古代宮殿的大門常常塗上濃厚的朱紅色，看起來非常雄偉。',
-                svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-                    <path d="M 36 12 L 18 35" stroke="#FF6B6B" stroke-width="10" stroke-linecap="round"/>
-                    <line x1="28" y1="24" x2="72" y2="24" stroke="#8D5524" stroke-width="8" stroke-linecap="round"/>
-                    <line x1="15" y1="42" x2="85" y2="42" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <line x1="50" y1="10" x2="50" y2="86" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <path d="M 50 42 Q 25 64 15 78" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <path d="M 50 42 Q 75 64 85 78" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                svgSVG: `<svg viewBox="0 0 120 120" width="100%" height="100%">
+                    <!-- 標準現代楷書「朱」字結構：左撇、上短橫、下長橫、中豎、左右撇捺 -->
+                    <path d="M 43 16 L 24 42" stroke="#3A2416" stroke-width="10" stroke-linecap="round"/>
+                    <line x1="35" y1="31" x2="88" y2="31" stroke="#3A2416" stroke-width="10" stroke-linecap="round"/>
+                    <line x1="18" y1="53" x2="102" y2="53" stroke="#3A2416" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="60" y1="12" x2="60" y2="106" stroke="#3A2416" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 53 Q 33 80 18 98" fill="none" stroke="#3A2416" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 60 53 Q 87 80 102 98" fill="none" stroke="#3A2416" stroke-width="11" stroke-linecap="round"/>
                 </svg>`
             }
         };
 
-        /* ================= 2. 狀態管理與音效 ================= */
+        /* ================= 2. 互動大樹探索動畫控制 ================= */
+        let treeAnimTimer = null;
+
+        function resetInteractiveTree() {
+            clearTimeout(treeAnimTimer);
+            const parts = ['part-roots', 'part-canopy', 'part-trunk', 'tree-soil-layer', 'tree-bg-decor'];
+            parts.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.remove('dimmed', 'highlighted');
+                    el.style.transform = '';
+                }
+            });
+
+            ['ind-ben', 'ind-mo', 'ind-zhu'].forEach(id => {
+                document.getElementById(id)?.classList.remove('visible');
+            });
+
+            document.getElementById('char-morph-overlay')?.classList.remove('active');
+            document.getElementById('reset-tree-btn').style.display = 'none';
+        }
+
+        function triggerTreeExplore(charKey) {
+            resetInteractiveTree();
+            const roots = document.getElementById('part-roots');
+            const canopy = document.getElementById('part-canopy');
+            const trunk = document.getElementById('part-trunk');
+            const soil = document.getElementById('tree-soil-layer');
+            const bg = document.getElementById('tree-bg-decor');
+
+            if (charKey === '木') {
+                // 1. 整棵樹淡化樹冠與背景，突顯樹幹、主枝與樹根聚攏成「木」
+                canopy.classList.add('dimmed');
+                bg.classList.add('dimmed');
+                trunk.classList.add('highlighted');
+                roots.classList.add('highlighted');
+            } else if (charKey === '本') {
+                // 2. 點擊樹根：樹根亮起、其餘淡化、顯示紅色指示橫
+                canopy.classList.add('dimmed');
+                trunk.classList.add('dimmed');
+                bg.classList.add('dimmed');
+                roots.classList.add('highlighted');
+                document.getElementById('ind-ben').classList.add('visible');
+            } else if (charKey === '末') {
+                // 3. 點擊樹梢：樹冠樹梢亮起、其餘淡化、顯示紅色長橫指示符號
+                roots.classList.add('dimmed');
+                trunk.classList.add('dimmed');
+                soil.classList.add('dimmed');
+                bg.classList.add('dimmed');
+                canopy.classList.add('highlighted');
+                document.getElementById('ind-mo').classList.add('visible');
+            } else if (charKey === '朱') {
+                // 4. 點擊樹幹中央：顯示剖面赤心木紅點與指示標記
+                canopy.classList.add('dimmed');
+                roots.classList.add('dimmed');
+                soil.classList.add('dimmed');
+                bg.classList.add('dimmed');
+                trunk.classList.add('highlighted');
+                document.getElementById('ind-zhu').classList.add('visible');
+            }
+
+            playSound('correct');
+
+            // 停頓展示指示符號後，平滑過渡呈現大型楷書漢字與解說
+            treeAnimTimer = setTimeout(() => {
+                const data = CHAR_DATABASE[charKey];
+                document.getElementById('morphed-kanji-svg').innerHTML = data.svgSVG;
+                document.getElementById('morphed-char-title').innerText = `${data.char} (${data.pinyin})`;
+                document.getElementById('morphed-char-type').innerText = data.type;
+                document.getElementById('morphed-char-desc').innerText = data.meaning;
+                document.getElementById('morphed-audio-btn').onclick = () => speakText(`${data.char}，${data.words.join('，')}`);
+
+                document.getElementById('char-morph-overlay').classList.add('active');
+                document.getElementById('reset-tree-btn').style.display = 'inline-flex';
+            }, 950);
+        }
+
+        /* ================= 3. 狀態管理與音效 ================= */
         let state = {
             stars: parseInt(localStorage.getItem('wood_stars') || '0'),
             completedStages: JSON.parse(localStorage.getItem('wood_stages') || '[false,false,false,false,false]'),
@@ -1589,7 +1807,7 @@
             document.getElementById(pageId).classList.add('active');
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            if (pageId === 'learn-section') renderLearnArea('木');
+            if (pageId === 'learn-section') resetInteractiveTree();
             if (pageId === 'stage1-section') initStage1();
             if (pageId === 'stage2-section') initStage2();
             if (pageId === 'stage3-section') initStage3();
@@ -1622,57 +1840,6 @@
             `}).join('');
         }
 
-        /* ================= 3. 漢字學習區邏輯 ================= */
-        function renderLearnArea(selectedChar) {
-            const tabs = document.getElementById('char-tabs');
-            tabs.innerHTML = Object.keys(CHAR_DATABASE).map(c => `
-                <div class="char-tab ${c === selectedChar ? 'active' : ''}" onclick="renderLearnArea('${c}')">${c}</div>
-            `).join('');
-
-            const data = CHAR_DATABASE[selectedChar];
-            const detailBox = document.getElementById('char-detail-container');
-            detailBox.innerHTML = `
-                <div class="char-detail-card">
-                    <div class="char-display-box">
-                        <div class="tian-ge-box">
-                            ${data.svgSVG}
-                        </div>
-                        <div class="char-info-meta">
-                            <div class="char-tag">${data.type}</div>
-                            <h2 style="font-size: 2.5rem; margin-bottom: 6px;">
-                                <span class="serif-char">${data.char}</span> <span style="font-size: 1.25rem; color: #6E5341;">(${data.pinyin})</span>
-                            </h2>
-                            <div style="font-size: 1.05rem; margin-bottom: 10px;"><strong>字義小故事：</strong>${data.meaning}</div>
-                            <button class="audio-btn" onclick="speakText('${data.char}，${data.words.join('，')}')">
-                                <svg class="inline-svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                                    <polygon points="4,9 9,9 14,5 14,19 9,15 4,15" fill="#FFD93D" stroke="#3A2416" stroke-width="2" stroke-linejoin="round"/>
-                                    <path d="M17 8a5 5 0 0 1 0 8" fill="none" stroke="#3A2416" stroke-width="2.2" stroke-linecap="round"/>
-                                </svg>
-                                點擊聽發音
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="comparison-box">
-                        <strong>筆畫與字形小秘密：</strong><br>
-                        ${data.comparison}
-                    </div>
-
-                    <div style="margin-top: 18px;">
-                        <strong>常見生活詞語：</strong>
-                        <div class="vocab-list">
-                            ${data.words.map(w => `<span class="vocab-item">${w}</span>`).join('')}
-                        </div>
-                    </div>
-
-                    <div style="margin-top: 18px; background: #F4FBFF; padding: 14px 18px; border-radius: 16px; border: 2px solid var(--ink-outline);">
-                        <strong>造句範例：</strong>
-                        <p style="margin-top: 4px; font-weight: 500;">${data.sentence}</p>
-                    </div>
-                </div>
-            `;
-        }
-
         /* ================= 4. 第一關：漢字眼力大考驗 ================= */
         let s1Questions = [];
         let s1Index = 0;
@@ -1684,7 +1851,7 @@
             { display: '上長下短', q: '請問哪一個漢字上方橫畫【較長】，表示樹枝末端？', ans: '末', exp: '末字的上方橫畫較長（上長下短）！' },
             { display: '上短下長', q: '請問哪一個漢字上方橫畫【較短】，表示未來、尚未？', ans: '未', exp: '未字的上方橫畫較短（上短下長）！' },
             { display: '木＋下橫', q: '指示符號位於樹木【根部】下方，代表根本的是哪個字？', ans: '本', exp: '本字在木字底部加上指示短橫！' },
-            { display: '赤紅色', q: '左上方多了一撇，字義引申為【赤紅色】的是哪個字？', ans: '朱', exp: '朱字的字義代表赤紅色！' },
+            { display: '赤紅色', q: '古文字在木幹中央標示赤紅木心，引申為【赤紅色】的是哪個字？', ans: '朱', exp: '朱字的字義代表赤紅色！' },
             { display: '象形原型', q: '描繪樹木枝幹與樹根全貌的象形基礎字是哪一個？', ans: '木', exp: '木是象形字，描繪樹木形態！' },
             { display: '週＿', q: '詞語「週＿」中，代表一週最後一天的正確漢字是？', ans: '末', exp: '週末指一週的末端，應使用「末」！' },
             { display: '＿來', q: '詞語「＿來」中，代表時間還沒有發生的正確漢字是？', ans: '未', exp: '未來指尚未發生的時間，應使用「未」！' }
@@ -1754,10 +1921,10 @@
             showModal('第一關過關啦！', `<p>恭喜完成「漢字眼力大考驗」！</p><p style="margin-top:8px;">本關共獲得：<strong>${s1Score}</strong> 顆星星！</p>`, () => showPage('home-section'));
         }
 
-        /* ================= 5. 第二關：加一筆造字大師（支援短橫、長橫、一撇） ================= */
+        /* ================= 5. 第二關：加一筆造字大師 ================= */
         let s2Targets = ['本', '末', '未', '朱'];
         let s2TargetIndex = 0;
-        let s2PlacedData = null; // { region: 'top' | 'top-left' | 'bottom', stroke: '...' }
+        let s2PlacedData = null;
         let s2SelectedStroke = null;
 
         function initStage2() {
@@ -1784,7 +1951,6 @@
             let svgMarkup = '';
 
             if (strokeType === 'left-slash') {
-                // 畫出左上角一撇（若放在上方區域則顯示在標準「朱」字左撇位置）
                 if (region === 'top-left' || region === 'top') {
                     svgMarkup = `
                         <line x1="66" y1="46" x2="146" y2="46" stroke="#8D5524" stroke-width="12" stroke-linecap="round"/>
@@ -1878,7 +2044,8 @@
                 addStars(10);
                 s2TargetIndex++;
                 if (s2TargetIndex < s2Targets.length) {
-                    showModal('造字成功！', `<p style="font-size:1.2rem; color:var(--grass-dark);">成功變出「${target}」字啦！</p><p style="margin-top:8px;">${CHAR_DATABASE[target].meaning}</p>`, loadS2Target);
+                    const expText = CHAR_DATABASE[target] ? CHAR_DATABASE[target].meaning : '未字上方橫畫較短，代表枝葉尚未長大茂盛！';
+                    showModal('造字成功！', `<p style="font-size:1.2rem; color:var(--grass-dark);">成功變出「${target}」字啦！</p><p style="margin-top:8px;">${expText}</p>`, loadS2Target);
                 } else {
                     markStageComplete(1);
                     playSound('win');
@@ -1999,7 +2166,7 @@
                 { a: '本', b: '樹根加一橫' },
                 { a: '末', b: '上長下短' },
                 { a: '未', b: '上短下長' },
-                { a: '朱', b: '左上方加一撇' },
+                { a: '朱', b: '赤心木紅心' },
                 { a: '指事字', b: '木＋指示符號' }
             ],
             medium: [
@@ -2105,7 +2272,7 @@
                 target: '朱',
                 clues: [
                     '線索 1：我與傳統文化中的「顏色」密切相關。',
-                    '線索 2：我的左上方多了一撇，代表亮麗的赤紅色。',
+                    '線索 2：《說文解字》說我是赤心木，古字在木幹中央標記紅色樹心。',
                     '線索 3：宮殿大門上濃厚的「赤紅色」就是用我來形容。'
                 ]
             },
@@ -2215,7 +2382,7 @@
             document.getElementById('user-stars').innerText = state.stars;
             renderStageGrid();
             updateProgressUI();
-            renderLearnArea('木');
+            resetInteractiveTree();
         };
     </script>
 </body>
