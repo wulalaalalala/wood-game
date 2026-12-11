@@ -315,19 +315,19 @@
         .hero-chars-preview {
             display: flex;
             justify-content: center;
-            gap: 12px;
+            gap: 14px;
             margin: 18px auto;
             flex-wrap: wrap;
         }
 
         .mini-char-chip {
-            width: 54px;
-            height: 54px;
+            width: 58px;
+            height: 58px;
             background: #FFF9E6;
             border: 3px solid var(--ink-outline);
             border-radius: 16px;
             font-family: "Noto Serif TC", serif;
-            font-size: 1.65rem;
+            font-size: 1.75rem;
             font-weight: 900;
             color: var(--wood-dark);
             display: flex;
@@ -700,7 +700,7 @@
             flex-wrap: wrap;
         }
 
-        /* ================= 模式二：五字繪本卡片 + 造詞造句 ================= */
+        /* ================= 模式二：字卡 + 造詞造句 ================= */
         .char-nav {
             display: flex;
             justify-content: center;
@@ -725,6 +725,7 @@
             font-weight: 900;
             transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
             box-shadow: var(--sticker-shadow-sm);
+            position: relative;
         }
 
         .char-tab:hover {
@@ -736,6 +737,53 @@
             background: var(--sun-yellow);
             transform: translateY(-4px) scale(1.1);
             box-shadow: var(--sticker-shadow);
+        }
+
+        .char-tab.is-supplement {
+            border-style: dashed;
+            background: #F4F8FF;
+        }
+
+        .char-tab.is-supplement.active {
+            background: #CBEFFF;
+            border-style: solid;
+        }
+
+        .supplement-mini-tag {
+            position: absolute;
+            top: -10px;
+            right: -8px;
+            background: var(--berry-red);
+            color: #FFFFFF;
+            font-family: "Noto Sans TC", sans-serif;
+            font-size: 0.68rem;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 99px;
+            border: 2px solid var(--ink-outline);
+        }
+
+        .supplement-banner {
+            background: #E8F6FF;
+            border: 3px dashed var(--sky-deep);
+            border-radius: 18px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 900;
+            color: var(--ink-outline);
+        }
+
+        .supplement-pill {
+            background: var(--sky-deep);
+            color: #FFFFFF;
+            padding: 3px 12px;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            border: 2px solid var(--ink-outline);
+            flex-shrink: 0;
         }
 
         .char-detail-card {
@@ -854,12 +902,6 @@
             color: var(--ink-outline);
         }
 
-        .ai-action-group {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
         .ai-gen-btn {
             background: var(--sun-yellow);
             color: var(--ink-outline);
@@ -879,11 +921,6 @@
         .ai-gen-btn:hover {
             transform: translateY(-2px);
             background: #FFE566;
-        }
-
-        .ai-gen-btn:disabled {
-            opacity: 0.6;
-            cursor: wait;
         }
 
         .vocab-list {
@@ -1046,9 +1083,9 @@
 
         .quiz-options {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 12px;
-            max-width: 560px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            max-width: 480px;
             margin: 0 auto;
         }
 
@@ -1058,7 +1095,7 @@
             border: 3px solid var(--ink-outline);
             padding: 14px 8px;
             border-radius: 18px;
-            font-size: 1.75rem;
+            font-size: 1.85rem;
             font-weight: 900;
             cursor: pointer;
             transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -1207,18 +1244,18 @@
         .med-char-btns {
             display: flex;
             justify-content: center;
-            gap: 10px;
+            gap: 12px;
             margin-top: 12px;
         }
 
         .med-btn {
             font-family: "Noto Serif TC", serif;
-            width: 48px;
-            height: 48px;
+            width: 52px;
+            height: 52px;
             border-radius: 14px;
             border: 3px solid var(--ink-outline);
             background: #FFFFFF;
-            font-size: 1.35rem;
+            font-size: 1.45rem;
             font-weight: 900;
             cursor: pointer;
             color: var(--ink-outline);
@@ -1343,7 +1380,7 @@
             transform: translateX(0);
         }
 
-        /* ================= 卡通彈窗設計 ================= */
+        /* ================= 榮譽徽章與小博士證書彈窗 ================= */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -1364,12 +1401,14 @@
         .modal-content {
             background: #FFFFFF;
             border-radius: 28px;
-            padding: 32px 26px;
-            max-width: 460px;
+            padding: 28px 24px;
+            max-width: 520px;
             width: 100%;
             text-align: center;
             border: 4px solid var(--ink-outline);
             box-shadow: var(--sticker-shadow-lg);
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .modal-title {
@@ -1379,10 +1418,63 @@
             margin-bottom: 14px;
         }
 
+        .mini-badges-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 14px 0;
+        }
+
+        .stage-medal-item {
+            background: #F4EFE6;
+            border: 2.5px solid var(--ink-outline);
+            border-radius: 14px;
+            padding: 8px 4px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            opacity: 0.45;
+            transition: all 0.2s;
+        }
+
+        .stage-medal-item.earned {
+            background: #FFF3B0;
+            opacity: 1;
+            box-shadow: 0 3px 0 var(--ink-outline);
+        }
+
+        .certificate-card {
+            background: linear-gradient(180deg, #FFFDF5 0%, #FFF6D6 100%);
+            border: 4px double var(--ink-outline);
+            border-radius: 20px;
+            padding: 18px 16px;
+            margin: 14px 0;
+            box-shadow: var(--sticker-shadow-sm);
+            display: none;
+        }
+
+        .certificate-card.unlocked {
+            display: block;
+            animation: popIn 0.35s ease;
+        }
+
+        .cert-name-input {
+            border: none;
+            border-bottom: 3px solid var(--ink-outline);
+            background: transparent;
+            font-family: "Noto Serif TC", serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            text-align: center;
+            width: 150px;
+            color: var(--berry-dark);
+            padding: 2px 6px;
+            outline: none;
+        }
+
         .badge-unlocked {
-            margin: 8px auto;
-            width: 84px;
-            height: 84px;
+            margin: 6px auto;
+            width: 78px;
+            height: 78px;
             animation: wiggle 1.2s infinite alternate ease-in-out;
         }
 
@@ -1400,9 +1492,10 @@
             .interactive-tree-stage { height: 56vh; min-height: 400px; }
             .tree-prompt-text { font-size: 1.4rem; }
             .morphed-kanji-box { width: 170px; height: 170px; }
-            .quiz-options { grid-template-columns: repeat(3, 1fr); }
+            .quiz-options { grid-template-columns: repeat(2, 1fr); }
             .card-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
             .memory-card { height: 86px; font-size: 1rem; }
+            .mini-badges-row { grid-template-columns: repeat(3, 1fr); }
         }
     </style>
 </head>
@@ -1445,7 +1538,7 @@
 
     <!-- 主內容區 -->
     <main>
-        <!-- 1. 首頁區塊 -->
+        <!-- 1. 首頁區塊（僅呈現「木、本、末、朱」四位核心成員） -->
         <section id="home-section" class="page-section active">
             <div class="hero-card">
                 <div class="mascot-row">
@@ -1460,7 +1553,7 @@
                         <circle cx="34" cy="49" r="4" fill="#FF8E8E"/>
                         <circle cx="66" cy="49" r="4" fill="#FF8E8E"/>
                     </svg>
-                    <div class="mascot-bubble">嗨！我是森林小精靈「木木」，一起來認識我的五位家族成員吧！</div>
+                    <div class="mascot-bubble">嗨！我是森林小精靈「木木」，一起來認識木字家族的四位成員吧！</div>
                 </div>
 
                 <h1 class="hero-title">木字家族的奇妙漢字森林</h1>
@@ -1469,17 +1562,16 @@
                     <div class="mini-char-chip">木</div>
                     <div class="mini-char-chip">本</div>
                     <div class="mini-char-chip">末</div>
-                    <div class="mini-char-chip">未</div>
                     <div class="mini-char-chip">朱</div>
                 </div>
 
                 <p class="hero-desc">
-                    這五位長得很像的漢字兄弟，秘密就藏在樹木的不同部位與筆畫裡！快來探索互動大樹、翻閱五字繪本卡片，或挑戰五大闖關遊戲吧！
+                    這四位長得很像的漢字兄弟，秘密就藏在樹木的不同部位與筆畫裡！快來探索互動大樹、翻閱字卡故事，或挑戰五大闖關遊戲吧！
                 </p>
 
                 <div class="hero-actions">
                     <button class="btn-large btn-primary" onclick="openLearnPage('tree')">探索互動大樹</button>
-                    <button class="btn-large btn-sky" onclick="openLearnPage('cards')">五字繪本卡片</button>
+                    <button class="btn-large btn-sky" onclick="openLearnPage('cards')">漢字繪本字卡</button>
                     <button class="btn-large btn-secondary" onclick="scrollToStages()">進入森林闖關</button>
                 </div>
             </div>
@@ -1504,7 +1596,7 @@
             <div class="stage-grid" id="stage-grid-list"></div>
         </section>
 
-        <!-- 2. 漢字學習探索區（同時包含「互動大樹」與「五字繪本卡片」） -->
+        <!-- 2. 漢字學習探索區（包含「互動大樹」與「字卡（含未字補充教材）」） -->
         <section id="learn-section" class="page-section">
             <div class="learn-mode-switch">
                 <button class="mode-pill-btn active" id="btn-mode-tree" onclick="switchLearnSubView('tree')">
@@ -1520,7 +1612,7 @@
                         <line x1="12" y1="4" x2="12" y2="20" stroke="#FF6B6B" stroke-width="1.5"/>
                         <line x1="4" y1="12" x2="20" y2="12" stroke="#FF6B6B" stroke-width="1.5"/>
                     </svg>
-                    五字繪本卡片
+                    漢字繪本字卡
                 </button>
             </div>
 
@@ -1635,7 +1727,7 @@
                 </div>
             </div>
 
-            <!-- 子模式 B：五字繪本卡片 -->
+            <!-- 子模式 B：字卡（含「未」補充內容） -->
             <div id="subview-cards" class="learn-subview">
                 <h2 class="section-heading" style="justify-content: center;">漢字家族繪本探索館</h2>
                 <div class="char-nav" id="char-tabs"></div>
@@ -1652,7 +1744,7 @@
                 <div class="game-header">
                     <div class="game-title">第一關：漢字眼力大考驗</div>
                     <div class="game-score-board">
-                        <div class="pill-stat">題數 <span id="s1-progress">1/7</span></div>
+                        <div class="pill-stat">題數 <span id="s1-progress">1/6</span></div>
                         <div class="timer-badge">倒數 <span id="s1-timer">15</span>s</div>
                     </div>
                 </div>
@@ -1740,7 +1832,6 @@
                             <button class="med-btn" onclick="applyMedChar('木')">木</button>
                             <button class="med-btn" onclick="applyMedChar('本')">本</button>
                             <button class="med-btn" onclick="applyMedChar('末')">末</button>
-                            <button class="med-btn" onclick="applyMedChar('未')">未</button>
                             <button class="med-btn" onclick="applyMedChar('朱')">朱</button>
                         </div>
                     </div>
@@ -1814,13 +1905,13 @@
         </div>
     </div>
 
-    <!-- 學習紀錄與成就彈窗 -->
+    <!-- 學習紀錄與成就彈窗（升級五關徽章牆＋小博士榮譽證書） -->
     <div class="modal-overlay" id="record-modal">
         <div class="modal-content">
             <h2 class="modal-title">森林探險榮譽徽章</h2>
-            <div id="badge-display-area" style="margin: 12px 0;">
+            <div id="badge-display-area" style="margin: 8px 0;">
                 <div class="badge-unlocked" id="doctor-badge">
-                    <svg viewBox="0 0 100 100" width="84" height="84" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" width="78" height="78" aria-hidden="true">
                         <polygon points="50,18 92,38 50,58 8,38" fill="#4DA8DA" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/>
                         <path d="M 24 46 V 68 Q 50 82 76 68 V 46" fill="#FFD93D" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/>
                         <line x1="86" y1="40" x2="86" y2="70" stroke="#FF6B6B" stroke-width="4" stroke-linecap="round"/>
@@ -1828,9 +1919,31 @@
                     </svg>
                 </div>
                 <h3 id="doctor-title-text" style="color: var(--grass-dark);">漢字小博士（尚未解鎖）</h3>
-                <p style="font-size: 0.9rem; font-weight: 700; color: #6E5341; margin-top: 4px;">通過全部 5 個關卡就能獲得小博士徽章喔！</p>
+                <p style="font-size: 0.88rem; font-weight: 700; color: #6E5341; margin-top: 4px;">集滿下方五枚關卡徽章，即可解鎖「漢字小博士榮譽證書」！</p>
             </div>
-            <div style="text-align: left; background: #FFF9D6; border: 3px solid var(--ink-outline); padding: 16px 20px; border-radius: 18px; margin: 16px 0; display: flex; flex-direction: column; gap: 8px; font-weight: 700;">
+
+            <!-- 五關專屬徽章蒐集牆 -->
+            <div class="mini-badges-row" id="stage-medals-wall">
+                <div class="stage-medal-item" id="medal-0">第一關<br>眼力達人</div>
+                <div class="stage-medal-item" id="medal-1">第二關<br>造字大師</div>
+                <div class="stage-medal-item" id="medal-2">第三關<br>漢字醫生</div>
+                <div class="stage-medal-item" id="medal-3">第四關<br>記憶之王</div>
+                <div class="stage-medal-item" id="medal-4">第五關<br>森林偵探</div>
+            </div>
+
+            <!-- 全通關解鎖：漢字小博士專屬榮譽證書 -->
+            <div class="certificate-card" id="doctor-certificate">
+                <div style="font-family: 'ZCOOL KuaiLe', sans-serif; font-size: 1.35rem; color: var(--berry-dark); margin-bottom: 6px;">
+                    木字家族森林・榮譽證書
+                </div>
+                <p style="font-size: 0.95rem; font-weight: 700; line-height: 1.8;">
+                    茲證明 <input type="text" id="cert-student-name" class="cert-name-input" placeholder="輸入你的名字" onchange="saveStudentName()"> 同學<br>
+                    順利通過木字家族全部五大挑戰，<br>
+                    特頒發「<strong>漢字小博士</strong>」最高榮譽！
+                </p>
+            </div>
+
+            <div style="text-align: left; background: #FFF9D6; border: 3px solid var(--ink-outline); padding: 14px 18px; border-radius: 18px; margin: 14px 0; display: flex; flex-direction: column; gap: 6px; font-weight: 700;">
                 <div>蒐集總星星：<strong id="rec-stars">0</strong> 顆</div>
                 <div>答題正確數：<strong id="rec-correct">0</strong> 題</div>
                 <div>答題正確率：<strong id="rec-accuracy">0%</strong></div>
@@ -1903,14 +2016,15 @@
             }
         };
 
-        /* ================= 2. 五字繪本卡片 + 造詞造句資料庫 ================= */
+        /* ================= 2. 字卡資料庫（含「未」字補充教材標記） ================= */
         const CARD_CHAR_DATABASE = {
             '木': {
                 char: '木',
                 pinyin: 'mù',
                 type: '象形字',
+                isSupplement: false,
                 meaning: '畫出整棵小樹的樣子，上面有樹枝樹葉、中間是樹幹、下面有伸進泥土的樹根。',
-                comparison: '「木」是木字家族的大家長！其他四位兄弟都是在「木」身上加上特別的筆畫變出來的。',
+                comparison: '「木」是木字家族的大家長！其他成員都是在「木」身上加上特別的筆畫或演變出來的。',
                 wordSets: [
                     {
                         words: ['樹木', '木頭', '木材', '積木'],
@@ -1948,6 +2062,7 @@
                 char: '本',
                 pinyin: 'běn',
                 type: '指事字',
+                isSupplement: false,
                 meaning: '在「木」字最下面的樹根位置加上一橫記號，代表樹木的根本、根源。',
                 comparison: '跟「末」剛好相反：「本」的記號在下面樹根，「末」的記號在上面樹梢！',
                 wordSets: [
@@ -1961,7 +2076,7 @@
                     {
                         words: ['筆記本', '繪本', '本來', '本地'],
                         sentences: [
-                            '我把今天學到的五個漢字，整整齊齊地寫在筆記本裡。',
+                            '我把今天學到的漢字，整整齊齊地寫在筆記本裡。',
                             '睡前媽媽都會唸一本有趣的繪本故事給我聽。'
                         ]
                     },
@@ -1985,8 +2100,9 @@
                 char: '末',
                 pinyin: 'mò',
                 type: '指事字',
-                meaning: '在「木」字的樹梢頂端加上長長的橫畫記號，表示樹枝末端、最後。',
-                comparison: '超級比一比：末字「上長下短」（樹梢長出頭了）；未字「上短下長」！',
+                isSupplement: false,
+                meaning: '在「木」字最頂端的樹梢加上長長的橫畫記號，表示樹枝末端、最後。',
+                comparison: '「末」字上方橫畫特別長（上長下短），象徵樹梢已經長高長出頭了！',
                 wordSets: [
                     {
                         words: ['末端', '週末', '期末', '始末'],
@@ -2018,47 +2134,11 @@
                     <path d="M 50 39 Q 75 60 85 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
                 </svg>`
             },
-            '未': {
-                char: '未',
-                pinyin: 'wèi',
-                type: '指事字',
-                meaning: '像小樹的新芽剛長出來、枝葉還沒長茂盛的樣子，引申為「尚未、未來」。',
-                comparison: '超級比一比：未字「上短下長」（小新芽短短的，還沒長大）！',
-                wordSets: [
-                    {
-                        words: ['未來', '尚未', '未必', '未成年'],
-                        sentences: [
-                            '我們要好好努力學習，為美好的未來做好準備。',
-                            '天空雖然烏雲密布，但未必會馬上下起大雨。'
-                        ]
-                    },
-                    {
-                        words: ['未知', '未免', '從未', '未完'],
-                        sentences: [
-                            '宇宙裡還有許多未知的奧秘，等著小小科學家去發現。',
-                            '這本冒險小說寫得太精采了，最後寫著「未完待續」。'
-                        ]
-                    },
-                    {
-                        words: ['未曾', '前所未有', '未免太早', '未來世界'],
-                        sentences: [
-                            '我從未見過這麼巨大的千年神木，心中充滿了敬佩。',
-                            '大家在美術課上，用畫筆描繪出心目中的未來世界。'
-                        ]
-                    }
-                ],
-                svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-                    <line x1="30" y1="20" x2="70" y2="20" stroke="#FF6B6B" stroke-width="11" stroke-linecap="round"/>
-                    <line x1="14" y1="39" x2="86" y2="39" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <line x1="50" y1="10" x2="50" y2="85" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <path d="M 50 39 Q 25 60 15 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                    <path d="M 50 39 Q 75 60 85 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
-                </svg>`
-            },
             '朱': {
                 char: '朱',
                 pinyin: 'zhū',
                 type: '指事字（赤心木）',
+                isSupplement: false,
                 meaning: '《說文解字》釋「朱」為赤心木，古字在木幹中央標記紅色木心，演變至今成為現代楷書「朱」，引申為赤紅色。',
                 comparison: '「朱」代表亮麗的赤紅色，現代楷書上方帶有左撇與兩橫，注意與古文字赤心木造字原理的演變關係。',
                 wordSets: [
@@ -2092,13 +2172,52 @@
                     <path d="M 50 42 Q 25 64 15 78" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
                     <path d="M 50 42 Q 75 64 85 78" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
                 </svg>`
+            },
+            '未': {
+                char: '未',
+                pinyin: 'wèi',
+                type: '指事字（補充）',
+                isSupplement: true,
+                supplementNote: '做到一半發現這個字不用做，但捨不得刪所以留著當補充教材',
+                meaning: '像小樹的新芽剛長出來、枝葉還沒長茂盛的樣子，引申為「尚未、未來」。',
+                comparison: '超級比一比：未字「上短下長」（小新芽短短的，還沒長大）；末字「上長下短」！',
+                wordSets: [
+                    {
+                        words: ['未來', '尚未', '未必', '未成年'],
+                        sentences: [
+                            '我們要好好努力學習，為美好的未來做好準備。',
+                            '天空雖然烏雲密布，但未必會馬上下起大雨。'
+                        ]
+                    },
+                    {
+                        words: ['未知', '未免', '從未', '未完'],
+                        sentences: [
+                            '宇宙裡還有許多未知的奧秘，等著小小科學家去發現。',
+                            '這本冒險小說寫得太精采了，最後寫著「未完待續」。'
+                        ]
+                    },
+                    {
+                        words: ['未曾', '前所未有', '未免太早', '未來世界'],
+                        sentences: [
+                            '我從未見過這麼巨大的千年神木，心中充滿了敬佩。',
+                            '大家在美術課上，用畫筆描繪出心目中的未來世界。'
+                        ]
+                    }
+                ],
+                svgSVG: `<svg viewBox="0 0 100 100" width="100%" height="100%">
+                    <line x1="30" y1="20" x2="70" y2="20" stroke="#FF6B6B" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="14" y1="39" x2="86" y2="39" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <line x1="50" y1="10" x2="50" y2="85" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M 50 39 Q 25 60 15 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M 50 39 Q 75 60 85 75" fill="none" stroke="#8D5524" stroke-width="9" stroke-linecap="round"/>
+                </svg>`
             }
         };
 
         /* ================= 3. 探索館模式切換與互動大樹動畫 ================= */
         let treeAnimTimer = null;
         let currentCardChar = '木';
-        let currentSetIndexMap = { '木': 0, '本': 0, '末': 0, '未': 0, '朱': 0 };
+        let currentSetIndexMap = { '木': 0, '本': 0, '末': 0, '朱': 0, '未': 0 };
 
         function openLearnPage(subMode = 'tree') {
             showPage('learn-section');
@@ -2191,17 +2310,31 @@
         function renderLearnArea(selectedChar) {
             currentCardChar = selectedChar;
             const tabs = document.getElementById('char-tabs');
-            tabs.innerHTML = Object.keys(CARD_CHAR_DATABASE).map(c => `
-                <div class="char-tab ${c === selectedChar ? 'active' : ''}" onclick="renderLearnArea('${c}')">${c}</div>
-            `).join('');
+            tabs.innerHTML = Object.keys(CARD_CHAR_DATABASE).map(c => {
+                const isSup = CARD_CHAR_DATABASE[c].isSupplement;
+                return `
+                    <div class="char-tab ${c === selectedChar ? 'active' : ''} ${isSup ? 'is-supplement' : ''}" onclick="renderLearnArea('${c}')">
+                        ${isSup ? '<span class="supplement-mini-tag">補充</span>' : ''}
+                        ${c}
+                    </div>
+                `;
+            }).join('');
 
             const data = CARD_CHAR_DATABASE[selectedChar];
             const setIdx = currentSetIndexMap[selectedChar] % data.wordSets.length;
             const activeSet = data.wordSets[setIdx];
 
+            const supplementBannerHTML = data.isSupplement ? `
+                <div class="supplement-banner">
+                    <span class="supplement-pill">補充內容</span>
+                    <span>${data.supplementNote}</span>
+                </div>
+            ` : '';
+
             const detailBox = document.getElementById('char-detail-container');
             detailBox.innerHTML = `
                 <div class="char-detail-card">
+                    ${supplementBannerHTML}
                     <div class="char-display-box">
                         <div class="tian-ge-box">
                             ${data.svgSVG}
@@ -2236,11 +2369,9 @@
                                 </svg>
                                 造詞與造句練習
                             </div>
-                            <div class="ai-action-group">
-                                <button class="ai-gen-btn" onclick="switchWordSet('${selectedChar}')">
-                                    換一批詞語與造句
-                                </button>
-                            </div>
+                            <button class="ai-gen-btn" onclick="switchWordSet('${selectedChar}')">
+                                換一批詞語與造句
+                            </button>
                         </div>
 
                         <div>
@@ -2275,7 +2406,8 @@
             stars: parseInt(localStorage.getItem('wood_stars') || '0'),
             completedStages: JSON.parse(localStorage.getItem('wood_stages') || '[false,false,false,false,false]'),
             totalAnswered: parseInt(localStorage.getItem('wood_total_ans') || '0'),
-            totalCorrect: parseInt(localStorage.getItem('wood_total_cor') || '0')
+            totalCorrect: parseInt(localStorage.getItem('wood_total_cor') || '0'),
+            studentName: localStorage.getItem('wood_student_name') || ''
         };
 
         const STAGES = [
@@ -2340,6 +2472,14 @@
             document.getElementById('user-stars').innerText = state.stars;
         }
 
+        function saveStudentName() {
+            const nameInput = document.getElementById('cert-student-name');
+            if (nameInput) {
+                state.studentName = nameInput.value.trim();
+                localStorage.setItem('wood_student_name', state.studentName);
+            }
+        }
+
         function addStars(num) {
             state.stars += num;
             saveStats();
@@ -2360,14 +2500,26 @@
         }
 
         function checkDoctorBadge() {
+            state.completedStages.forEach((done, idx) => {
+                const medalEl = document.getElementById(`medal-${idx}`);
+                if (medalEl) medalEl.classList.toggle('earned', done);
+            });
+
             const allDone = state.completedStages.every(Boolean);
             const badgeEl = document.getElementById('doctor-title-text');
+            const certCard = document.getElementById('doctor-certificate');
+            const nameInput = document.getElementById('cert-student-name');
+
+            if (nameInput) nameInput.value = state.studentName;
+
             if (allDone) {
                 badgeEl.innerText = "榮譽稱號：漢字小博士（已解鎖！）";
                 badgeEl.style.color = "var(--berry-dark)";
+                if (certCard) certCard.classList.add('unlocked');
             } else {
                 badgeEl.innerText = "漢字小博士（尚未解鎖）";
                 badgeEl.style.color = "var(--grass-dark)";
+                if (certCard) certCard.classList.remove('unlocked');
             }
         }
 
@@ -2411,7 +2563,7 @@
             `}).join('');
         }
 
-        /* ================= 5. 第一關：漢字眼力大考驗 ================= */
+        /* ================= 5. 第一關：漢字眼力大考驗（僅「木、本、末、朱」） ================= */
         let s1Questions = [];
         let s1Index = 0;
         let s1Timer = null;
@@ -2419,13 +2571,12 @@
         let s1Score = 0;
 
         const S1_QUESTION_BANK = [
-            { display: '上長下短', q: '請問哪一個漢字上方橫畫【較長】，表示樹枝末端？', ans: '末', exp: '末字的上方橫畫較長（上長下短）！' },
-            { display: '上短下長', q: '請問哪一個漢字上方橫畫【較短】，表示未來、尚未？', ans: '未', exp: '未字的上方橫畫較短（上短下長）！' },
-            { display: '木＋下橫', q: '指示符號位於樹木【根部】下方，代表根本的是哪個字？', ans: '本', exp: '本字在木字底部加上指示短橫！' },
+            { display: '上長下短', q: '請問哪一個漢字上方橫畫【較長】，表示樹枝末端？', ans: '末', exp: '末字的上方橫畫較長（上長下短），表示樹枝末端！' },
+            { display: '木＋下橫', q: '指示符號位於樹木【根部】下方，代表根本的是哪個字？', ans: '本', exp: '本字在木字底部加上指示短橫，代表樹根與根本！' },
             { display: '赤紅色', q: '《說文解字》釋為赤心木，引申為【赤紅色】的是哪個字？', ans: '朱', exp: '朱字的字義代表赤紅色！' },
-            { display: '象形原型', q: '描繪樹木枝幹與樹根全貌的象形基礎字是哪一個？', ans: '木', exp: '木是象形字，描繪樹木形態！' },
+            { display: '象形原型', q: '描繪樹木枝幹與樹根全貌的象形基礎字是哪一個？', ans: '木', exp: '木是象形字，描繪整棵樹木的形態！' },
             { display: '週＿', q: '詞語「週＿」中，代表一週最後一天的正確漢字是？', ans: '末', exp: '週末指一週的末端，應使用「末」！' },
-            { display: '＿來', q: '詞語「＿來」中，代表時間還沒有發生的正確漢字是？', ans: '未', exp: '未來指尚未發生的時間，應使用「未」！' }
+            { display: '書＿', q: '詞語「書＿」中，代表書籍的正確漢字是？', ans: '本', exp: '書本應使用「本」！' }
         ];
 
         function initStage1() {
@@ -2451,7 +2602,7 @@
             displayEl.innerText = current.display;
             displayEl.style.fontSize = current.display.length > 2 ? '2rem' : '3.2rem';
 
-            const opts = ['木', '本', '末', '未', '朱'];
+            const opts = ['木', '本', '末', '朱'];
             document.getElementById('s1-options-box').innerHTML = opts.map(o => `
                 <button class="opt-btn" onclick="checkS1Answer('${o}')">${o}</button>
             `).join('');
@@ -2492,8 +2643,8 @@
             showModal('第一關過關啦！', `<p>恭喜完成「漢字眼力大考驗」！</p><p style="margin-top:8px;">本關共獲得：<strong>${s1Score}</strong> 顆星星！</p>`, () => showPage('home-section'));
         }
 
-        /* ================= 6. 第二關：加一筆造字大師 ================= */
-        let s2Targets = ['本', '末', '未', '朱'];
+        /* ================= 6. 第二關：加一筆造字大師（僅「本、末、朱」） ================= */
+        let s2Targets = ['本', '末', '朱'];
         let s2TargetIndex = 0;
         let s2PlacedData = null;
         let s2SelectedStroke = null;
@@ -2604,7 +2755,6 @@
             if (s2PlacedData) {
                 if (target === '本' && s2PlacedData.region === 'bottom' && s2PlacedData.stroke === 'short-horiz') isCorrect = true;
                 if (target === '末' && (s2PlacedData.region === 'top' || s2PlacedData.region === 'top-left') && s2PlacedData.stroke === 'long-horiz') isCorrect = true;
-                if (target === '未' && (s2PlacedData.region === 'top' || s2PlacedData.region === 'top-left') && s2PlacedData.stroke === 'short-horiz') isCorrect = true;
                 if (target === '朱' && (s2PlacedData.region === 'top-left' || s2PlacedData.region === 'top') && s2PlacedData.stroke === 'left-slash') isCorrect = true;
             }
 
@@ -2619,7 +2769,7 @@
                 } else {
                     markStageComplete(1);
                     playSound('win');
-                    showModal('第二關過關啦！', '<p>你已經是厲害的造字小大師了！獲得 40 顆星星！</p>', () => showPage('home-section'));
+                    showModal('第二關過關啦！', '<p>你已經是厲害的造字小大師了！獲得 30 顆星星！</p>', () => showPage('home-section'));
                 }
             } else {
                 playSound('wrong');
@@ -2628,19 +2778,19 @@
             }
         }
 
-        /* ================= 7. 第三關：漢字醫生找錯字 ================= */
+        /* ================= 7. 第三關：漢字醫生找錯字（僅「木、本、末、朱」） ================= */
         const CLINIC_CASES = [
             {
-                words: [{w:'週未', err:true, correct:'末', idx:1}, {w:'根本', err:false}, {w:'木頭', err:false}, {w:'朱紅', err:false}],
-                exp: '「週未」的「未」寫錯了！「週末」指一週的最後末端，要寫成「末」才對。'
+                words: [{w:'週本', err:true, correct:'末', idx:1}, {w:'根本', err:false}, {w:'木頭', err:false}, {w:'朱紅', err:false}],
+                exp: '「週本」的「本」寫錯了！「週末」指一週的最後末端，要寫成「末」才對。'
             },
             {
-                words: [{w:'末來', err:true, correct:'未', idx:0}, {w:'書本', err:false}, {w:'本領', err:false}, {w:'樹木', err:false}],
-                exp: '「末來」的「末」寫錯了！「未來」指還沒發生的時間，要寫成「未」才對。'
-            },
-            {
-                words: [{w:'根末', err:true, correct:'本', idx:1}, {w:'期末', err:false}, {w:'尚未', err:false}, {w:'朱砂', err:false}],
+                words: [{w:'根末', err:true, correct:'本', idx:1}, {w:'期末', err:false}, {w:'樹木', err:false}, {w:'朱砂', err:false}],
                 exp: '「根末」的「末」寫錯了！樹根在最下面，應該寫成「根本」。'
+            },
+            {
+                words: [{w:'積末', err:true, correct:'木', idx:1}, {w:'書本', err:false}, {w:'本領', err:false}, {w:'朱紅', err:false}],
+                exp: '「積末」的「末」寫錯了！「積木」是用木頭做的玩具，應該寫成「木」。'
             }
         ];
 
@@ -2724,7 +2874,7 @@
             }
         }
 
-        /* ================= 8. 第四關：木字家族配對王 ================= */
+        /* ================= 8. 第四關：木字家族配對王（僅「木、本、末、朱」） ================= */
         let s4Cards = [];
         let s4Flipped = [];
         let s4Matched = 0;
@@ -2734,26 +2884,26 @@
             easy: [
                 { a: '木', b: '樹木原型' },
                 { a: '本', b: '樹根加一橫' },
-                { a: '末', b: '上長下短' },
-                { a: '未', b: '上短下長' },
+                { a: '末', b: '樹梢加長橫' },
                 { a: '朱', b: '赤心木紅心' },
+                { a: '象形字', b: '依物體形狀造字' },
                 { a: '指事字', b: '木＋指示符號' }
             ],
             medium: [
                 { a: '木', b: '描繪樹木全貌' },
                 { a: '本', b: '樹木的根源' },
                 { a: '末', b: '樹枝末端、最後' },
-                { a: '未', b: '尚未發生、將來' },
                 { a: '朱', b: '深赤紅色' },
-                { a: '象形字', b: '依物體形狀造字' }
+                { a: '上長下短', b: '末字的筆畫特徵' },
+                { a: '下方指示', b: '本字的筆畫特徵' }
             ],
             hard: [
                 { a: '木', b: '積木、木材' },
                 { a: '本', b: '根本、原本' },
                 { a: '末', b: '週末、期末' },
-                { a: '未', b: '未來、未必' },
                 { a: '朱', b: '朱紅、朱砂' },
-                { a: '始末', b: '事情的開頭與結尾' }
+                { a: '始末', b: '事情的開頭與結尾' },
+                { a: '書本', b: '裝訂成冊的書籍' }
             ]
         };
 
@@ -2828,14 +2978,14 @@
             }
         }
 
-        /* ================= 9. 第五關：漢字偵探猜猜看 ================= */
+        /* ================= 9. 第五關：漢字偵探猜猜看（僅「木、本、末、朱」） ================= */
         const DETECTIVE_CASES = [
             {
-                target: '未',
+                target: '末',
                 clues: [
-                    '線索 1：我常常與「時間」的流逝有關。',
-                    '線索 2：我的字形上方橫畫【較短】，代表新芽剛抽長，枝葉尚未茂盛。',
-                    '線索 3：我可以組成「未來」、「尚未」這兩個常見詞語。'
+                    '線索 1：我的指示符號加在「木」字最頂端的樹梢位置。',
+                    '線索 2：我的字形上方橫畫【較長】，表示樹枝已經長到末端。',
+                    '線索 3：我可以組成「週末」、「期末」這兩個常見詞語。'
                 ]
             },
             {
@@ -2878,7 +3028,7 @@
                 }, i * 180);
             });
 
-            const opts = ['木', '本', '末', '未', '朱'];
+            const opts = ['木', '本', '末', '朱'];
             document.getElementById('s5-suspect-options').innerHTML = opts.map(o => `
                 <button class="opt-btn" onclick="checkS5Answer('${o}')">${o}</button>
             `).join('');
@@ -2898,7 +3048,7 @@
                 } else {
                     markStageComplete(4);
                     playSound('win');
-                    showModal('所有案件全部破案！', '<p>太棒了！快點右上角的「榮譽徽章」看看你解鎖了什麼稱號吧！</p>', () => showPage('home-section'));
+                    showModal('所有案件全部破案！', '<p>太棒了！快點右上角的「榮譽徽章」領取你的專屬榮譽證書吧！</p>', () => showPage('home-section'));
                 }
             } else {
                 playSound('wrong');
@@ -2934,13 +3084,14 @@
         }
 
         function closeRecordModal() {
+            saveStudentName();
             document.getElementById('record-modal').classList.remove('active');
         }
 
         function resetAllProgress() {
             if (confirm('確定要清空所有遊戲紀錄與星星數嗎？')) {
                 localStorage.clear();
-                state = { stars: 0, completedStages: [false,false,false,false,false], totalAnswered: 0, totalCorrect: 0 };
+                state = { stars: 0, completedStages: [false,false,false,false,false], totalAnswered: 0, totalCorrect: 0, studentName: '' };
                 document.getElementById('user-stars').innerText = 0;
                 renderStageGrid();
                 updateProgressUI();
