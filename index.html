@@ -1056,6 +1056,11 @@
             white-space: nowrap;
         }
 
+        .author-tag.web-added {
+            background: #CBEFFF;
+            color: var(--ink-outline);
+        }
+
         .mini-speak-btn {
             background: var(--sky-blue);
             border: 2px solid var(--ink-outline);
@@ -1956,7 +1961,12 @@
                         const c = item.char;
                         if (!cloudSheetSets[c]) cloudSheetSets[c] = [];
                         const rawAuthor = (item.author || '').trim();
-                        const displayTag = (rawAuthor === '老師精選' || rawAuthor === '雲端試算表' || rawAuthor === '預設例句') ? '預設例句' : '';
+                        let displayTag = '';
+                        if (rawAuthor === '老師精選' || rawAuthor === '雲端試算表' || rawAuthor === '預設例句') {
+                            displayTag = '預設例句';
+                        } else if (rawAuthor) {
+                            displayTag = rawAuthor;
+                        }
                         cloudSheetSets[c].push({
                             words: item.words && item.words.length ? item.words : [c],
                             sentences: item.sentence ? [item.sentence] : [],
@@ -1985,10 +1995,11 @@
             }
 
             const wordArray = rawWords ? rawWords.split(/[,，、\s]+/).filter(Boolean) : [charKey];
+            const customAuthorTag = '網站新增';
             const newEntry = {
                 words: wordArray,
                 sentences: rawSentence ? [rawSentence] : [],
-                tag: ''
+                tag: customAuthorTag
             };
 
             if (!localCustomSets[charKey]) localCustomSets[charKey] = [];
@@ -2012,13 +2023,13 @@
                             char: charKey,
                             words: wordArray.join(','),
                             sentence: rawSentence,
-                            author: ''
+                            author: customAuthorTag
                         })
                     });
                 } catch (e) {}
             }
 
-            showModal('新增成功！星星 +5 顆', `<p>你的造詞與造句已經加入「<strong>${charKey}</strong>」字卡中囉！</p>`);
+            showModal('新增成功！星星 +5 顆', `<p>你的造詞與造句已經加入「<strong>${charKey}</strong>」字卡，並標記為「<strong>${customAuthorTag}</strong>」囉！</p>`);
         }
 
         /* ================= 1. 八大指事字族完整資料庫 ================= */
@@ -3068,7 +3079,9 @@
             ` : '';
 
             const syncBadgeText = isSheetConnected ? '雲端試算表已連線' : '本機與內建詞庫';
-            const tagHTML = activeSet.tag ? `<span class="author-tag">${activeSet.tag}</span>` : '';
+            // 網站新增的造句給特別的淡藍色標籤樣式，與預設例句做出區別
+            const isWebAdded = activeSet.tag && activeSet.tag !== '預設例句';
+            const tagHTML = activeSet.tag ? `<span class="author-tag ${isWebAdded ? 'web-added' : ''}">${activeSet.tag}</span>` : '';
 
             document.getElementById('char-detail-container').innerHTML = `
                 <div class="char-detail-card">
@@ -3124,7 +3137,7 @@
 
                         <div class="custom-create-box">
                             <div style="font-weight: 900; font-size: 0.96rem; color: var(--wood-dark);">
-                                我也要幫「${selectedChar}」造詞與造句（新增可獲得 +5 顆星星）：
+                                我也要幫「${selectedChar}」造詞與造句（新增可獲得 +5 顆星星，並標記為「網站新增」）：
                             </div>
                             <div class="custom-form-stack">
                                 <input type="text" id="custom-words-input" class="custom-input" placeholder="輸入詞語（多個用逗號隔開）">
