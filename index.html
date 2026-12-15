@@ -155,14 +155,10 @@
             background: #FFBE55;
         }
 
-        .nav-btn.sky {
-            background: var(--sky-blue);
-        }
-
         /* ================= 主要內容容器 ================= */
         main {
             flex: 1;
-            max-width: 1000px;
+            max-width: 1020px;
             width: 100%;
             margin: 20px auto;
             padding: 0 16px 50px;
@@ -207,14 +203,14 @@
         .btn-ghost { background: #F1ECE1; color: var(--ink-outline); }
         .btn-ghost:hover { background: #E5DEC9; }
 
-        /* ================= 五大字源模組總導覽列 ================= */
+        /* ================= 頂部總導覽列 ================= */
         .category-bar {
             display: flex;
             justify-content: center;
             gap: 8px;
             flex-wrap: wrap;
             margin-bottom: 18px;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.9);
             padding: 10px 12px;
             border-radius: 22px;
             border: 3px solid var(--ink-outline);
@@ -228,7 +224,7 @@
             padding: 7px 14px;
             border-radius: 99px;
             font-weight: 900;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
             transition: all 0.15s;
         }
@@ -244,7 +240,18 @@
             transform: translateY(-2px);
         }
 
-        /* ================= 字族選擇器（指事字十大字群） ================= */
+        .cat-tab.challenge-tab {
+            background: #FFE8E8;
+            border-color: var(--berry-dark);
+        }
+
+        .cat-tab.challenge-tab.active {
+            background: var(--berry-red);
+            color: #FFFFFF;
+            border-color: var(--ink-outline);
+        }
+
+        /* ================= 字族選擇器（八大指事字族） ================= */
         .family-selector-wrap {
             background: #FFFDF5;
             border: 3px solid var(--ink-outline);
@@ -262,7 +269,7 @@
             gap: 8px;
             margin-bottom: 10px;
             font-weight: 900;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
         }
 
         .a2-filter-toggle {
@@ -318,7 +325,7 @@
             border: 1.5px solid var(--ink-outline);
         }
 
-        /* ================= 首頁／字族英雄卡片 ================= */
+        /* ================= 英雄卡片 ================= */
         .hero-card {
             background: var(--card-white);
             border: 4px solid var(--ink-outline);
@@ -1011,7 +1018,7 @@
             gap: 10px;
         }
 
-        .game-title { font-size: 1.5rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+        .game-title { font-size: 1.48rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
         .game-score-board { display: flex; gap: 10px; font-weight: 900; font-size: 0.95rem; align-items: center; }
 
         .pill-stat {
@@ -1041,17 +1048,17 @@
 
         /* ================= 第一關：漢字眼力大考驗 ================= */
         .quiz-card { text-align: center; }
-        .quiz-question-box { font-size: 1.2rem; font-weight: 900; margin-bottom: 20px; max-width: 600px; margin-inline: auto; }
+        .quiz-question-box { font-size: 1.18rem; font-weight: 900; margin-bottom: 20px; max-width: 640px; margin-inline: auto; }
 
         .quiz-char-large {
             font-family: "Noto Serif TC", serif;
-            font-size: 3rem;
+            font-size: 2.8rem;
             font-weight: 900;
             color: var(--wood-dark);
             background: #FFF9D6;
             min-width: 170px;
             padding: 0 24px;
-            height: 126px;
+            height: 124px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -1063,9 +1070,9 @@
 
         .quiz-options {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 12px;
-            max-width: 500px;
+            max-width: 480px;
             margin: 0 auto;
         }
 
@@ -1084,7 +1091,7 @@
 
         .opt-btn:hover { background: var(--sun-yellow); transform: translateY(-3px) scale(1.04); }
 
-        /* ================= 第二關：加一筆造字大師 ================= */
+        /* ================= 第二關：加標記造字大師 ================= */
         .drag-workspace { display: flex; flex-direction: column; align-items: center; gap: 18px; }
 
         .clean-char-canvas {
@@ -1135,7 +1142,7 @@
             border: 3px solid var(--ink-outline);
             border-radius: 22px;
             padding: 22px;
-            max-width: 620px;
+            max-width: 640px;
             margin: 0 auto;
             box-shadow: var(--sticker-shadow-sm);
         }
@@ -1219,7 +1226,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.08rem;
+            font-size: 1.05rem;
             font-weight: 900;
             transform-style: preserve-3d;
             transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -1465,6 +1472,7 @@
             .nav-btn span.btn-text { display: none; }
             .hero-title { font-size: 1.55rem; }
             .interactive-tree-stage { height: 52vh; min-height: 360px; }
+            .quiz-options { grid-template-columns: repeat(2, 1fr); }
             .card-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
             .mini-badges-row { grid-template-columns: repeat(3, 1fr); }
         }
@@ -1490,7 +1498,7 @@
                 </svg>
                 <span id="user-stars">0</span>
             </div>
-            <button class="nav-btn" onclick="openLearnPage('tree')">
+            <button class="nav-btn" onclick="switchTopCategory('zhishi'); openLearnPage('tree')">
                 <span class="btn-text">字源探索館</span>
             </button>
             <button class="nav-btn secondary" onclick="openRecordModal()">
@@ -1501,21 +1509,22 @@
 
     <!-- 主內容區 -->
     <main>
-        <!-- 五大字源模組總導覽列 -->
+        <!-- 頂部導覽列：五大字源模組 + 全字庫五大關卡總挑戰 -->
         <div class="category-bar" id="top-category-bar">
-            <button class="cat-tab active" data-cat="zhishi" onclick="switchTopCategory('zhishi')">一、指事字（十大字族）</button>
+            <button class="cat-tab active" data-cat="zhishi" onclick="switchTopCategory('zhishi')">一、指事字（八大字族）</button>
             <button class="cat-tab" data-cat="xiangxing" onclick="switchTopCategory('xiangxing')">二、象形字圖鑑</button>
             <button class="cat-tab" data-cat="huiyi" onclick="switchTopCategory('huiyi')">三、會意字組合</button>
             <button class="cat-tab" data-cat="xingsheng" onclick="switchTopCategory('xingsheng')">四、形聲字部首</button>
             <button class="cat-tab" data-cat="xingjin" onclick="switchTopCategory('xingjin')">五、形近字比較</button>
+            <button class="cat-tab challenge-tab" data-cat="grand_challenge" onclick="switchTopCategory('grand_challenge')">全字庫總挑戰（五大關卡）</button>
         </div>
 
-        <!-- ================= 模組一：指事字（十大字族完整互動架構） ================= -->
+        <!-- ================= 模組一：指事字（八大字族 ＋ 基礎三關） ================= -->
         <div id="module-zhishi">
-            <!-- 十大字族選擇器 -->
+            <!-- 八大字族選擇器（已移除單字字族） -->
             <div class="family-selector-wrap">
                 <div class="family-selector-header">
-                    <span>選擇要探索的指事字族（每個字族都有專屬互動圖解、字卡與五大闖關遊戲）：</span>
+                    <span>選擇要探索的指事字族（每個字族皆包含互動圖解、字卡與專屬基礎三關）：</span>
                     <button class="a2-filter-toggle" id="btn-a2-filter" onclick="toggleA2Filter()">僅顯示 A2 優先／選教字群</button>
                 </div>
                 <div class="family-pills" id="family-pills-container"></div>
@@ -1546,26 +1555,16 @@
                     <div class="hero-actions">
                         <button class="btn-large btn-primary" onclick="openLearnPage('tree')">探索互動字源圖</button>
                         <button class="btn-large btn-sky" onclick="openLearnPage('cards')">漢字繪本字卡</button>
-                        <button class="btn-large btn-secondary" onclick="scrollToStages()">進入本族闖關</button>
-                    </div>
-                </div>
-
-                <!-- 探險進度條 -->
-                <div class="progress-overview">
-                    <div style="font-weight: 900; font-size: 1.02rem;">
-                        全站探險進度：<span id="stage-progress-text" style="color: var(--grass-dark);">0 / 5 關</span>
-                    </div>
-                    <div class="progress-bar-wrap">
-                        <div class="progress-bar-fill" id="stage-progress-bar"></div>
+                        <button class="btn-large btn-secondary" onclick="scrollToStages()">挑戰本族基礎三關</button>
                     </div>
                 </div>
 
                 <h2 class="section-heading">
                     <svg class="inline-svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9" fill="#FF6B6B" stroke="#3A2416" stroke-width="2.5"/>
+                        <circle cx="12" cy="12" r="9" fill="#6BCB77" stroke="#3A2416" stroke-width="2.5"/>
                         <circle cx="12" cy="12" r="4" fill="#FFF9D6" stroke="#3A2416" stroke-width="2"/>
                     </svg>
-                    <span id="stage-map-heading">本字族五大探險關卡</span>
+                    <span id="stage-map-heading">本字族基礎練習（關卡 1～3）</span>
                 </h2>
                 <div class="stage-grid" id="stage-grid-list"></div>
             </section>
@@ -1618,139 +1617,159 @@
                     </div>
                 </div>
             </section>
-
-            <!-- 3. 第一關：漢字眼力大考驗 -->
-            <section id="stage1-section" class="page-section">
-                <div class="game-container">
-                    <div class="game-header">
-                        <div class="game-title">第一關：漢字眼力大考驗</div>
-                        <div class="game-score-board">
-                            <div class="pill-stat">題數 <span id="s1-progress">1/4</span></div>
-                            <div class="timer-badge">倒數 <span id="s1-timer">15</span>s</div>
-                        </div>
-                    </div>
-                    <div class="quiz-card">
-                        <div class="quiz-question-box" id="s1-q-text"></div>
-                        <div class="quiz-char-large" id="s1-char-display">？</div>
-                        <div class="quiz-options" id="s1-options-box"></div>
-                    </div>
-                    <div class="back-home-row">
-                        <button class="nav-btn secondary" onclick="showPage('home-section')">返回字族地圖</button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4. 第二關：加一筆造字大師 -->
-            <section id="stage2-section" class="page-section">
-                <div class="game-container">
-                    <div class="game-header">
-                        <div class="game-title">第二關：加標記造字大師</div>
-                        <div class="game-score-board">
-                            <div class="pill-stat">目標字：<span id="s2-target-name" class="serif-char" style="color:var(--berry-dark); font-size: 1.4rem; font-weight: 900;"></span></div>
-                        </div>
-                    </div>
-                    <p style="text-align: center; font-weight: 700; color: #5E4637; margin-bottom: 16px;" id="s2-instruction-text">
-                        先點選下方的魔法筆畫，再直接點擊（或拖曳）到基礎字正確的位置上：
-                    </p>
-                    <div class="drag-workspace">
-                        <div class="clean-char-canvas" id="s2-canvas">
-                            <svg id="s2-svg-board" viewBox="0 0 200 200" width="220" height="220">
-                                <g id="s2-base-layer"></g>
-                                <g id="s2-placed-layer"></g>
-                            </svg>
-                        </div>
-                        <div class="stroke-palette" id="s2-palette"></div>
-                        <div style="display: flex; gap: 12px; margin-top: 6px; flex-wrap: wrap; justify-content: center;">
-                            <button class="btn-large btn-primary" onclick="checkStage2()">造字完成！</button>
-                            <button class="btn-large btn-ghost" onclick="resetStage2Zone()">清除重放</button>
-                        </div>
-                    </div>
-                    <div class="back-home-row">
-                        <button class="nav-btn secondary" onclick="showPage('home-section')">返回字族地圖</button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 5. 第三關：漢字醫生找錯字 -->
-            <section id="stage3-section" class="page-section">
-                <div class="game-container">
-                    <div class="game-header">
-                        <div class="game-title">第三關：漢字醫生找錯字</div>
-                        <div class="game-score-board">
-                            <div class="pill-stat">病歷單 <span id="s3-case-num">1/2</span></div>
-                        </div>
-                    </div>
-                    <div class="clinic-card">
-                        <h3 style="text-align: center; font-size: 1.3rem;">森林醫院詞語病歷單</h3>
-                        <p style="text-align: center; font-size: 0.95rem; font-weight: 700; color: #5E4637; margin-top: 4px;">
-                            找出詞語中生病寫錯的字，點一下打開急救藥箱換上正確漢字：
-                        </p>
-                        <div class="clinic-word-list" id="s3-word-container"></div>
-
-                        <div class="medicine-picker" id="s3-med-picker">
-                            <div style="font-weight: 900;">
-                                藥箱處方：把「<span id="s3-selected-char" style="color: var(--berry-dark);"></span>」治療成：
-                            </div>
-                            <div class="med-char-btns" id="s3-med-btns"></div>
-                        </div>
-
-                        <div style="text-align: center; margin-top: 20px;">
-                            <button class="btn-large btn-primary" onclick="submitClinicDiagnosis()">開藥治療完成！</button>
-                        </div>
-                    </div>
-                    <div class="back-home-row">
-                        <button class="nav-btn secondary" onclick="showPage('home-section')">返回字族地圖</button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 6. 第四關：字族配對王 -->
-            <section id="stage4-section" class="page-section">
-                <div class="game-container">
-                    <div class="game-header">
-                        <div class="game-title">第四關：字族記憶配對王</div>
-                        <div class="game-score-board">
-                            <div class="pill-stat">配對 <span id="s4-matched-count">0</span>/<span id="s4-total-pairs">6</span></div>
-                            <div class="pill-stat">翻牌 <span id="s4-flip-count">0</span> 次</div>
-                        </div>
-                    </div>
-                    <div class="difficulty-tabs" id="s4-diff-tabs">
-                        <button class="diff-btn active" onclick="initStage4('easy', this)">初級（字形－提示）</button>
-                        <button class="diff-btn" onclick="initStage4('medium', this)">中級（字形－字義）</button>
-                        <button class="diff-btn" onclick="initStage4('hard', this)">高級（字形－詞語）</button>
-                    </div>
-                    <div class="card-grid" id="s4-card-grid"></div>
-                    <div class="back-home-row">
-                        <button class="nav-btn secondary" onclick="showPage('home-section')">返回字族地圖</button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 7. 第五關：漢字偵探猜猜看 -->
-            <section id="stage5-section" class="page-section">
-                <div class="game-container">
-                    <div class="game-header">
-                        <div class="game-title">第五關：漢字偵探猜猜看</div>
-                        <div class="game-score-board">
-                            <div class="pill-stat">案件 <span id="s5-case-progress">1/2</span></div>
-                        </div>
-                    </div>
-                    <div class="detective-box">
-                        <h3 style="margin-bottom: 14px;">森林偵探線索筆記本</h3>
-                        <div id="s5-clues-container"></div>
-                        <div style="margin-top: 20px;">
-                            <div style="font-weight: 900; margin-bottom: 12px; text-align: center;">
-                                根據線索，神秘的漢字嫌疑人是誰呢？
-                            </div>
-                            <div class="quiz-options" id="s5-suspect-options"></div>
-                        </div>
-                    </div>
-                    <div class="back-home-row">
-                        <button class="nav-btn secondary" onclick="showPage('home-section')">返回字族地圖</button>
-                    </div>
-                </div>
-            </section>
         </div>
+
+        <!-- ================= 模組六：全字庫總挑戰（集合所有字的五大關卡） ================= -->
+        <div id="module-grand-challenge" style="display: none;">
+            <div class="hero-card" style="background: linear-gradient(180deg, #FFFDF5 0%, #FFF3D1 100%);">
+                <h1 class="hero-title">全字庫總挑戰・五大試煉關卡</h1>
+                <p class="hero-desc">
+                    集結指事字、象形字、會意字、形聲字與形近字！完成全部五大關卡即可解鎖「漢字小博士榮譽證書」！
+                </p>
+                <div class="progress-overview" style="max-width: 680px; margin: 0 auto 20px;">
+                    <div style="font-weight: 900; font-size: 1.02rem;">
+                        總挑戰通關進度：<span id="stage-progress-text" style="color: var(--grass-dark);">0 / 5 關</span>
+                    </div>
+                    <div class="progress-bar-wrap">
+                        <div class="progress-bar-fill" id="stage-progress-bar"></div>
+                    </div>
+                </div>
+                <div class="stage-grid" id="grand-stage-grid-list" style="text-align: left;"></div>
+            </div>
+        </div>
+
+        <!-- ================= 共用五大關卡遊戲舞台（支援字族模式與全字庫總挑戰模式） ================= -->
+        <!-- 第一關：漢字眼力大考驗 -->
+        <section id="stage1-section" class="page-section">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="game-title" id="s1-header-title">第一關：漢字眼力大考驗</div>
+                    <div class="game-score-board">
+                        <div class="pill-stat">題數 <span id="s1-progress">1/4</span></div>
+                        <div class="timer-badge">倒數 <span id="s1-timer">15</span>s</div>
+                    </div>
+                </div>
+                <div class="quiz-card">
+                    <div class="quiz-question-box" id="s1-q-text"></div>
+                    <div class="quiz-char-large" id="s1-char-display">？</div>
+                    <div class="quiz-options" id="s1-options-box"></div>
+                </div>
+                <div class="back-home-row">
+                    <button class="nav-btn secondary" onclick="exitGameToOrigin()">返回關卡地圖</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第二關：加標記造字大師 -->
+        <section id="stage2-section" class="page-section">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="game-title" id="s2-header-title">第二關：加標記造字大師</div>
+                    <div class="game-score-board">
+                        <div class="pill-stat">目標字：<span id="s2-target-name" class="serif-char" style="color:var(--berry-dark); font-size: 1.4rem; font-weight: 900;"></span></div>
+                    </div>
+                </div>
+                <p style="text-align: center; font-weight: 700; color: #5E4637; margin-bottom: 16px;">
+                    先點選下方的魔法筆畫或指示符號，再直接點擊基礎字畫布上正確的位置：
+                </p>
+                <div class="drag-workspace">
+                    <div class="clean-char-canvas" id="s2-canvas">
+                        <svg id="s2-svg-board" viewBox="0 0 200 200" width="220" height="220">
+                            <g id="s2-base-layer"></g>
+                            <g id="s2-placed-layer"></g>
+                        </svg>
+                    </div>
+                    <div class="stroke-palette" id="s2-palette"></div>
+                    <div style="display: flex; gap: 12px; margin-top: 6px; flex-wrap: wrap; justify-content: center;">
+                        <button class="btn-large btn-primary" onclick="checkStage2()">造字完成！</button>
+                        <button class="btn-large btn-ghost" onclick="resetStage2Zone()">清除重放</button>
+                    </div>
+                </div>
+                <div class="back-home-row">
+                    <button class="nav-btn secondary" onclick="exitGameToOrigin()">返回關卡地圖</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三關：漢字醫生找錯字 -->
+        <section id="stage3-section" class="page-section">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="game-title" id="s3-header-title">第三關：漢字醫生找錯字</div>
+                    <div class="game-score-board">
+                        <div class="pill-stat">病歷單 <span id="s3-case-num">1/2</span></div>
+                    </div>
+                </div>
+                <div class="clinic-card">
+                    <h3 style="text-align: center; font-size: 1.3rem;">森林醫院詞語病歷單</h3>
+                    <p style="text-align: center; font-size: 0.95rem; font-weight: 700; color: #5E4637; margin-top: 4px;">
+                        找出詞語中生病寫錯的字，點一下打開急救藥箱換上正確漢字：
+                    </p>
+                    <div class="clinic-word-list" id="s3-word-container"></div>
+
+                    <div class="medicine-picker" id="s3-med-picker">
+                        <div style="font-weight: 900;">
+                            藥箱處方：把「<span id="s3-selected-char" style="color: var(--berry-dark);"></span>」治療成：
+                        </div>
+                        <div class="med-char-btns" id="s3-med-btns"></div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="btn-large btn-primary" onclick="submitClinicDiagnosis()">開藥治療完成！</button>
+                    </div>
+                </div>
+                <div class="back-home-row">
+                    <button class="nav-btn secondary" onclick="exitGameToOrigin()">返回關卡地圖</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第四關：全字庫記憶配對王 -->
+        <section id="stage4-section" class="page-section">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="game-title">第四關：全字庫記憶配對王</div>
+                    <div class="game-score-board">
+                        <div class="pill-stat">配對 <span id="s4-matched-count">0</span>/<span id="s4-total-pairs">6</span></div>
+                        <div class="pill-stat">翻牌 <span id="s4-flip-count">0</span> 次</div>
+                    </div>
+                </div>
+                <div class="difficulty-tabs" id="s4-diff-tabs">
+                    <button class="diff-btn active" onclick="initStage4('easy', this)">初級（六書分類配對）</button>
+                    <button class="diff-btn" onclick="initStage4('medium', this)">中級（字源構形配對）</button>
+                    <button class="diff-btn" onclick="initStage4('hard', this)">高級（生活詞語配對）</button>
+                </div>
+                <div class="card-grid" id="s4-card-grid"></div>
+                <div class="back-home-row">
+                    <button class="nav-btn secondary" onclick="exitGameToOrigin()">返回關卡地圖</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第五關：森林首席漢字偵探 -->
+        <section id="stage5-section" class="page-section">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="game-title">第五關：森林首席漢字偵探</div>
+                    <div class="game-score-board">
+                        <div class="pill-stat">案件 <span id="s5-case-progress">1/5</span></div>
+                    </div>
+                </div>
+                <div class="detective-box">
+                    <h3 style="margin-bottom: 14px;">跨字族偵探線索筆記本</h3>
+                    <div id="s5-clues-container"></div>
+                    <div style="margin-top: 20px;">
+                        <div style="font-weight: 900; margin-bottom: 12px; text-align: center;">
+                            綜合以上線索，神秘的漢字嫌疑人是誰呢？
+                        </div>
+                        <div class="quiz-options" id="s5-suspect-options"></div>
+                    </div>
+                </div>
+                <div class="back-home-row">
+                    <button class="nav-btn secondary" onclick="exitGameToOrigin()">返回關卡地圖</button>
+                </div>
+            </div>
+        </section>
 
         <!-- ================= 模組二～五：象形、會意、形聲、形近字百科探索館 ================= -->
         <div id="module-encyclopedia" style="display: none;">
@@ -1783,7 +1802,7 @@
                     </svg>
                 </div>
                 <h3 id="doctor-title-text" style="color: var(--grass-dark);">漢字小博士（尚未解鎖）</h3>
-                <p style="font-size: 0.88rem; font-weight: 700; color: #6E5341; margin-top: 4px;">集滿下方五枚關卡徽章，即可解鎖「漢字小博士榮譽證書」！</p>
+                <p style="font-size: 0.88rem; font-weight: 700; color: #6E5341; margin-top: 4px;">完成「全字庫總挑戰」五大關卡，即可解鎖「漢字小博士榮譽證書」！</p>
             </div>
 
             <div class="mini-badges-row" id="stage-medals-wall">
@@ -1791,14 +1810,14 @@
                 <div class="stage-medal-item" id="medal-1">第二關<br>造字大師</div>
                 <div class="stage-medal-item" id="medal-2">第三關<br>漢字醫生</div>
                 <div class="stage-medal-item" id="medal-3">第四關<br>記憶之王</div>
-                <div class="stage-medal-item" id="medal-4">第五關<br>森林偵探</div>
+                <div class="stage-medal-item" id="medal-4">第五關<br>首席偵探</div>
             </div>
 
             <div class="certificate-card" id="doctor-certificate">
                 <div class="cert-heading">漢字字源森林・榮譽證書</div>
                 <p class="cert-body-text">
                     茲證明 <input type="text" id="cert-student-name" class="cert-name-input" placeholder="輸入你的名字" onchange="saveStudentName()"> 同學<br>
-                    順利通過漢字字源探索五大挑戰，<br>
+                    順利通過全字庫五大試煉挑戰，<br>
                     特頒發「<strong>漢字小博士</strong>」最高榮譽！
                 </p>
             </div>
@@ -1899,7 +1918,7 @@
             showModal('新增成功！星星 +5 顆', `<p>你的造詞與造句已經加入「<strong>${charKey}</strong>」字卡中囉！</p>`);
         }
 
-        /* ================= 1. 十大指事字族完整資料庫 ================= */
+        /* ================= 1. 八大指事字族完整資料庫（已移除單字字族） ================= */
         const ZHISHI_FAMILIES = {
             wood: {
                 id: 'wood',
@@ -2026,12 +2045,9 @@
                 interactiveSVG: `
                     <svg id="hero-tree-svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
                         <g id="part-blade-body" class="tree-part clickable-zone" onclick="triggerFamilyExplore('刀')">
-                            <!-- 刀柄 -->
                             <rect x="200" y="100" width="90" height="32" rx="12" fill="#8D5524" stroke="#3A2416" stroke-width="5"/>
-                            <!-- 刀背與弧形刀身 -->
                             <path d="M 275 110 Q 370 110 385 235 Q 395 335 335 395 Q 315 340 315 245 Q 315 155 275 132 Z" fill="#D8E2E8" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/>
                         </g>
-                        <!-- 刀鋒區域（點擊觸發「刃」） -->
                         <g id="part-blade-edge" class="tree-part clickable-zone" onclick="triggerFamilyExplore('刃')">
                             <path d="M 315 170 Q 305 265 335 395" fill="none" stroke="#4DA8DA" stroke-width="18" stroke-linecap="round" opacity="0.5"/>
                             <g id="ind-刃" class="indicator-layer">
@@ -2046,7 +2062,7 @@
                         meaning: '像一把有刀柄、刀背和弧形刀鋒的刀具。',
                         comparison: '「刀」是象形字，作為「刃」的構形基礎。',
                         words: ['小刀', '剪刀', '菜刀', '刀片'],
-                        sentences: ['美勞課使用小刀和剪刀時，一定要小心安全。', '媽媽在廚房裡用菜刀把紅蘿蔔切成一片一片。'],
+                        sentences: ['美勞課使用小刀和剪刀剪紙時，一定要小心安全。', '媽媽在廚房裡用菜刀把紅蘿蔔切成一片一片。'],
                         svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M 25 25 H 72 Q 76 75 58 84 L 46 74" fill="none" stroke="#3A2416" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M 50 25 Q 44 58 22 80" fill="none" stroke="#3A2416" stroke-width="9" stroke-linecap="round"/></svg>`
                     },
                     '刃': {
@@ -2054,7 +2070,7 @@
                         meaning: '在「刀」字最鋒利的刀鋒位置加上一點指示符號，指出刀口最銳利的地方。',
                         comparison: '比較「刀」與「刃」：多了一點標記在刀口，就代表刀鋒、刀刃！',
                         words: ['刀刃', '兵刃', '迎刃而解', '利刃'],
-                        sentences: ['擦拭菜刀的時候，手指千萬不能直接摸到鋒利的刀刃。', '只要掌握了正確的方法，再難的數學題也能迎刃而解。'],
+                        sentences: ['擦拭刀具的時候，手指千萬不能直接摸到鋒利的刀刃。', '只要掌握了正確的方法，再難的數學題也能迎刃而解。'],
                         svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M 25 25 H 72 Q 76 75 58 84 L 46 74" fill="none" stroke="#3A2416" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M 50 25 Q 44 58 22 80" fill="none" stroke="#3A2416" stroke-width="9" stroke-linecap="round"/><circle cx="30" cy="48" r="7" fill="#FF4D4D"/></svg>`
                     }
                 },
@@ -2080,7 +2096,7 @@
                 coreChars: ['大', '亦'],
                 allChars: ['大', '亦'],
                 title: '人體家族的張開雙臂探險',
-                etymologyPoint: '切入點：「大」是象形字，像一個人張開雙手雙腳站立；「亦」在人體腋下左右加標記，本義為「腋」！（注意：太是分化字，犬是動物象形字）',
+                etymologyPoint: '切入點：「大」是象形字，像一個人張開雙手雙腳站立；「亦」在人體腋下左右加標記，本義為「腋」！',
                 desc: '古人畫出一個人正面站立、張開雙手雙腳的樣子就是「大」；如果在雙臂下的腋窩位置加上兩點標記，就成了「亦」字！',
                 prompt: '點擊這個人形的身體或腋下位置，看看會變出什麼字！',
                 neutralBg: true,
@@ -2173,7 +2189,7 @@
                         meaning: '在手掌下方一寸（手腕動脈跳動處）加上一點指示符號，代表一寸的長度與法度。',
                         comparison: '中醫把脈按壓手腕處叫「寸口」，就是「寸」字指事標記的位置！',
                         words: ['一寸', '尺寸', '寸步不離', '分寸'],
-                        sentences: ['小狗非常喜歡主人，走到哪裡都寸步不離地跟著。', '我們說話和做事都要有分寸，懂得尊重別人。'],
+                        sentences: ['小狗非常喜歡主人，走到哪裡都寸步不離地跟著。', '我們說話和做事都要有分寸，懂得尊重別人的感受。'],
                         svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><line x1="18" y1="36" x2="84" y2="36" stroke="#3A2416" stroke-width="9" stroke-linecap="round"/><path d="M 62 16 V 80 Q 62 88 48 82" fill="none" stroke="#3A2416" stroke-width="9" stroke-linecap="round"/><circle cx="36" cy="56" r="7" fill="#FF4D4D"/></svg>`
                     }
                 },
@@ -2341,7 +2357,7 @@
                     '一': {
                         pinyin: 'yī', type: '指事字',
                         meaning: '用一條橫畫代表數字 1，是最基礎的數量符號。',
-                        comparison: '「一、二、三」以橫畫數目表示數量；但「四」有獨立古文字演變，不合併為四條橫畫。',
+                        comparison: '「一、二、三」以橫畫數目表示數量；「四」則有獨立古文字演變，不簡化為四橫。',
                         words: ['一個', '第一', '一天', '專一'],
                         sentences: ['每天早上起床後，我都會先喝一杯溫開水。', '大家一起同心協力，很快就完成了教室大掃除。'],
                         svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><line x1="16" y1="50" x2="84" y2="50" stroke="#3A2416" stroke-width="11" stroke-linecap="round"/></svg>`
@@ -2378,51 +2394,6 @@
                 ]
             },
 
-            numfour: {
-                id: 'numfour',
-                name: '數字「四」（另列演變）',
-                a2Priority: false,
-                coreChars: ['四'],
-                allChars: ['四'],
-                title: '數字「四」的古文字演變專區',
-                etymologyPoint: '切入點：「四」不與一、二、三合併教學！早期甲骨文雖曾有四橫寫法，但後來演變為獨特形體，宜搭配演變說明，不可簡化為四條橫畫。',
-                desc: '為什麼「一、二、三」都是橫畫，到了「四」卻長得完全不一樣呢？點擊中間的字形演變圖來一探究竟！',
-                prompt: '點擊「四」字框框，看看它從古至今的字形演變！',
-                neutralBg: true,
-                baseAction: { label: '觀察「四」字演變', char: '四' },
-                interactiveSVG: `
-                    <svg id="hero-tree-svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
-                        <g id="part-four" class="tree-part clickable-zone" onclick="triggerFamilyExplore('四')">
-                            <rect x="175" y="135" width="250" height="220" rx="28" fill="#FFF9D6" stroke="#3A2416" stroke-width="6"/>
-                            <path d="M 225 180 H 375 L 360 315 H 240 Z" fill="none" stroke="#4DA8DA" stroke-width="16" stroke-linejoin="round"/>
-                            <path d="M 278 180 Q 272 245 252 275" fill="none" stroke="#FF6B6B" stroke-width="14" stroke-linecap="round"/>
-                            <path d="M 322 180 V 255 Q 322 268 345 268" fill="none" stroke="#FF6B6B" stroke-width="14" stroke-linecap="round"/>
-                        </g>
-                    </svg>`,
-                chars: {
-                    '四': {
-                        pinyin: 'sì', type: '指事／演變字（另列）',
-                        meaning: '代表數字 4。早期甲骨文曾作四橫（亖），西周金文至小篆逐漸演變為外框內分之形，與今形「四」相承。',
-                        comparison: '教學提醒：「四」不可簡化解釋為四條橫畫，應與「一、二、三」分開說明其歷史演變。',
-                        words: ['四個', '四季', '四面八方', '星期四'],
-                        sentences: ['一年有春、夏、秋、冬四個季節，每個季節都有不同的風景。', '下課鐘聲一響，同學們從四面八方跑到操場上集合。'],
-                        svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M 20 26 H 80 L 74 76 H 26 Z" fill="none" stroke="#3A2416" stroke-width="8" stroke-linejoin="round"/><path d="M 41 26 Q 39 50 31 60" fill="none" stroke="#3A2416" stroke-width="7" stroke-linecap="round"/><path d="M 58 26 V 52 Q 58 57 68 57" fill="none" stroke="#3A2416" stroke-width="7" stroke-linecap="round"/></svg>`
-                    }
-                },
-                stage2: {
-                    baseSVG: `<path d="M 42 54 H 158 L 146 152 H 54 Z" fill="none" stroke="#8D5524" stroke-width="14" stroke-linejoin="round"/>`,
-                    strokes: [
-                        { id: 'left-slash', label: '內部撇折筆畫' }
-                    ],
-                    targets: [
-                        { char: '四', region: 'center', stroke: 'left-slash', hint: '在「四」的外框中間加上內部的撇與豎彎筆畫！' }
-                    ]
-                },
-                stage3: [
-                    { words: [{w:'四季', err:false}, {w:'四個', err:false}], exp: '「四季」指春夏秋冬四個季節！' }
-                ]
-            },
-
             direction: {
                 id: 'direction',
                 name: '方位家族（上、下）',
@@ -2437,9 +2408,7 @@
                 baseAction: { label: '看看上方位置', char: '上' },
                 interactiveSVG: `
                     <svg id="hero-tree-svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
-                        <!-- 基準線 -->
                         <line x1="110" y1="250" x2="490" y2="250" stroke="#3A2416" stroke-width="10" stroke-linecap="round"/>
-                        <!-- 上方區域 -->
                         <g id="part-dir-up" class="tree-part clickable-zone" onclick="triggerFamilyExplore('上')">
                             <rect x="140" y="90" width="320" height="150" rx="20" fill="rgba(107, 203, 119, 0.2)"/>
                             <g id="ind-上" class="indicator-layer">
@@ -2447,7 +2416,6 @@
                                 <line x1="300" y1="175" x2="385" y2="175" stroke="#FF4D4D" stroke-width="14" stroke-linecap="round"/>
                             </g>
                         </g>
-                        <!-- 下方區域 -->
                         <g id="part-dir-down" class="tree-part clickable-zone" onclick="triggerFamilyExplore('下')">
                             <rect x="140" y="260" width="320" height="150" rx="20" fill="rgba(77, 168, 218, 0.2)"/>
                             <g id="ind-下" class="indicator-layer">
@@ -2486,53 +2454,7 @@
                     ]
                 },
                 stage3: [
-                    { words: [{w:'下課', err:false}, {w:'上學', err:false}], exp: '「上學」與「下課」是一對相反詞喔！' }
-                ]
-            },
-
-            center: {
-                id: 'center',
-                name: '中央位置（中）',
-                a2Priority: false,
-                coreChars: ['中'],
-                allChars: ['中'],
-                title: '中央位置「中」的旗幟標的探險',
-                etymologyPoint: '切入點：古文字「中」像在場地正中央豎立一面有飄帶的旗幟，或一豎貫穿方框正中央，表示中心、正中。',
-                desc: '如何用圖畫表示看不見的「正中間」呢？古人在方框的正中央畫了一條垂直貫穿的線，一眼就指出中心點！點擊正中央試試看！',
-                prompt: '點擊方框正中央的垂直中軸線，看看會變成什麼字！',
-                neutralBg: true,
-                baseAction: { label: '看看中央位置', char: '中' },
-                interactiveSVG: `
-                    <svg id="hero-tree-svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
-                        <g id="part-center-box" class="tree-part clickable-zone" onclick="triggerFamilyExplore('中')">
-                            <rect x="175" y="185" width="250" height="130" rx="18" fill="#FFF9D6" stroke="#3A2416" stroke-width="6"/>
-                            <g id="ind-中" class="indicator-layer">
-                                <line x1="300" y1="95" x2="300" y2="415" stroke="#FF4D4D" stroke-width="18" stroke-linecap="round"/>
-                                <circle cx="300" cy="250" r="14" fill="#FFD93D" stroke="#3A2416" stroke-width="4"/>
-                            </g>
-                        </g>
-                    </svg>`,
-                chars: {
-                    '中': {
-                        pinyin: 'zhōng', type: '指事字',
-                        meaning: '一豎貫穿方框正中央，表示中心、中間、裡面。',
-                        comparison: '「中」透過一豎穿過正中央，精準標示出抽象的中心位置。',
-                        words: ['中間', '中心', '中午', '中國字'],
-                        sentences: ['大樹長在公園的正中間，四周開滿了五顏六色的小花。', '中午十二點鐘一到，大家就一起享用營養午餐。'],
-                        svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="22" y="34" width="56" height="34" rx="4" fill="none" stroke="#3A2416" stroke-width="9"/><line x1="50" y1="14" x2="50" y2="88" stroke="#FF4D4D" stroke-width="10" stroke-linecap="round"/></svg>`
-                    }
-                },
-                stage2: {
-                    baseSVG: `<rect x="44" y="68" width="112" height="64" rx="6" fill="none" stroke="#8D5524" stroke-width="14"/>`,
-                    strokes: [
-                        { id: 'vert-line', label: '貫穿中豎' }
-                    ],
-                    targets: [
-                        { char: '中', region: 'center', stroke: 'vert-line', hint: '在方框的正中央加上一條貫穿的垂直中豎！' }
-                    ]
-                },
-                stage3: [
-                    { words: [{w:'中間', err:false}, {w:'中午', err:false}], exp: '「中間」代表正中央的位置！' }
+                    { words: [{w:'七下八下', err:true, correct:'上', idx:1}, {w:'下課', err:false}, {w:'上學', err:false}, {w:'上面', err:false}], exp: '形容心情緊張不安的成語是「七上八下」，第二個字是「上」喔！' }
                 ]
             }
         };
@@ -2541,7 +2463,7 @@
         const ENCYCLOPEDIA_DATA = {
             xiangxing: {
                 title: '二、象形字：從具體形體認識漢字',
-                subtitle: '象形字描繪具體事物的外貌輪廓（點擊任一漢字可聽發音並查看造字說明；標有淡黃底色為 A2 優先教學字）',
+                subtitle: '象形字描繪具體事物的外貌輪廓（點擊任一漢字可聽發音並查看造字說明；淡黃底色為 A2 優先教學字）',
                 groups: [
                     { name: '人體主題', chars: ['人', '大', '女', '子', '目', '耳', '口', '手', '足', '自'], note: '描繪人的站姿、五官與手腳部位。' },
                     { name: '動物主題', chars: ['牛', '羊', '馬', '犬', '豕', '鳥', '隹', '魚', '龜', '鹿', '象'], note: '捕捉動物最顯著的角、耳、羽毛或長鼻特徵（豕、隹為選教延伸字）。' },
@@ -2616,6 +2538,7 @@
         let currentCardChar = '木';
         let currentSetIndexMap = {};
         let treeAnimTimer = null;
+        let gameContextMode = 'family'; // 'family' (字族 1~3 關) 或 'grand' (全字庫五大關卡)
 
         let state = {
             stars: parseInt(localStorage.getItem('wood_stars') || '0'),
@@ -2625,12 +2548,20 @@
             studentName: localStorage.getItem('wood_student_name') || ''
         };
 
-        const STAGES = [
-            { id: 1, title: '漢字眼力大考驗', desc: '限時搶答！睜大眼睛，找出該字族的正確漢字！' },
-            { id: 2, title: '加標記造字大師', desc: '動手放置筆畫或指示點，體驗古人如何造字！' },
-            { id: 3, title: '漢字醫生找錯字', desc: '當個森林小醫生，幫生病寫錯的詞語開藥治療！' },
-            { id: 4, title: '字族記憶配對王', desc: '翻牌記憶大考驗，把漢字和它的字義詞語配成對！' },
-            { id: 5, title: '漢字偵探猜猜看', desc: '跟著偵探線索一步步推理，找出神秘漢字嫌疑人！' }
+        // 各字族專屬基礎三關
+        const FAMILY_STAGES = [
+            { id: 1, title: '漢字眼力大考驗', desc: '限時搶答！睜大眼睛，分辨本字族中長得很像的漢字兄弟！' },
+            { id: 2, title: '加標記造字大師', desc: '動手放置筆畫或指示點，體驗古人如何標記部位造字！' },
+            { id: 3, title: '漢字醫生找錯字', desc: '當個森林小醫生，幫本字族生病寫錯的詞語開藥治療！' }
+        ];
+
+        // 全字庫總挑戰五大關卡
+        const GRAND_STAGES = [
+            { id: 1, title: '全字庫眼力大考驗', desc: '集合八大指事字族與會意、形近字！考驗你的全方位辨識眼力！' },
+            { id: 2, title: '全字庫造字大師', desc: '連續挑戰本、末、刃、亦、寸、甘、血、上、下等指事標記位置！' },
+            { id: 3, title: '森林醫院總急診', desc: '跨字族綜合錯別字病歷單（週末、刀刃、人云亦云、尺寸、甘甜、血液）！' },
+            { id: 4, title: '全字族記憶配對王', desc: '涵蓋指事、象形、會意、形聲的跨字族三段難度翻牌大考驗！' },
+            { id: 5, title: '森林首席漢字偵探', desc: '綜合線索推理大挑戰！破案全數謎題即可解鎖「漢字小博士榮譽證書」！' }
         ];
 
         function playSound(type) {
@@ -2690,14 +2621,16 @@
 
         function updateProgressUI() {
             const doneCount = state.completedStages.filter(Boolean).length;
-            document.getElementById('stage-progress-text').innerText = `${doneCount} / 5 關`;
-            document.getElementById('stage-progress-bar').style.width = `${(doneCount / 5) * 100}%`;
+            const textEl = document.getElementById('stage-progress-text');
+            const barEl = document.getElementById('stage-progress-bar');
+            if (textEl) textEl.innerText = `${doneCount} / 5 關`;
+            if (barEl) barEl.style.width = `${(doneCount / 5) * 100}%`;
         }
 
-        function markStageComplete(stageIdx) {
+        function markGrandStageComplete(stageIdx) {
             state.completedStages[stageIdx] = true;
             localStorage.setItem('wood_stages', JSON.stringify(state.completedStages));
-            renderStageGrid();
+            renderGrandStageGrid();
             updateProgressUI();
             checkDoctorBadge();
         }
@@ -2728,19 +2661,28 @@
             localStorage.setItem('wood_student_name', val);
         }
 
-        /* ================= 4. 頂部五大分類與十大字族切換 ================= */
+        /* ================= 4. 頂部導覽與八大字族切換 ================= */
         function switchTopCategory(catKey) {
+            clearInterval(s1Timer);
             document.querySelectorAll('.cat-tab').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.cat === catKey);
             });
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+
+            document.getElementById('module-zhishi').style.display = 'none';
+            document.getElementById('module-encyclopedia').style.display = 'none';
+            document.getElementById('module-grand-challenge').style.display = 'none';
 
             if (catKey === 'zhishi') {
+                gameContextMode = 'family';
                 document.getElementById('module-zhishi').style.display = 'block';
-                document.getElementById('module-encyclopedia').style.display = 'none';
                 showPage('home-section');
+            } else if (catKey === 'grand_challenge') {
+                gameContextMode = 'grand';
+                document.getElementById('module-grand-challenge').style.display = 'block';
+                renderGrandStageGrid();
+                updateProgressUI();
             } else {
-                clearInterval(s1Timer);
-                document.getElementById('module-zhishi').style.display = 'none';
                 document.getElementById('module-encyclopedia').style.display = 'block';
                 renderEncyclopedia(catKey);
             }
@@ -2768,6 +2710,7 @@
 
         function selectZhishiFamily(famKey) {
             currentFamilyKey = famKey;
+            gameContextMode = 'family';
             const fam = ZHISHI_FAMILIES[famKey];
             currentCardChar = fam.coreChars[0];
             renderFamilyPills();
@@ -2775,14 +2718,14 @@
             document.getElementById('hero-etymology-point').innerText = fam.etymologyPoint;
             document.getElementById('hero-family-title').innerText = fam.title;
             document.getElementById('hero-family-desc').innerText = fam.desc;
-            document.getElementById('stage-map-heading').innerText = `${fam.name}・五大探險關卡`;
+            document.getElementById('stage-map-heading').innerText = `${fam.name}・基礎練習（關卡 1～3）`;
             document.getElementById('cards-section-heading').innerText = `${fam.name}繪本探索館`;
 
             document.getElementById('hero-chars-chips').innerHTML = fam.coreChars.map(c => `
                 <div class="mini-char-chip" onclick="speakText('${c}')" title="點擊聽「${c}」讀音">${c}</div>
             `).join('');
 
-            renderStageGrid();
+            renderFamilyStageGrid();
             showPage('home-section');
         }
 
@@ -3018,7 +2961,7 @@
             renderLearnArea(charKey);
         }
 
-        /* ================= 6. 頁面切換與關卡地圖 ================= */
+        /* ================= 6. 頁面切換與關卡地圖渲染 ================= */
         let modalNextCallback = null;
 
         function showPage(pageId) {
@@ -3034,17 +2977,41 @@
             if (pageId === 'stage5-section') initStage5();
         }
 
+        function startFamilyStage(stageNum) {
+            gameContextMode = 'family';
+            showPage(`stage${stageNum}-section`);
+        }
+
+        function startGrandStage(stageNum) {
+            gameContextMode = 'grand';
+            document.getElementById('module-grand-challenge').style.display = 'none';
+            showPage(`stage${stageNum}-section`);
+        }
+
+        function exitGameToOrigin() {
+            clearInterval(s1Timer);
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            if (gameContextMode === 'grand') {
+                document.getElementById('module-grand-challenge').style.display = 'block';
+                renderGrandStageGrid();
+                updateProgressUI();
+            } else {
+                document.getElementById('module-zhishi').style.display = 'block';
+                showPage('home-section');
+            }
+        }
+
         function scrollToStages() {
             document.getElementById('stage-grid-list').scrollIntoView({ behavior: 'smooth' });
         }
 
-        function renderStageGrid() {
+        // 渲染各字族的基礎三關（關卡 1、2、3）
+        function renderFamilyStageGrid() {
+            const fam = ZHISHI_FAMILIES[currentFamilyKey];
             const container = document.getElementById('stage-grid-list');
-            container.innerHTML = STAGES.map((s, idx) => {
-                const done = state.completedStages[idx];
-                return `
-                <div class="stage-card ${done ? 'completed' : ''}">
-                    <span class="stage-status-tag">${done ? '已過關' : '未挑戰'}</span>
+            container.innerHTML = FAMILY_STAGES.map(s => `
+                <div class="stage-card">
+                    <span class="stage-status-tag">${fam.name}專屬</span>
                     <div>
                         <div class="stage-header">
                             <div class="stage-num">${s.id}</div>
@@ -3052,36 +3019,82 @@
                         </div>
                         <p class="stage-desc">${s.desc}</p>
                     </div>
-                    <button class="nav-btn ${done ? 'secondary' : ''}" style="width: 100%; justify-content: center; padding: 10px; font-size: 1rem;" onclick="showPage('stage${s.id}-section')">
-                        ${done ? '再玩一次' : '出發挑戰'}
+                    <button class="nav-btn" style="width: 100%; justify-content: center; padding: 10px; font-size: 1rem;" onclick="startFamilyStage(${s.id})">
+                        開始練習第 ${s.id} 關
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // 渲染「全字庫總挑戰」的五大關卡
+        function renderGrandStageGrid() {
+            const container = document.getElementById('grand-stage-grid-list');
+            container.innerHTML = GRAND_STAGES.map((s, idx) => {
+                const done = state.completedStages[idx];
+                return `
+                <div class="stage-card ${done ? 'completed' : ''}">
+                    <span class="stage-status-tag">${done ? '已破關' : '總挑戰'}</span>
+                    <div>
+                        <div class="stage-header">
+                            <div class="stage-num">${s.id}</div>
+                            <div class="stage-title">${s.title}</div>
+                        </div>
+                        <p class="stage-desc">${s.desc}</p>
+                    </div>
+                    <button class="nav-btn ${done ? 'secondary' : ''}" style="width: 100%; justify-content: center; padding: 10px; font-size: 1rem;" onclick="startGrandStage(${s.id})">
+                        ${done ? '再次挑戰' : '進入總試煉'}
                     </button>
                 </div>
             `}).join('');
         }
 
-        /* ================= 7. 動態五大關卡引擎（自動適配當前字族） ================= */
+        /* ================= 7. 遊戲引擎（支援字族模式 & 全字庫五大關卡模式） ================= */
         let s1Questions = [], s1Index = 0, s1Timer = null, s1TimeLeft = 15, s1Score = 0;
 
+        const GRAND_S1_QUESTIONS = [
+            { display: '上長下短', q: '【樹木族】上方橫畫較長，表示樹枝末端的指事字是？', ans: '末', opts: ['木', '本', '末', '朱'], exp: '「末」字上長下短，標示樹枝末端！' },
+            { display: '刀口一點', q: '【刀具族】在刀鋒位置加上一點指示符號，代表刀口的是？', ans: '刃', opts: ['刀', '刃', '力', '切'], exp: '「刃」在刀口加點，指出刀鋒位置！' },
+            { display: '腋下兩點', q: '【人體族】在人形「大」的左右腋下加標記，本義為「腋」的是？', ans: '亦', opts: ['大', '太', '犬', '亦'], exp: '「亦」在人形腋下加兩點標記，本義為腋！' },
+            { display: '手腕一寸', q: '【手部族】在手掌下方一寸脈搏處加標記，表示尺度的是？', ans: '寸', opts: ['又', '寸', '才', '手'], exp: '「寸」在手腕一寸處加點標示尺度！' },
+            { display: '口含美味', q: '【口部族】在嘴巴裡面加上一橫指示符號，表示甘甜的是？', ans: '甘', opts: ['口', '甘', '廿', '日'], exp: '「甘」在口中加一橫，表示口含美味！' },
+            { display: '器皿盛血', q: '【器皿族】在「皿」上方加上一撇指示符號，代表血液的是？', ans: '血', opts: ['皿', '血', '盆', '盤'], exp: '「血」在器皿上方加點，表現皿中血液！' },
+            { display: '基準線上', q: '【方位族】指示標記位於水平基準線上方的是哪個字？', ans: '上', opts: ['上', '下', '一', '土'], exp: '「上」的標記在水平基準線上方！' },
+            { display: '日＋月', q: '【會意字】由太陽「日」與月亮「月」組合，表示明亮的是？', ans: '明', opts: ['明', '旦', '休', '好'], exp: '「明」由日與月會意組合而成！' }
+        ];
+
         function initStage1() {
-            const fam = ZHISHI_FAMILIES[currentFamilyKey];
-            s1Questions = fam.coreChars.map(c => {
-                const info = fam.chars[c];
-                return {
-                    display: info.words[0] ? info.words[0].replace(c, '＿') : info.type,
-                    q: `【${fam.name}】${info.meaning} 請問是哪一個漢字？`,
-                    ans: c,
-                    exp: `「${c}」(${info.pinyin})：${info.meaning}`
-                };
-            }).sort(() => Math.random() - 0.5);
+            if (gameContextMode === 'grand') {
+                document.getElementById('s1-header-title').innerText = '全字庫第一關：漢字眼力大考驗';
+                s1Questions = [...GRAND_S1_QUESTIONS].sort(() => Math.random() - 0.5);
+            } else {
+                const fam = ZHISHI_FAMILIES[currentFamilyKey];
+                document.getElementById('s1-header-title').innerText = `${fam.name}第一關：眼力大考驗`;
+                const distractorPool = ['木', '本', '末', '朱', '刀', '刃', '大', '亦', '又', '寸', '口', '甘', '皿', '血', '上', '下'];
+                s1Questions = fam.coreChars.map(c => {
+                    const info = fam.chars[c];
+                    const optsSet = new Set(fam.coreChars);
+                    for (const d of distractorPool) {
+                        if (optsSet.size >= 4) break;
+                        optsSet.add(d);
+                    }
+                    return {
+                        display: info.words[0] ? info.words[0].replace(c, '＿') : info.type,
+                        q: `【${fam.name}】${info.meaning} 請問是哪一個漢字？`,
+                        ans: c,
+                        opts: Array.from(optsSet).sort(() => Math.random() - 0.5),
+                        exp: `「${c}」(${info.pinyin})：${info.meaning}`
+                    };
+                }).sort(() => Math.random() - 0.5);
+            }
             s1Index = 0; s1Score = 0;
             loadS1Question();
         }
 
         function loadS1Question() {
             if (s1Index >= s1Questions.length) {
-                markStageComplete(0);
+                if (gameContextMode === 'grand') markGrandStageComplete(0);
                 playSound('win');
-                showModal('第一關過關啦！', `<p>恭喜完成「漢字眼力大考驗」！獲得 <strong>${s1Score}</strong> 顆星星！</p>`, () => showPage('home-section'));
+                showModal('第一關過關啦！', `<p>恭喜完成「漢字眼力大考驗」！共獲得 <strong>${s1Score}</strong> 顆星星！</p>`, exitGameToOrigin);
                 return;
             }
             clearInterval(s1Timer);
@@ -3093,9 +3106,7 @@
             document.getElementById('s1-q-text').innerText = cur.q;
             document.getElementById('s1-char-display').innerText = cur.display;
 
-            const fam = ZHISHI_FAMILIES[currentFamilyKey];
-            const pool = fam.coreChars.length >= 2 ? fam.coreChars : ['木', '本', '末', '朱'];
-            document.getElementById('s1-options-box').innerHTML = pool.map(o => `
+            document.getElementById('s1-options-box').innerHTML = cur.opts.map(o => `
                 <button class="opt-btn" onclick="checkS1Answer('${o}')">${o}</button>
             `).join('');
 
@@ -3120,24 +3131,41 @@
             s1Index++;
         }
 
-        /* 第二關：加標記造字大師 */
-        let s2TargetIdx = 0, s2Placed = null, s2SelectedStroke = null;
+        /* 第二關：加標記造字大師（支援字族與全字庫連續造字） */
+        let s2Queue = [], s2TargetIdx = 0, s2Placed = null, s2SelectedStroke = null;
 
         function initStage2() {
-            const fam = ZHISHI_FAMILIES[currentFamilyKey];
             s2TargetIdx = 0;
-            document.getElementById('s2-base-layer').innerHTML = fam.stage2.baseSVG;
-            document.getElementById('s2-palette').innerHTML = fam.stage2.strokes.map(st => `
-                <div class="draggable-stroke" data-stroke="${st.id}">${st.label}</div>
-            `).join('');
+            if (gameContextMode === 'grand') {
+                document.getElementById('s2-header-title').innerText = '全字庫第二關：加標記造字大師';
+                s2Queue = [
+                    { famId: 'wood', target: ZHISHI_FAMILIES.wood.stage2.targets[0] },
+                    { famId: 'wood', target: ZHISHI_FAMILIES.wood.stage2.targets[1] },
+                    { famId: 'knife', target: ZHISHI_FAMILIES.knife.stage2.targets[0] },
+                    { famId: 'body', target: ZHISHI_FAMILIES.body.stage2.targets[0] },
+                    { famId: 'hand', target: ZHISHI_FAMILIES.hand.stage2.targets[0] },
+                    { famId: 'mouth', target: ZHISHI_FAMILIES.mouth.stage2.targets[0] },
+                    { famId: 'vessel', target: ZHISHI_FAMILIES.vessel.stage2.targets[0] },
+                    { famId: 'direction', target: ZHISHI_FAMILIES.direction.stage2.targets[0] }
+                ];
+            } else {
+                const fam = ZHISHI_FAMILIES[currentFamilyKey];
+                document.getElementById('s2-header-title').innerText = `${fam.name}第二關：造字大師`;
+                s2Queue = fam.stage2.targets.map(t => ({ famId: currentFamilyKey, target: t }));
+            }
             loadS2Target();
-            setupCanvasEvents();
         }
 
         function loadS2Target() {
             resetStage2Zone();
-            const fam = ZHISHI_FAMILIES[currentFamilyKey];
-            document.getElementById('s2-target-name').innerText = fam.stage2.targets[s2TargetIdx].char;
+            const item = s2Queue[s2TargetIdx];
+            const fam = ZHISHI_FAMILIES[item.famId];
+            document.getElementById('s2-target-name').innerText = item.target.char;
+            document.getElementById('s2-base-layer').innerHTML = fam.stage2.baseSVG;
+            document.getElementById('s2-palette').innerHTML = fam.stage2.strokes.map(st => `
+                <div class="draggable-stroke" data-stroke="${st.id}">${st.label}</div>
+            `).join('');
+            setupCanvasEvents();
         }
 
         function resetStage2Zone() {
@@ -3179,16 +3207,13 @@
                     layer.innerHTML = `<path d="M 85 24 L 55 68" stroke="#FF4D4D" stroke-width="14" stroke-linecap="round"/>`;
                 } else if (s2SelectedStroke === 'dot-mark') {
                     layer.innerHTML = `<circle cx="95" cy="${y}" r="12" fill="#FF4D4D"/>`;
-                } else if (s2SelectedStroke === 'vert-line') {
-                    layer.innerHTML = `<line x1="100" y1="26" x2="100" y2="174" stroke="#FF4D4D" stroke-width="14" stroke-linecap="round"/>`;
                 }
                 s2Placed = { region, stroke: s2SelectedStroke };
             };
         }
 
         function checkStage2() {
-            const fam = ZHISHI_FAMILIES[currentFamilyKey];
-            const targetObj = fam.stage2.targets[s2TargetIdx];
+            const targetObj = s2Queue[s2TargetIdx].target;
             const ok = s2Placed && s2Placed.stroke === targetObj.stroke &&
                 (s2Placed.region === targetObj.region || (targetObj.region === 'top' && s2Placed.region === 'top-left') || (targetObj.region === 'top-left' && s2Placed.region === 'top'));
 
@@ -3196,11 +3221,12 @@
             if (ok) {
                 playSound('correct'); state.totalCorrect++; addStars(10);
                 s2TargetIdx++;
-                if (s2TargetIdx < fam.stage2.targets.length) {
+                if (s2TargetIdx < s2Queue.length) {
                     showModal('造字成功！', `<p style="color:var(--grass-dark);">成功變出「${targetObj.char}」字啦！</p>`, loadS2Target);
                 } else {
-                    markStageComplete(1); playSound('win');
-                    showModal('第二關過關啦！', '<p>你已經是厲害的造字小大師了！</p>', () => showPage('home-section'));
+                    if (gameContextMode === 'grand') markGrandStageComplete(1);
+                    playSound('win');
+                    showModal('第二關過關啦！', '<p>你已經是厲害的造字小大師了！</p>', exitGameToOrigin);
                 }
             } else {
                 playSound('wrong'); saveStats();
@@ -3208,17 +3234,33 @@
             }
         }
 
-        /* 第三關：漢字醫生 */
-        let s3Idx = 0, s3Words = [], s3Target = null;
+        /* 第三關：漢字醫生找錯字（支援字族與全字庫總急診） */
+        let s3Cases = [], s3Idx = 0, s3Words = [], s3Target = null;
 
-        function initStage3() { s3Idx = 0; loadS3Case(); }
+        const GRAND_S3_CASES = [
+            { words: [{w:'週本', err:true, correct:'末', idx:1}, {w:'刀仁', err:true, correct:'刃', idx:1}, {w:'根本', err:false}, {w:'小刀', err:false}], exp: '「週末」指一週末端；刀口最鋒利的地方叫「刀刃」！' },
+            { words: [{w:'人云衣云', err:true, correct:'亦', idx:2}, {w:'尺才', err:true, correct:'寸', idx:1}, {w:'大人', err:false}, {w:'一寸', err:false}], exp: '「人云亦云」的「亦」代表也；測量單位是「尺寸」！' },
+            { words: [{w:'廿甜', err:true, correct:'甘', idx:0}, {w:'皿液', err:true, correct:'血', idx:0}, {w:'入口', err:false}, {w:'器皿', err:false}], exp: '「甘甜」口中含糖多一橫；「血液」器皿上方多一撇！' }
+        ];
+
+        function initStage3() {
+            s3Idx = 0;
+            if (gameContextMode === 'grand') {
+                document.getElementById('s3-header-title').innerText = '全字庫第三關：森林醫院總急診';
+                s3Cases = GRAND_S3_CASES;
+            } else {
+                const fam = ZHISHI_FAMILIES[currentFamilyKey];
+                document.getElementById('s3-header-title').innerText = `${fam.name}第三關：漢字醫生`;
+                s3Cases = fam.stage3;
+            }
+            loadS3Case();
+        }
 
         function loadS3Case() {
             s3Target = null;
             document.getElementById('s3-med-picker').classList.remove('active');
-            const fam = ZHISHI_FAMILIES[currentFamilyKey];
-            const cData = fam.stage3[s3Idx];
-            document.getElementById('s3-case-num').innerText = `${s3Idx + 1}/${fam.stage3.length}`;
+            const cData = s3Cases[s3Idx];
+            document.getElementById('s3-case-num').innerText = `${s3Idx + 1}/${s3Cases.length}`;
             s3Words = cData.words.map(item => item.w.split(''));
 
             document.getElementById('s3-word-container').innerHTML = s3Words.map((chars, i) => `
@@ -3228,7 +3270,9 @@
                 </div>
             `).join('');
 
-            const medPool = Array.from(new Set([...fam.coreChars, '木', '本', '末', '朱']));
+            const medPool = gameContextMode === 'grand'
+                ? ['木', '本', '末', '刃', '亦', '寸', '甘', '血', '上', '下']
+                : Array.from(new Set([...ZHISHI_FAMILIES[currentFamilyKey].coreChars, '木', '本', '末', '朱']));
             document.getElementById('s3-med-btns').innerHTML = medPool.map(m => `<button class="med-btn" onclick="applyMedChar('${m}')">${m}</button>`).join('');
         }
 
@@ -3247,8 +3291,7 @@
         }
 
         function submitClinicDiagnosis() {
-            const fam = ZHISHI_FAMILIES[currentFamilyKey];
-            const cData = fam.stage3[s3Idx];
+            const cData = s3Cases[s3Idx];
             let allOk = true;
             cData.words.forEach((item, i) => {
                 const cur = s3Words[i].join('');
@@ -3262,11 +3305,12 @@
             if (allOk) {
                 playSound('correct'); state.totalCorrect++; addStars(10);
                 s3Idx++;
-                if (s3Idx < fam.stage3.length) {
+                if (s3Idx < s3Cases.length) {
                     showModal('治療成功！', `<p>${cData.exp}</p>`, loadS3Case);
                 } else {
-                    markStageComplete(2); playSound('win');
-                    showModal('第三關過關啦！', '<p>謝謝森林小醫生治好所有詞語！</p>', () => showPage('home-section'));
+                    if (gameContextMode === 'grand') markGrandStageComplete(2);
+                    playSound('win');
+                    showModal('第三關過關啦！', '<p>謝謝森林小醫生治好所有生病的詞語！</p>', exitGameToOrigin);
                 }
             } else {
                 playSound('wrong'); saveStats();
@@ -3274,22 +3318,42 @@
             }
         }
 
-        /* 第四關：配對王 */
-        let s4Cards = [], s4Flipped = [], s4Matched = 0, s4Flips = 0, s4Goal = 4;
+        /* 第四關：全字庫記憶配對王 */
+        let s4Cards = [], s4Flipped = [], s4Matched = 0, s4Flips = 0, s4Goal = 6;
+
+        const GRAND_S4_DECKS = {
+            easy: [
+                { a: '本・末・刃', b: '指事字' },
+                { a: '木・刀・日', b: '象形字' },
+                { a: '林・休・明', b: '會意字' },
+                { a: '桃・河・燒', b: '形聲字' },
+                { a: '牛／午', b: '純字形辨識' },
+                { a: '大・太・犬', b: '形近字比較' }
+            ],
+            medium: [
+                { a: '本', b: '木字根部加橫' },
+                { a: '末', b: '木字樹梢加長橫' },
+                { a: '刃', b: '刀口位置加點' },
+                { a: '亦', b: '人形腋下加兩點' },
+                { a: '甘', b: '口中含甜加一橫' },
+                { a: '血', b: '器皿上方加撇點' }
+            ],
+            hard: [
+                { a: '朱', b: '朱紅、赤心木' },
+                { a: '寸', b: '尺寸、手腕一寸' },
+                { a: '囚', b: '人被圍牆拘禁' },
+                { a: '休', b: '人靠在樹木旁' },
+                { a: '看', b: '手遮目遠望' },
+                { a: '旦', b: '日出地平線' }
+            ]
+        };
 
         function initStage4(mode, btnEl = null) {
             if (btnEl) {
                 document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
                 btnEl.classList.add('active');
             }
-            const fam = ZHISHI_FAMILIES[currentFamilyKey];
-            const pairs = fam.coreChars.map(c => {
-                const info = fam.chars[c];
-                if (mode === 'easy') return { a: c, b: info.type };
-                if (mode === 'medium') return { a: c, b: info.meaning.slice(0, 14) + '…' };
-                return { a: c, b: info.words.slice(0, 2).join('、') };
-            });
-
+            const pairs = GRAND_S4_DECKS[mode] || GRAND_S4_DECKS.easy;
             s4Goal = pairs.length;
             s4Matched = 0; s4Flips = 0; s4Flipped = [];
             document.getElementById('s4-matched-count').innerText = 0;
@@ -3325,8 +3389,8 @@
                     s4Flipped = []; s4Matched++;
                     document.getElementById('s4-matched-count').innerText = s4Matched;
                     if (s4Matched >= s4Goal) {
-                        markStageComplete(3); addStars(20); playSound('win');
-                        showModal('第四關過關啦！', '<p>全部卡片都配對成功了！獲得 20 顆星星！</p>', () => showPage('home-section'));
+                        markGrandStageComplete(3); addStars(20); playSound('win');
+                        showModal('第四關過關啦！', '<p>全部卡片都配對成功了！獲得 20 顆星星！</p>', exitGameToOrigin);
                     }
                 } else {
                     playSound('wrong');
@@ -3339,52 +3403,86 @@
             }
         }
 
-        /* 第五關：漢字偵探 */
-        let s5Cases = [], s5Idx = 0;
+        /* 第五關：森林首席漢字偵探（跨字族深度推理） */
+        const GRAND_S5_CASES = [
+            {
+                target: '刃',
+                opts: ['刀', '刃', '寸', '血'],
+                clues: [
+                    '線索 1：我的基礎字是描繪武器與工具的象形字「刀」。',
+                    '線索 2：我在刀口最鋒利的地方加上了一點指事標記。',
+                    '線索 3：我可以組成「刀刃」、「迎刃而解」等詞語。'
+                ]
+            },
+            {
+                target: '亦',
+                opts: ['大', '太', '犬', '亦'],
+                clues: [
+                    '線索 1：我的構形基礎是張開雙臂站立的人形「大」。',
+                    '線索 2：古文字在人形的左右「腋窩」下方各加一點標記，本義為「腋」。',
+                    '線索 3：後來假借為「也」的意思，常見成語有「人云亦云」、「不亦樂乎」。'
+                ]
+            },
+            {
+                target: '甘',
+                opts: ['口', '甘', '日', '皿'],
+                clues: [
+                    '線索 1：我的外框是描繪嘴巴的象形字「口」。',
+                    '線索 2：我在嘴巴中間加上一橫指示符號，表示口含美味的食物。',
+                    '線索 3：我可以組成「甘甜」、「甘蔗」、「苦盡甘來」等詞語。'
+                ]
+            },
+            {
+                target: '休',
+                opts: ['林', '森', '休', '囚'],
+                clues: [
+                    '線索 1：我不是指事字，而是由兩個部件組合而成的「會意字」。',
+                    '線索 2：我的左邊是「人」，右邊是「木」。',
+                    '線索 3：古文字描繪一個人靠在樹木旁乘涼「休息」的樣子。'
+                ]
+            },
+            {
+                target: '朱',
+                opts: ['木', '本', '末', '朱'],
+                clues: [
+                    '線索 1：《說文解字》解釋我的本義為「赤心木」。',
+                    '線索 2：古文字在樹幹中央標記紅色木心，後來引申為「赤紅色」。',
+                    '線索 3：古代宮殿大門常塗上我的顏色，稱為「朱門」或「朱紅色」。'
+                ]
+            }
+        ];
+
+        let s5Idx = 0;
 
         function initStage5() {
-            const fam = ZHISHI_FAMILIES[currentFamilyKey];
-            s5Cases = fam.coreChars.map(c => {
-                const info = fam.chars[c];
-                return {
-                    target: c,
-                    clues: [
-                        `線索 1：我的造字分類屬於「${info.type}」。`,
-                        `線索 2：${info.meaning}`,
-                        `線索 3：我可以組成「${info.words.slice(0, 2).join('」、「')}」等詞語。`
-                    ]
-                };
-            });
             s5Idx = 0;
             loadS5Case();
         }
 
         function loadS5Case() {
-            const fam = ZHISHI_FAMILIES[currentFamilyKey];
-            const cur = s5Cases[s5Idx];
-            document.getElementById('s5-case-progress').innerText = `${s5Idx + 1}/${s5Cases.length}`;
+            const cur = GRAND_S5_CASES[s5Idx];
+            document.getElementById('s5-case-progress').innerText = `${s5Idx + 1}/${GRAND_S5_CASES.length}`;
             document.getElementById('s5-clues-container').innerHTML = cur.clues.map((c, i) => `<div class="clue-paper" id="clue-${i}">${c}</div>`).join('');
             cur.clues.forEach((_, i) => setTimeout(() => document.getElementById(`clue-${i}`)?.classList.add('show'), i * 160));
 
-            const pool = fam.coreChars.length >= 2 ? fam.coreChars : ['木', '本', '末', '朱'];
-            document.getElementById('s5-suspect-options').innerHTML = pool.map(o => `<button class="opt-btn" onclick="checkS5Answer('${o}')">${o}</button>`).join('');
+            document.getElementById('s5-suspect-options').innerHTML = cur.opts.map(o => `<button class="opt-btn" onclick="checkS5Answer('${o}')">${o}</button>`).join('');
         }
 
         function checkS5Answer(sel) {
-            const cur = s5Cases[s5Idx];
+            const cur = GRAND_S5_CASES[s5Idx];
             state.totalAnswered++;
             if (sel === cur.target) {
                 playSound('correct'); state.totalCorrect++; addStars(10);
                 s5Idx++;
-                if (s5Idx < s5Cases.length) {
-                    showModal('偵探破案啦！', `<p style="color:var(--grass-dark);">推理正確！神秘漢字就是「${cur.target}」！</p>`, loadS5Case);
+                if (s5Idx < GRAND_S5_CASES.length) {
+                    showModal('偵探破案啦！', `<p style="color:var(--grass-dark);">推理完全正確！神秘漢字就是「${cur.target}」！</p>`, loadS5Case);
                 } else {
-                    markStageComplete(4); playSound('win');
-                    showModal('全部案件破案啦！', '<p>快點右上角的「榮譽徽章」領取你的專屬榮譽證書吧！</p>', () => showPage('home-section'));
+                    markGrandStageComplete(4); playSound('win');
+                    showModal('全字庫五大試煉全部破案！', '<p>太厲害了！快點右上角的「榮譽徽章」領取你的專屬榮譽證書吧！</p>', exitGameToOrigin);
                 }
             } else {
                 playSound('wrong'); saveStats();
-                showModal('猜錯囉！', '<p>再讀一次偵探筆記本上的三條線索吧！</p>');
+                showModal('猜錯囉！', '<p>再讀一次偵探筆記本上的三條線索，一定能找出答案！</p>');
             }
         }
 
@@ -3423,7 +3521,7 @@
                 state = { stars: 0, completedStages: [false,false,false,false,false], totalAnswered: 0, totalCorrect: 0, studentName: '' };
                 localCustomSets = {};
                 document.getElementById('user-stars').innerText = 0;
-                renderStageGrid(); updateProgressUI(); closeRecordModal();
+                renderGrandStageGrid(); updateProgressUI(); closeRecordModal();
             }
         }
 
