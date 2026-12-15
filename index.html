@@ -22,7 +22,6 @@
             --wood-dark: #8D5524;
             --cream-paper: #FFFDF5;
             --card-white: #FFFFFF;
-            --purple-soft: #E8DFFF;
 
             --sticker-shadow: 0 5px 0 var(--ink-outline);
             --sticker-shadow-lg: 0 8px 0 var(--ink-outline);
@@ -74,6 +73,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 10px;
+            flex-wrap: wrap;
         }
 
         .logo-area {
@@ -155,6 +155,15 @@
             background: #FFBE55;
         }
 
+        .nav-btn.challenge-nav {
+            background: var(--berry-red);
+            color: #FFFFFF;
+        }
+
+        .nav-btn.challenge-nav:hover {
+            background: #FF8282;
+        }
+
         /* ================= 主要內容容器 ================= */
         main {
             flex: 1;
@@ -203,15 +212,15 @@
         .btn-ghost { background: #F1ECE1; color: var(--ink-outline); }
         .btn-ghost:hover { background: #E5DEC9; }
 
-        /* ================= 頂部總導覽列 ================= */
+        /* ================= 五大字源分類導覽列 ================= */
         .category-bar {
             display: flex;
             justify-content: center;
-            gap: 8px;
+            gap: 10px;
             flex-wrap: wrap;
             margin-bottom: 18px;
             background: rgba(255, 255, 255, 0.9);
-            padding: 10px 12px;
+            padding: 10px 14px;
             border-radius: 22px;
             border: 3px solid var(--ink-outline);
             box-shadow: var(--sticker-shadow-sm);
@@ -221,10 +230,10 @@
             background: #FFFFFF;
             color: var(--ink-outline);
             border: 2.5px solid var(--ink-outline);
-            padding: 7px 14px;
+            padding: 7px 16px;
             border-radius: 99px;
             font-weight: 900;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             cursor: pointer;
             transition: all 0.15s;
         }
@@ -240,15 +249,32 @@
             transform: translateY(-2px);
         }
 
-        .cat-tab.challenge-tab {
-            background: #FFE8E8;
-            border-color: var(--berry-dark);
+        /* ================= 幽默公告牌 ================= */
+        .dev-notice-banner {
+            background: #FFF3D1;
+            border: 3px dashed var(--wood-dark);
+            border-radius: 18px;
+            padding: 11px 18px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 0.94rem;
+            color: var(--ink-outline);
+            box-shadow: var(--sticker-shadow-sm);
         }
 
-        .cat-tab.challenge-tab.active {
-            background: var(--berry-red);
-            color: #FFFFFF;
-            border-color: var(--ink-outline);
+        .notice-lock-badge {
+            background: var(--sun-yellow);
+            border: 2px solid var(--ink-outline);
+            border-radius: 99px;
+            padding: 2px 10px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            flex-shrink: 0;
         }
 
         /* ================= 字族選擇器（八大指事字族） ================= */
@@ -267,7 +293,7 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             font-weight: 900;
             font-size: 0.94rem;
         }
@@ -276,8 +302,8 @@
             background: #E8F8EC;
             border: 2px solid var(--ink-outline);
             border-radius: 99px;
-            padding: 3px 12px;
-            font-size: 0.82rem;
+            padding: 4px 14px;
+            font-size: 0.84rem;
             font-weight: 900;
             cursor: pointer;
         }
@@ -288,22 +314,24 @@
 
         .family-pills {
             display: flex;
-            gap: 8px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
         .family-pill {
+            font-family: "Noto Sans TC", sans-serif;
             background: #FFFFFF;
+            color: var(--ink-outline);
             border: 2.5px solid var(--ink-outline);
-            border-radius: 14px;
-            padding: 6px 12px;
+            border-radius: 16px;
+            padding: 7px 14px;
             font-weight: 900;
-            font-size: 0.88rem;
+            font-size: 0.92rem;
             cursor: pointer;
             transition: all 0.15s;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
         }
 
         .family-pill:hover {
@@ -317,12 +345,17 @@
             transform: translateY(-2px);
         }
 
+        /* 統一膠囊內漢字字體為圓潤粗黑體並加粗 */
         .family-pill .chars-mini {
-            font-family: "Noto Serif TC", serif;
-            background: rgba(255,255,255,0.85);
-            padding: 1px 6px;
-            border-radius: 8px;
-            border: 1.5px solid var(--ink-outline);
+            font-family: "Noto Sans TC", sans-serif;
+            font-weight: 900;
+            font-size: 0.92rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--ink-outline);
+            padding: 2px 9px;
+            border-radius: 10px;
+            border: 2px solid var(--ink-outline);
+            letter-spacing: 0.5px;
         }
 
         /* ================= 英雄卡片 ================= */
@@ -357,21 +390,34 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            margin-top: 6px;
-            margin-bottom: 10px;
+            gap: 14px;
+            margin-top: 8px;
+            margin-bottom: 12px;
             flex-wrap: wrap;
+        }
+
+        .family-icon-box {
+            width: 64px;
+            height: 64px;
+            background: #FFF9E6;
+            border: 3px solid var(--ink-outline);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--sticker-shadow-sm);
+            flex-shrink: 0;
         }
 
         .mascot-bubble {
             background: #FFF9D6;
             border: 3px solid var(--ink-outline);
             border-radius: 20px;
-            padding: 8px 16px;
+            padding: 10px 18px;
             font-weight: 700;
-            font-size: 0.94rem;
+            font-size: 0.95rem;
             box-shadow: var(--sticker-shadow-sm);
-            max-width: 680px;
+            max-width: 660px;
             text-align: left;
         }
 
@@ -462,7 +508,7 @@
             transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        /* ================= 關卡地圖網格 ================= */
+        /* ================= 關卡地圖網格（徹底解決標籤壓字） ================= */
         .section-heading {
             color: var(--ink-outline);
             font-size: 1.55rem;
@@ -475,7 +521,7 @@
 
         .stage-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
         }
 
@@ -489,7 +535,6 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            position: relative;
         }
 
         .stage-card:hover {
@@ -499,45 +544,56 @@
 
         .stage-card.completed { background: #F2FFF5; }
 
-        .stage-status-tag {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            font-size: 0.78rem;
-            font-weight: 900;
-            padding: 3px 10px;
-            border-radius: 99px;
-            border: 2px solid var(--ink-outline);
-            background: #FFF3D1;
+        .stage-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
         }
 
-        .stage-card.completed .stage-status-tag { background: var(--grass-green); }
-
-        .stage-header {
+        .stage-header-left {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
-            padding-right: 72px;
+            gap: 10px;
+            min-width: 0;
         }
 
         .stage-num {
             background: var(--sun-yellow);
             color: var(--ink-outline);
             border: 3px solid var(--ink-outline);
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             flex-shrink: 0;
             box-shadow: 0 2px 0 var(--ink-outline);
         }
 
-        .stage-title { font-size: 1.18rem; font-weight: 900; }
+        .stage-title {
+            font-size: 1.15rem;
+            font-weight: 900;
+            line-height: 1.3;
+        }
+
+        .stage-status-tag {
+            font-size: 0.76rem;
+            font-weight: 900;
+            padding: 3px 10px;
+            border-radius: 99px;
+            border: 2px solid var(--ink-outline);
+            background: #FFF3D1;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .stage-card.completed .stage-status-tag { background: var(--grass-green); }
+
         .stage-desc { font-size: 0.92rem; color: #5E4637; margin-bottom: 16px; flex: 1; }
 
         /* ================= 探索館雙模式切換列 ================= */
@@ -609,8 +665,12 @@
             user-select: none;
         }
 
-        .interactive-tree-stage.neutral-bg {
-            background: linear-gradient(180deg, #FFFDF5 0%, #FFF4D6 100%);
+        .interactive-tree-stage.scene-warm {
+            background: radial-gradient(circle at 50% 35%, #FFFDF5 0%, #FFEBB3 100%);
+        }
+
+        .interactive-tree-stage.scene-sky {
+            background: linear-gradient(180deg, #CBEFFF 0%, #F2FBFF 62%, #A3E4A7 62%, #6BCB77 100%);
         }
 
         #hero-tree-svg {
@@ -625,7 +685,7 @@
         }
 
         .clickable-zone { cursor: pointer; }
-        .clickable-zone:hover { filter: brightness(1.06) drop-shadow(0 0 8px rgba(255, 217, 61, 0.8)); }
+        .clickable-zone:hover { filter: brightness(1.05) drop-shadow(0 0 10px rgba(255, 217, 61, 0.85)); }
         .dimmed { opacity: 0.22 !important; }
         .highlighted { opacity: 1 !important; filter: drop-shadow(0 0 12px rgba(255, 107, 107, 0.7)); }
 
@@ -1469,7 +1529,6 @@
         @media (max-width: 640px) {
             header { padding: 10px 12px; }
             .logo-title { font-size: 1.1rem; }
-            .nav-btn span.btn-text { display: none; }
             .hero-title { font-size: 1.55rem; }
             .interactive-tree-stage { height: 52vh; min-height: 360px; }
             .quiz-options { grid-template-columns: repeat(2, 1fr); }
@@ -1480,7 +1539,7 @@
 </head>
 <body>
 
-    <!-- 頂部導航列 -->
+    <!-- 頂部導航列（將「森林大冒險・綜合挑戰」移至此處） -->
     <header>
         <div class="logo-area" onclick="switchTopCategory('zhishi')">
             <div class="logo-icon">
@@ -1498,25 +1557,33 @@
                 </svg>
                 <span id="user-stars">0</span>
             </div>
+            <button class="nav-btn challenge-nav" onclick="switchTopCategory('grand_challenge')">
+                <span>森林大冒險・綜合挑戰</span>
+            </button>
             <button class="nav-btn" onclick="switchTopCategory('zhishi'); openLearnPage('tree')">
-                <span class="btn-text">字源探索館</span>
+                <span>字源探索館</span>
             </button>
             <button class="nav-btn secondary" onclick="openRecordModal()">
-                <span class="btn-text">榮譽徽章</span>
+                <span>榮譽徽章</span>
             </button>
         </div>
     </header>
 
     <!-- 主內容區 -->
     <main>
-        <!-- 頂部導覽列 -->
+        <!-- 五大字源分類導覽列（純粹呈現五大字源分類） -->
         <div class="category-bar" id="top-category-bar">
             <button class="cat-tab active" data-cat="zhishi" onclick="switchTopCategory('zhishi')">一、指事字（八大字族）</button>
             <button class="cat-tab" data-cat="xiangxing" onclick="switchTopCategory('xiangxing')">二、象形字圖鑑</button>
             <button class="cat-tab" data-cat="huiyi" onclick="switchTopCategory('huiyi')">三、會意字組合</button>
             <button class="cat-tab" data-cat="xingsheng" onclick="switchTopCategory('xingsheng')">四、形聲字部首</button>
             <button class="cat-tab" data-cat="xingjin" onclick="switchTopCategory('xingjin')">五、形近字比較</button>
-            <button class="cat-tab challenge-tab" data-cat="grand_challenge" onclick="switchTopCategory('grand_challenge')">森林大冒險・綜合挑戰</button>
+        </div>
+
+        <!-- 主畫面幽默公告牌 -->
+        <div class="dev-notice-banner">
+            <span class="notice-lock-badge">森林公告</span>
+            <span>由於經費不足睡眠不足，所以只做指事字的關卡遊戲，完整內容需付費解鎖</span>
         </div>
 
         <!-- ================= 模組一：指事字（八大字族 ＋ 基礎三關） ================= -->
@@ -1534,15 +1601,7 @@
             <section id="home-section" class="page-section active">
                 <div class="hero-card">
                     <div class="mascot-row">
-                        <svg width="60" height="60" viewBox="0 0 100 100" aria-hidden="true">
-                            <rect x="40" y="62" width="20" height="28" rx="6" fill="#C88A4B" stroke="#3A2416" stroke-width="5"/>
-                            <circle cx="50" cy="44" r="32" fill="#6BCB77" stroke="#3A2416" stroke-width="5"/>
-                            <circle cx="30" cy="52" r="18" fill="#6BCB77" stroke="#3A2416" stroke-width="5"/>
-                            <circle cx="70" cy="52" r="18" fill="#6BCB77" stroke="#3A2416" stroke-width="5"/>
-                            <circle cx="42" cy="44" r="3.5" fill="#3A2416"/>
-                            <circle cx="58" cy="44" r="3.5" fill="#3A2416"/>
-                            <path d="M 45 52 Q 50 58 55 52" fill="none" stroke="#3A2416" stroke-width="4" stroke-linecap="round"/>
-                        </svg>
+                        <div class="family-icon-box" id="hero-family-icon"></div>
                         <div class="mascot-bubble" id="hero-etymology-point"></div>
                     </div>
 
@@ -1918,7 +1977,7 @@
             showModal('新增成功！星星 +5 顆', `<p>你的造詞與造句已經加入「<strong>${charKey}</strong>」字卡中囉！</p>`);
         }
 
-        /* ================= 1. 八大指事字族完整資料庫 ================= */
+        /* ================= 1. 八大指事字族完整資料庫（含專屬 Icon 與生動繪本場景） ================= */
         const ZHISHI_FAMILIES = {
             wood: {
                 id: 'wood',
@@ -1930,15 +1989,16 @@
                 etymologyPoint: '切入點：「木」是象形字，作為構形基礎；「本、末、朱」比較標記位置及字形細節（朱為赤心木）。',
                 desc: '這四位長得很像的漢字兄弟，秘密就藏在樹木的不同部位與筆畫裡！點擊大樹的樹冠、樹幹或樹根，就能看見漢字演變！',
                 prompt: '看看這棵大樹！點擊樹冠、樹幹或樹根，你發現了什麼？',
-                neutralBg: false,
+                sceneClass: '',
                 baseAction: { label: '看看整棵樹', char: '木' },
+                familyIconSVG: `<svg width="42" height="42" viewBox="0 0 64 64"><rect x="27" y="38" width="10" height="18" rx="3" fill="#8D5524" stroke="#3A2416" stroke-width="3.5"/><circle cx="32" cy="24" r="14" fill="#6BCB77" stroke="#3A2416" stroke-width="3.5"/><circle cx="20" cy="30" r="9" fill="#6BCB77" stroke="#3A2416" stroke-width="3.5"/><circle cx="44" cy="30" r="9" fill="#6BCB77" stroke="#3A2416" stroke-width="3.5"/></svg>`,
                 interactiveSVG: `
                     <svg id="hero-tree-svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
                         <defs>
                             <linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C89666"/><stop offset="100%" stop-color="#8C583A"/></linearGradient>
                             <linearGradient id="canopyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7EE08A"/><stop offset="100%" stop-color="#4BAE5A"/></linearGradient>
                         </defs>
-                        <g id="bg-decor" class="tree-part" opacity="0.7">
+                        <g id="bg-decor" class="tree-part" opacity="0.75">
                             <path d="M 70 85 Q 85 65 110 75 Q 130 60 150 80 Q 165 85 155 100 L 65 100 Q 55 90 70 85 Z" fill="#FFFFFF"/>
                             <path d="M 440 65 Q 455 45 480 55 Q 500 40 520 60 Q 535 65 525 80 L 435 80 Q 425 70 440 65 Z" fill="#FFFFFF"/>
                         </g>
@@ -2039,20 +2099,35 @@
                 title: '刀具家族的鋒利字源探險',
                 etymologyPoint: '切入點：「刀」是象形字，描繪刀背與刀鋒；「刃」在刀口（刀鋒）位置加上一點指示符號！',
                 desc: '「刀」畫出了一把古時候的短刀，在最鋒利的刀口位置加上一個小標記，就變成了「刃」字！點擊刀身與刀鋒試試看！',
-                prompt: '點擊這把大刀的刀身或刀鋒，看看會變成什麼字！',
-                neutralBg: true,
+                prompt: '看看木砧板上的廚房小刀！點擊刀身或閃亮的刀鋒試試看！',
+                sceneClass: 'scene-warm',
                 baseAction: { label: '看看整把刀', char: '刀' },
+                familyIconSVG: `<svg width="42" height="42" viewBox="0 0 64 64"><rect x="14" y="14" width="16" height="10" rx="4" fill="#8D5524" stroke="#3A2416" stroke-width="3.5"/><path d="M 28 15 Q 48 15 48 38 Q 48 50 38 54 Q 34 44 34 32 Q 34 22 28 22 Z" fill="#E3F2FD" stroke="#3A2416" stroke-width="3.5" stroke-linejoin="round"/><circle cx="30" cy="36" r="4" fill="#FF6B6B"/></svg>`,
                 interactiveSVG: `
                     <svg id="hero-tree-svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
-                        <g id="part-blade-body" class="tree-part clickable-zone" onclick="triggerFamilyExplore('刀')">
-                            <rect x="200" y="100" width="90" height="32" rx="12" fill="#8D5524" stroke="#3A2416" stroke-width="5"/>
-                            <path d="M 275 110 Q 370 110 385 235 Q 395 335 335 395 Q 315 340 315 245 Q 315 155 275 132 Z" fill="#D8E2E8" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/>
+                        <!-- 繪本木砧板背景 -->
+                        <g class="tree-part">
+                            <rect x="95" y="340" width="410" height="75" rx="22" fill="#D4A373" stroke="#3A2416" stroke-width="5"/>
+                            <rect x="115" y="352" width="370" height="45" rx="14" fill="#E6CCB2"/>
+                            <!-- 可愛蘋果切片裝飾 -->
+                            <circle cx="175" cy="340" r="26" fill="#FF6B6B" stroke="#3A2416" stroke-width="4"/>
+                            <path d="M 175 314 Q 185 298 198 304" fill="none" stroke="#3A2416" stroke-width="4" stroke-linecap="round"/>
+                            <ellipse cx="192" cy="304" rx="10" ry="6" fill="#6BCB77" stroke="#3A2416" stroke-width="3"/>
                         </g>
+                        <!-- 刀柄與刀背（點擊觸發「刀」） -->
+                        <g id="part-blade-body" class="tree-part clickable-zone" onclick="triggerFamilyExplore('刀')">
+                            <rect x="180" y="92" width="110" height="36" rx="14" fill="#8D5524" stroke="#3A2416" stroke-width="5"/>
+                            <circle cx="205" cy="110" r="5" fill="#FFD93D" stroke="#3A2416" stroke-width="2.5"/>
+                            <circle cx="245" cy="110" r="5" fill="#FFD93D" stroke="#3A2416" stroke-width="2.5"/>
+                            <path d="M 275 98 Q 388 98 402 225 Q 412 315 352 365 Q 325 315 325 225 Q 325 145 275 124 Z" fill="#E3F2FD" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/>
+                            <path d="M 355 135 Q 375 175 378 235" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                        </g>
+                        <!-- 閃亮刀鋒區域（點擊觸發「刃」） -->
                         <g id="part-blade-edge" class="tree-part clickable-zone" onclick="triggerFamilyExplore('刃')">
-                            <path d="M 315 170 Q 305 265 335 395" fill="none" stroke="#4DA8DA" stroke-width="18" stroke-linecap="round" opacity="0.5"/>
+                            <path d="M 322 155 Q 315 245 350 362" fill="none" stroke="#4DA8DA" stroke-width="22" stroke-linecap="round" opacity="0.45"/>
                             <g id="ind-刃" class="indicator-layer">
-                                <circle cx="295" cy="260" r="14" fill="#FF4D4D" stroke="#3A2416" stroke-width="3.5"/>
-                                <line x1="255" y1="260" x2="282" y2="260" stroke="#FF4D4D" stroke-width="8" stroke-linecap="round"/>
+                                <circle cx="298" cy="245" r="16" fill="#FF4D4D" stroke="#3A2416" stroke-width="4"/>
+                                <path d="M 248 220 L 274 236 M 242 245 L 272 245 M 248 270 L 274 254" stroke="#FF4D4D" stroke-width="5" stroke-linecap="round"/>
                             </g>
                         </g>
                     </svg>`,
@@ -2098,22 +2173,42 @@
                 title: '人體家族的張開雙臂探險',
                 etymologyPoint: '切入點：「大」是象形字，像一個人張開雙手雙腳站立；「亦」在人體腋下左右加標記，本義為「腋」！',
                 desc: '古人畫出一個人正面站立、張開雙手雙腳的樣子就是「大」；如果在雙臂下的腋窩位置加上兩點標記，就成了「亦」字！',
-                prompt: '點擊這個人形的身體或腋下位置，看看會變出什麼字！',
-                neutralBg: true,
+                prompt: '看看草地上張開雙臂的小探險家！點擊身體或腋下位置試試看！',
+                sceneClass: 'scene-sky',
                 baseAction: { label: '看看正面人形', char: '大' },
+                familyIconSVG: `<svg width="42" height="42" viewBox="0 0 64 64"><circle cx="32" cy="16" r="8" fill="#FFD93D" stroke="#3A2416" stroke-width="3.5"/><path d="M 14 28 H 50 M 32 24 V 40 L 20 54 M 32 40 L 44 54" fill="none" stroke="#3A2416" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="34" r="3.5" fill="#FF6B6B"/><circle cx="42" cy="34" r="3.5" fill="#FF6B6B"/></svg>`,
                 interactiveSVG: `
                     <svg id="hero-tree-svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
-                        <g id="part-person" class="tree-part clickable-zone" onclick="triggerFamilyExplore('大')">
-                            <circle cx="300" cy="115" r="36" fill="#FFD93D" stroke="#3A2416" stroke-width="5"/>
-                            <line x1="165" y1="205" x2="435" y2="205" stroke="#4DA8DA" stroke-width="22" stroke-linecap="round"/>
-                            <line x1="300" y1="152" x2="300" y2="290" stroke="#4DA8DA" stroke-width="24" stroke-linecap="round"/>
-                            <path d="M 300 285 L 205 405 M 300 285 L 395 405" fill="none" stroke="#4DA8DA" stroke-width="22" stroke-linecap="round"/>
+                        <!-- 藍天白雲草地 -->
+                        <g class="tree-part">
+                            <rect x="0" y="340" width="600" height="160" fill="#6BCB77"/>
+                            <line x1="0" y1="340" x2="600" y2="340" stroke="#3A2416" stroke-width="4"/>
+                            <circle cx="110" cy="390" r="8" fill="#FFD93D"/>
+                            <circle cx="490" cy="400" r="8" fill="#FF8E8E"/>
                         </g>
+                        <!-- 可愛正面站立小探險家（點擊觸發「大」） -->
+                        <g id="part-person" class="tree-part clickable-zone" onclick="triggerFamilyExplore('大')">
+                            <!-- 雙臂 -->
+                            <line x1="150" y1="215" x2="450" y2="215" stroke="#FFBE55" stroke-width="26" stroke-linecap="round"/>
+                            <line x1="150" y1="215" x2="450" y2="215" stroke="#3A2416" stroke-width="5" stroke-linecap="round"/>
+                            <!-- 雙腿 -->
+                            <path d="M 282 290 L 215 405 M 318 290 L 385 405" fill="none" stroke="#4DA8DA" stroke-width="26" stroke-linecap="round"/>
+                            <!-- 身體上衣 -->
+                            <rect x="262" y="175" width="76" height="125" rx="28" fill="#FF6B6B" stroke="#3A2416" stroke-width="5"/>
+                            <!-- 微笑頭像 -->
+                            <circle cx="300" cy="120" r="44" fill="#FFE0B2" stroke="#3A2416" stroke-width="5"/>
+                            <circle cx="286" cy="115" r="4.5" fill="#3A2416"/>
+                            <circle cx="314" cy="115" r="4.5" fill="#3A2416"/>
+                            <path d="M 290 130 Q 300 142 310 130" fill="none" stroke="#3A2416" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="276" cy="126" r="5" fill="#FF8E8E"/>
+                            <circle cx="324" cy="126" r="5" fill="#FF8E8E"/>
+                        </g>
+                        <!-- 左右腋下標記區（點擊觸發「亦」） -->
                         <g id="part-armpit" class="tree-part clickable-zone" onclick="triggerFamilyExplore('亦')">
-                            <rect x="210" y="210" width="180" height="80" fill="transparent"/>
+                            <rect x="190" y="220" width="220" height="80" fill="transparent"/>
                             <g id="ind-亦" class="indicator-layer">
-                                <circle cx="242" cy="242" r="14" fill="#FF4D4D" stroke="#3A2416" stroke-width="3.5"/>
-                                <circle cx="358" cy="242" r="14" fill="#FF4D4D" stroke="#3A2416" stroke-width="3.5"/>
+                                <circle cx="228" cy="248" r="16" fill="#FF4D4D" stroke="#3A2416" stroke-width="4"/>
+                                <circle cx="372" cy="248" r="16" fill="#FF4D4D" stroke="#3A2416" stroke-width="4"/>
                             </g>
                         </g>
                     </svg>`,
@@ -2158,27 +2253,61 @@
                 allChars: ['又', '寸'],
                 title: '手部家族的測量尺度探險',
                 etymologyPoint: '切入點：「又」是象形字，描繪一隻手掌；「寸」在手腕下方一寸脈搏跳動處加上指示符號！',
-                desc: '古人畫出伸出手指的手掌就是「又」；在距離手掌一寸的手腕脈搏處加上一點指示標記，就成了計算長度的「寸」！',
-                prompt: '點擊這隻手掌或手腕脈搏處，看看會變出什麼字！',
-                neutralBg: true,
+                desc: '古人畫出伸出五根手指的手掌就是「又」；在距離手掌一寸的手腕脈搏處加上一點指示標記，就成了計算長度的「寸」！',
+                prompt: '看看這隻完整五根手指的可愛右手！點擊手掌或手腕一寸脈搏處試試看！',
+                sceneClass: 'scene-warm',
                 baseAction: { label: '看看象形手掌', char: '又' },
+                familyIconSVG: `<svg width="42" height="42" viewBox="0 0 64 64"><path d="M 22 48 V 33 Q 14 29 14 24 Q 16 21 21 25 V 14 Q 24 12 26 22 V 11 Q 29 9 31 21 V 13 Q 34 11 36 22 V 17 Q 39 16 40 26 V 36 L 38 48 Z" fill="#FFD93D" stroke="#3A2416" stroke-width="3.2" stroke-linejoin="round"/><circle cx="30" cy="43" r="3.5" fill="#FF6B6B"/></svg>`,
                 interactiveSVG: `
                     <svg id="hero-tree-svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
+                        <!-- 完整五根手指的生動右手掌（拇指＋食指、中指、無名指、小指） -->
                         <g id="part-hand" class="tree-part clickable-zone" onclick="triggerFamilyExplore('又')">
-                            <path d="M 270 360 L 270 250 Q 225 225 215 190 Q 230 175 255 205 L 265 130 Q 285 125 290 185 L 305 115 Q 325 115 322 185 L 342 135 Q 360 140 348 205 L 340 265 L 340 360 Z" fill="#FFD93D" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/>
+                            <path d="
+                                M 252 365
+                                L 252 278
+                                Q 205 256 192 224
+                                Q 190 206 208 206
+                                Q 226 210 245 234
+                                L 245 122
+                                Q 245 104 261 104
+                                Q 277 104 277 122
+                                L 277 205
+                                L 283 102
+                                Q 283 84 300 84
+                                Q 317 84 317 102
+                                L 317 205
+                                L 323 114
+                                Q 323 96 339 96
+                                Q 355 96 355 114
+                                L 355 215
+                                L 361 142
+                                Q 361 126 376 126
+                                Q 391 126 391 142
+                                L 391 268
+                                Q 391 312 362 332
+                                L 362 365
+                                Z"
+                                fill="#FFE0B2" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/>
+                            <!-- 掌心微笑紋路與指甲細節 -->
+                            <path d="M 268 255 Q 305 242 355 262" fill="none" stroke="#D4A373" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M 278 282 Q 312 275 342 292" fill="none" stroke="#D4A373" stroke-width="4" stroke-linecap="round"/>
+                            <!-- 可愛綠色袖口 -->
+                            <rect x="236" y="362" width="142" height="58" rx="14" fill="#6BCB77" stroke="#3A2416" stroke-width="5"/>
                         </g>
+                        <!-- 手腕下方一寸脈搏位置（點擊觸發「寸」） -->
                         <g id="part-pulse" class="tree-part clickable-zone" onclick="triggerFamilyExplore('寸')">
-                            <rect x="240" y="280" width="130" height="90" fill="transparent"/>
+                            <rect x="235" y="305" width="145" height="75" fill="transparent"/>
                             <g id="ind-寸" class="indicator-layer">
-                                <circle cx="305" cy="315" r="14" fill="#FF4D4D" stroke="#3A2416" stroke-width="3.5"/>
-                                <line x1="250" y1="315" x2="360" y2="315" stroke="#FF4D4D" stroke-width="6" stroke-dasharray="8 6"/>
+                                <line x1="230" y1="336" x2="384" y2="336" stroke="#FF4D4D" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round"/>
+                                <circle cx="307" cy="336" r="15" fill="#FF4D4D" stroke="#3A2416" stroke-width="4"/>
+                                <circle cx="307" cy="336" r="24" fill="none" stroke="#FF4D4D" stroke-width="3.5" opacity="0.7"/>
                             </g>
                         </g>
                     </svg>`,
                 chars: {
                     '又': {
                         pinyin: 'yòu', type: '象形字（基礎字）',
-                        meaning: '古文字像一隻右手掌的形狀，後來假借為「又一次、又來了」的副詞。',
+                        meaning: '古文字像一隻伸出手指的右手掌形狀，後來假借為「又一次、又來了」的副詞。',
                         comparison: '「又」是手部象形字，加上手腕一寸處的標記成為「寸」。',
                         words: ['又是', '又一次', '又高又大', '又好又快'],
                         sentences: ['雨停了以後，天空又出現了一道美麗的彩虹。', '這棵大樹長得又高又大，許多小鳥都在樹上築巢。'],
@@ -2217,20 +2346,31 @@
                 title: '口部家族的甜蜜滋味探險',
                 etymologyPoint: '切入點：「口」是象形字，描繪嘴巴的形狀；「甘」在口中加上指示符號，表示口含美味、甘甜！',
                 desc: '張開嘴巴的形狀就是「口」；在嘴巴裡面含著一塊甜美的食物（加上一橫指示標記），就變成了香甜的「甘」！',
-                prompt: '點擊嘴巴外框或嘴巴裡面的甜蜜食物，看看會變出什麼字！',
-                neutralBg: true,
+                prompt: '點擊嘴巴輪廓或嘴巴裡面的香甜糖果，看看會變出什麼字！',
+                sceneClass: 'scene-warm',
                 baseAction: { label: '看看象形嘴巴', char: '口' },
+                familyIconSVG: `<svg width="42" height="42" viewBox="0 0 64 64"><path d="M 12 32 Q 32 16 52 32 Q 46 50 32 50 Q 18 50 12 32 Z" fill="#FF6B6B" stroke="#3A2416" stroke-width="3.5" stroke-linejoin="round"/><line x1="20" y1="34" x2="44" y2="34" stroke="#FFD93D" stroke-width="5" stroke-linecap="round"/></svg>`,
                 interactiveSVG: `
                     <svg id="hero-tree-svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
+                        <!-- 可愛笑臉背景與張開嘴巴 -->
                         <g id="part-mouth-outer" class="tree-part clickable-zone" onclick="triggerFamilyExplore('口')">
-                            <path d="M 185 215 Q 300 135 415 215 Q 385 335 300 335 Q 215 335 185 215 Z" fill="#FF8E8E" stroke="#3A2416" stroke-width="6" stroke-linejoin="round"/>
-                            <path d="M 215 225 Q 300 175 385 225 Q 360 305 300 305 Q 240 305 215 225 Z" fill="#8D2B2B"/>
+                            <circle cx="300" cy="250" r="175" fill="#FFE0B2" stroke="#3A2416" stroke-width="5"/>
+                            <!-- 彎彎笑眼與紅暈 -->
+                            <path d="M 205 165 Q 225 142 245 165" fill="none" stroke="#3A2416" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M 355 165 Q 375 142 395 165" fill="none" stroke="#3A2416" stroke-width="6" stroke-linecap="round"/>
+                            <circle cx="185" cy="205" r="14" fill="#FF8E8E" opacity="0.7"/>
+                            <circle cx="415" cy="205" r="14" fill="#FF8E8E" opacity="0.7"/>
+                            <!-- 嘴巴外框 -->
+                            <path d="M 195 245 Q 300 185 405 245 Q 380 355 300 355 Q 220 355 195 245 Z" fill="#FF6B6B" stroke="#3A2416" stroke-width="6" stroke-linejoin="round"/>
+                            <path d="M 222 258 Q 300 218 378 258 Q 358 332 300 332 Q 242 332 222 258 Z" fill="#8D2B2B"/>
                         </g>
+                        <!-- 口中含著美味糖果指示橫畫（點擊觸發「甘」） -->
                         <g id="part-mouth-sweet" class="tree-part clickable-zone" onclick="triggerFamilyExplore('甘')">
-                            <rect x="230" y="215" width="140" height="70" fill="transparent"/>
+                            <rect x="225" y="245" width="150" height="75" fill="transparent"/>
                             <g id="ind-甘" class="indicator-layer">
-                                <line x1="245" y1="248" x2="355" y2="248" stroke="#FFD93D" stroke-width="18" stroke-linecap="round"/>
-                                <circle cx="300" cy="248" r="10" fill="#FF4D4D"/>
+                                <line x1="238" y1="282" x2="362" y2="282" stroke="#FFD93D" stroke-width="22" stroke-linecap="round"/>
+                                <line x1="238" y1="282" x2="362" y2="282" stroke="#3A2416" stroke-width="4" stroke-dasharray="1 0" opacity="0.3"/>
+                                <circle cx="300" cy="282" r="11" fill="#FF4D4D" stroke="#3A2416" stroke-width="3"/>
                             </g>
                         </g>
                     </svg>`,
@@ -2275,21 +2415,32 @@
                 allChars: ['皿', '血'],
                 title: '器皿家族的古代禮器探險',
                 etymologyPoint: '切入點：「皿」是象形字，描繪盛裝食物的器皿；「血」在器皿上方加一點指示符號，表現盛在皿中的血液！',
-                desc: '古人盛裝食物的盤碗器皿就是「皿」；在器皿裡面加上一點標記（代表祭祀時盛在器皿中的犧牲血液），就變成了「血」！',
-                prompt: '點擊這只古代器皿或器皿中的紅色液滴，看看會變出什麼字！',
-                neutralBg: true,
+                desc: '古人盛裝食物的盤碗器皿就是「皿」；在器皿上方加上一點標記（代表祭祀時盛在器皿中的血液），就變成了「血」！',
+                prompt: '看看擺在木桌上的古代器皿！點擊器皿本體或上方紅色液滴試試看！',
+                sceneClass: 'scene-warm',
                 baseAction: { label: '看看象形器皿', char: '皿' },
+                familyIconSVG: `<svg width="42" height="42" viewBox="0 0 64 64"><path d="M 14 26 L 19 44 H 45 L 50 26 Z" fill="#C88A4B" stroke="#3A2416" stroke-width="3.5" stroke-linejoin="round"/><rect x="24" y="44" width="16" height="7" rx="2" fill="#8D5524" stroke="#3A2416" stroke-width="3"/><path d="M 32 10 Q 37 17 37 20 A 5 5 0 1 1 27 20 Q 27 17 32 10 Z" fill="#FF6B6B" stroke="#3A2416" stroke-width="2.5"/></svg>`,
                 interactiveSVG: `
                     <svg id="hero-tree-svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
-                        <g id="part-vessel-body" class="tree-part clickable-zone" onclick="triggerFamilyExplore('皿')">
-                            <path d="M 175 210 L 205 320 H 395 L 425 210 Z" fill="#C88A4B" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/>
-                            <rect x="235" y="320" width="130" height="35" rx="8" fill="#8D5524" stroke="#3A2416" stroke-width="5"/>
-                            <line x1="150" y1="355" x2="450" y2="355" stroke="#3A2416" stroke-width="6" stroke-linecap="round"/>
+                        <!-- 桌面背景 -->
+                        <g class="tree-part">
+                            <rect x="60" y="365" width="480" height="32" rx="14" fill="#8D5524" stroke="#3A2416" stroke-width="5"/>
                         </g>
+                        <!-- 精緻雕花古代器皿（點擊觸發「皿」） -->
+                        <g id="part-vessel-body" class="tree-part clickable-zone" onclick="triggerFamilyExplore('皿')">
+                            <path d="M 165 215 L 198 325 H 402 L 435 215 Z" fill="#E6CCB2" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/>
+                            <path d="M 185 245 H 415" stroke="#C88A4B" stroke-width="8" stroke-linecap="round"/>
+                            <circle cx="240" cy="285" r="10" fill="#FFD93D" stroke="#3A2416" stroke-width="3"/>
+                            <circle cx="300" cy="285" r="10" fill="#FFD93D" stroke="#3A2416" stroke-width="3"/>
+                            <circle cx="360" cy="285" r="10" fill="#FFD93D" stroke="#3A2416" stroke-width="3"/>
+                            <rect x="230" y="325" width="140" height="40" rx="10" fill="#C88A4B" stroke="#3A2416" stroke-width="5"/>
+                        </g>
+                        <!-- 器皿上方紅色血液液滴（點擊觸發「血」） -->
                         <g id="part-vessel-drop" class="tree-part clickable-zone" onclick="triggerFamilyExplore('血')">
-                            <rect x="220" y="130" width="160" height="90" fill="transparent"/>
+                            <rect x="220" y="110" width="160" height="100" fill="transparent"/>
                             <g id="ind-血" class="indicator-layer">
-                                <path d="M 300 135 Q 324 175 324 190 A 24 24 0 1 1 276 190 Q 276 175 300 135 Z" fill="#FF4D4D" stroke="#3A2416" stroke-width="4"/>
+                                <path d="M 300 120 Q 328 168 328 186 A 28 28 0 1 1 272 186 Q 272 168 300 120 Z" fill="#FF4D4D" stroke="#3A2416" stroke-width="4.5"/>
+                                <circle cx="290" cy="182" r="6" fill="#FFFFFF" opacity="0.7"/>
                             </g>
                         </g>
                     </svg>`,
@@ -2335,22 +2486,29 @@
                 title: '數量家族的積木橫畫探險',
                 etymologyPoint: '切入點：以不同數目的橫畫（算籌記數符號）直接表示抽象的數量概念。',
                 desc: '古人用一根、兩根、三根橫放的算籌小木棒來代表數量，這就是最純粹的指事字「一、二、三」！點擊不同數量的積木看看！',
-                prompt: '點擊一層、兩層或三層的計數木棒，看看會變成哪個數字！',
-                neutralBg: true,
+                prompt: '看看這三組可愛的數字積木！點擊一層、兩層或三層積木試試看！',
+                sceneClass: 'scene-warm',
                 baseAction: { label: '看看數字「一」', char: '一' },
+                familyIconSVG: `<svg width="42" height="42" viewBox="0 0 64 64"><rect x="16" y="14" width="32" height="8" rx="4" fill="#6BCB77" stroke="#3A2416" stroke-width="3"/><rect x="14" y="28" width="36" height="8" rx="4" fill="#FFD93D" stroke="#3A2416" stroke-width="3"/><rect x="12" y="42" width="40" height="8" rx="4" fill="#FF6B6B" stroke="#3A2416" stroke-width="3"/></svg>`,
                 interactiveSVG: `
                     <svg id="hero-tree-svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
+                        <!-- 第一組：一根綠色積木 -->
                         <g id="part-num-1" class="tree-part clickable-zone" onclick="triggerFamilyExplore('一')">
-                            <rect x="170" y="110" width="260" height="36" rx="14" fill="#6BCB77" stroke="#3A2416" stroke-width="5"/>
+                            <rect x="160" y="95" width="280" height="42" rx="18" fill="#6BCB77" stroke="#3A2416" stroke-width="5"/>
+                            <circle cx="195" cy="116" r="6" fill="#FFFFFF"/>
                         </g>
+                        <!-- 第二組：兩根黃色積木 -->
                         <g id="part-num-2" class="tree-part clickable-zone" onclick="triggerFamilyExplore('二')">
-                            <rect x="190" y="210" width="220" height="32" rx="12" fill="#FFD93D" stroke="#3A2416" stroke-width="5"/>
-                            <rect x="160" y="255" width="280" height="34" rx="12" fill="#FFD93D" stroke="#3A2416" stroke-width="5"/>
+                            <rect x="185" y="195" width="230" height="36" rx="16" fill="#FFD93D" stroke="#3A2416" stroke-width="5"/>
+                            <rect x="155" y="242" width="290" height="38" rx="16" fill="#FFD93D" stroke="#3A2416" stroke-width="5"/>
+                            <circle cx="190" cy="261" r="6" fill="#FFFFFF"/>
                         </g>
+                        <!-- 第三組：三根紅色積木 -->
                         <g id="part-num-3" class="tree-part clickable-zone" onclick="triggerFamilyExplore('三')">
-                            <rect x="175" y="340" width="250" height="28" rx="12" fill="#FF6B6B" stroke="#3A2416" stroke-width="5"/>
-                            <rect x="200" y="380" width="200" height="28" rx="12" fill="#FF6B6B" stroke="#3A2416" stroke-width="5"/>
-                            <rect x="155" y="420" width="290" height="30" rx="12" fill="#FF6B6B" stroke="#3A2416" stroke-width="5"/>
+                            <rect x="170" y="332" width="260" height="32" rx="14" fill="#FF6B6B" stroke="#3A2416" stroke-width="5"/>
+                            <rect x="195" y="374" width="210" height="32" rx="14" fill="#FF6B6B" stroke="#3A2416" stroke-width="5"/>
+                            <rect x="150" y="416" width="300" height="34" rx="14" fill="#FF6B6B" stroke="#3A2416" stroke-width="5"/>
+                            <circle cx="185" cy="433" r="6" fill="#FFFFFF"/>
                         </g>
                     </svg>`,
                 chars: {
@@ -2403,24 +2561,36 @@
                 title: '方位家族的基準線方向探險',
                 etymologyPoint: '切入點：以一條「水平基準線」為界，標記在基準線上方為「上」，標記在基準線下方為「下」。',
                 desc: '「上方」與「下方」是抽象的位置概念，古人畫了一條水平基準線，把標記放在線的上面或下面，一眼就能看懂方向！',
-                prompt: '點擊基準線的上方或下方區域，看看會變成哪個方位字！',
-                neutralBg: true,
+                prompt: '看看草地地平線！點擊天空上方或地底下方區域試試看！',
+                sceneClass: 'scene-sky',
                 baseAction: { label: '看看上方位置', char: '上' },
+                familyIconSVG: `<svg width="42" height="42" viewBox="0 0 64 64"><line x1="10" y1="32" x2="54" y2="32" stroke="#3A2416" stroke-width="4.5" stroke-linecap="round"/><path d="M 32 10 L 24 20 H 40 Z" fill="#FF6B6B" stroke="#3A2416" stroke-width="2.5" stroke-linejoin="round"/><path d="M 32 54 L 24 44 H 40 Z" fill="#4DA8DA" stroke="#3A2416" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
                 interactiveSVG: `
                     <svg id="hero-tree-svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
-                        <line x1="110" y1="250" x2="490" y2="250" stroke="#3A2416" stroke-width="10" stroke-linecap="round"/>
+                        <!-- 太陽白雲與地下小花裝飾 -->
+                        <g class="tree-part">
+                            <circle cx="115" cy="95" r="32" fill="#FFD93D" stroke="#3A2416" stroke-width="4"/>
+                            <path d="M 430 95 Q 445 75 470 85 Q 490 70 510 90 Q 525 95 515 110 L 425 110 Q 415 100 430 95 Z" fill="#FFFFFF"/>
+                            <rect x="0" y="250" width="600" height="250" fill="#D9B382"/>
+                        </g>
+                        <!-- 水平基準線 -->
+                        <line x1="70" y1="250" x2="530" y2="250" stroke="#3A2416" stroke-width="12" stroke-linecap="round"/>
+                        <!-- 上方天空區域 -->
                         <g id="part-dir-up" class="tree-part clickable-zone" onclick="triggerFamilyExplore('上')">
-                            <rect x="140" y="90" width="320" height="150" rx="20" fill="rgba(107, 203, 119, 0.2)"/>
+                            <rect x="135" y="80" width="330" height="155" rx="24" fill="rgba(255, 255, 255, 0.45)" stroke="#3A2416" stroke-width="3" stroke-dasharray="10 8"/>
+                            <path d="M 300 105 L 275 135 H 325 Z" fill="#6BCB77" stroke="#3A2416" stroke-width="3.5" stroke-linejoin="round"/>
                             <g id="ind-上" class="indicator-layer">
-                                <line x1="300" y1="120" x2="300" y2="250" stroke="#FF4D4D" stroke-width="16" stroke-linecap="round"/>
-                                <line x1="300" y1="175" x2="385" y2="175" stroke="#FF4D4D" stroke-width="14" stroke-linecap="round"/>
+                                <line x1="300" y1="120" x2="300" y2="250" stroke="#FF4D4D" stroke-width="18" stroke-linecap="round"/>
+                                <line x1="300" y1="175" x2="388" y2="175" stroke="#FF4D4D" stroke-width="16" stroke-linecap="round"/>
                             </g>
                         </g>
+                        <!-- 下方地底區域 -->
                         <g id="part-dir-down" class="tree-part clickable-zone" onclick="triggerFamilyExplore('下')">
-                            <rect x="140" y="260" width="320" height="150" rx="20" fill="rgba(77, 168, 218, 0.2)"/>
+                            <rect x="135" y="265" width="330" height="155" rx="24" fill="rgba(255, 255, 255, 0.35)" stroke="#3A2416" stroke-width="3" stroke-dasharray="10 8"/>
+                            <path d="M 300 395 L 275 365 H 325 Z" fill="#4DA8DA" stroke="#3A2416" stroke-width="3.5" stroke-linejoin="round"/>
                             <g id="ind-下" class="indicator-layer">
-                                <line x1="300" y1="250" x2="300" y2="395" stroke="#FF4D4D" stroke-width="16" stroke-linecap="round"/>
-                                <line x1="300" y1="310" x2="385" y2="345" stroke="#FF4D4D" stroke-width="14" stroke-linecap="round"/>
+                                <line x1="300" y1="250" x2="300" y2="395" stroke="#FF4D4D" stroke-width="18" stroke-linecap="round"/>
+                                <line x1="300" y1="310" x2="388" y2="345" stroke="#FF4D4D" stroke-width="16" stroke-linecap="round"/>
                             </g>
                         </g>
                     </svg>`,
@@ -2699,9 +2869,11 @@
             const keys = Object.keys(ZHISHI_FAMILIES).filter(k => !onlyShowA2 || ZHISHI_FAMILIES[k].a2Priority);
             container.innerHTML = keys.map(k => {
                 const fam = ZHISHI_FAMILIES[k];
+                // 去除膠囊標題中重複的括號文字，讓「家族名稱」與「字元小框」視覺更乾淨一致
+                const cleanName = fam.name.replace(/（.*）/, '');
                 return `
                     <button class="family-pill ${k === currentFamilyKey ? 'active' : ''}" onclick="selectZhishiFamily('${k}')">
-                        <span>${fam.name}</span>
+                        <span>${cleanName}</span>
                         <span class="chars-mini">${fam.coreChars.join('、')}</span>
                     </button>
                 `;
@@ -2715,11 +2887,12 @@
             currentCardChar = fam.coreChars[0];
             renderFamilyPills();
 
+            document.getElementById('hero-family-icon').innerHTML = fam.familyIconSVG;
             document.getElementById('hero-etymology-point').innerText = fam.etymologyPoint;
             document.getElementById('hero-family-title').innerText = fam.title;
             document.getElementById('hero-family-desc').innerText = fam.desc;
-            document.getElementById('stage-map-heading').innerText = `${fam.name}・基礎練習（關卡 1～3）`;
-            document.getElementById('cards-section-heading').innerText = `${fam.name}繪本探索館`;
+            document.getElementById('stage-map-heading').innerText = `${fam.name.replace(/（.*）/, '')}・基礎練習（關卡 1～3）`;
+            document.getElementById('cards-section-heading').innerText = `${fam.name.replace(/（.*）/, '')}繪本探索館`;
 
             document.getElementById('hero-chars-chips').innerHTML = fam.coreChars.map(c => `
                 <div class="mini-char-chip" onclick="speakText('${c}')" title="點擊聽「${c}」讀音">${c}</div>
@@ -2793,7 +2966,7 @@
             clearTimeout(treeAnimTimer);
             const fam = ZHISHI_FAMILIES[currentFamilyKey];
             const stageBox = document.getElementById('tree-stage-box');
-            stageBox.classList.toggle('neutral-bg', !!fam.neutralBg);
+            stageBox.className = 'interactive-tree-stage ' + (fam.sceneClass || '');
 
             document.getElementById('interactive-stage-prompt').innerText = fam.prompt;
             document.getElementById('dynamic-svg-container').innerHTML = fam.interactiveSVG;
@@ -3005,17 +3178,20 @@
             document.getElementById('stage-grid-list').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // 渲染各字族的基礎三關（關卡 1、2、3）
+        // 渲染各字族的基礎三關（使用 stage-top-row 彈性雙欄，徹底避免標籤壓到標題文字）
         function renderFamilyStageGrid() {
             const fam = ZHISHI_FAMILIES[currentFamilyKey];
+            const cleanName = fam.name.replace(/（.*）/, '');
             const container = document.getElementById('stage-grid-list');
             container.innerHTML = FAMILY_STAGES.map(s => `
                 <div class="stage-card">
-                    <span class="stage-status-tag">${fam.name}專屬</span>
                     <div>
-                        <div class="stage-header">
-                            <div class="stage-num">${s.id}</div>
-                            <div class="stage-title">${s.title}</div>
+                        <div class="stage-top-row">
+                            <div class="stage-header-left">
+                                <div class="stage-num">${s.id}</div>
+                                <div class="stage-title">${s.title}</div>
+                            </div>
+                            <span class="stage-status-tag">${cleanName}專屬</span>
                         </div>
                         <p class="stage-desc">${s.desc}</p>
                     </div>
@@ -3033,11 +3209,13 @@
                 const done = state.completedStages[idx];
                 return `
                 <div class="stage-card ${done ? 'completed' : ''}">
-                    <span class="stage-status-tag">${done ? '已破關' : '綜合挑戰'}</span>
                     <div>
-                        <div class="stage-header">
-                            <div class="stage-num">${s.id}</div>
-                            <div class="stage-title">${s.title}</div>
+                        <div class="stage-top-row">
+                            <div class="stage-header-left">
+                                <div class="stage-num">${s.id}</div>
+                                <div class="stage-title">${s.title}</div>
+                            </div>
+                            <span class="stage-status-tag">${done ? '已破關' : '綜合挑戰'}</span>
                         </div>
                         <p class="stage-desc">${s.desc}</p>
                     </div>
@@ -3068,7 +3246,7 @@
                 s1Questions = [...GRAND_S1_QUESTIONS].sort(() => Math.random() - 0.5);
             } else {
                 const fam = ZHISHI_FAMILIES[currentFamilyKey];
-                document.getElementById('s1-header-title').innerText = `${fam.name}第一關：眼力大考驗`;
+                document.getElementById('s1-header-title').innerText = `${fam.name.replace(/（.*）/, '')}第一關：眼力大考驗`;
                 const distractorPool = ['木', '本', '末', '朱', '刀', '刃', '大', '亦', '又', '寸', '口', '甘', '皿', '血', '上', '下'];
                 s1Questions = fam.coreChars.map(c => {
                     const info = fam.chars[c];
@@ -3079,7 +3257,7 @@
                     }
                     return {
                         display: info.words[0] ? info.words[0].replace(c, '＿') : info.type,
-                        q: `【${fam.name}】${info.meaning} 請問是哪一個漢字？`,
+                        q: `【${fam.name.replace(/（.*）/, '')}】${info.meaning} 請問是哪一個漢字？`,
                         ans: c,
                         opts: Array.from(optsSet).sort(() => Math.random() - 0.5),
                         exp: `「${c}」(${info.pinyin})：${info.meaning}`
@@ -3150,7 +3328,7 @@
                 ];
             } else {
                 const fam = ZHISHI_FAMILIES[currentFamilyKey];
-                document.getElementById('s2-header-title').innerText = `${fam.name}第二關：造字大師`;
+                document.getElementById('s2-header-title').innerText = `${fam.name.replace(/（.*）/, '')}第二關：造字大師`;
                 s2Queue = fam.stage2.targets.map(t => ({ famId: currentFamilyKey, target: t }));
             }
             loadS2Target();
@@ -3250,7 +3428,7 @@
                 s3Cases = GRAND_S3_CASES;
             } else {
                 const fam = ZHISHI_FAMILIES[currentFamilyKey];
-                document.getElementById('s3-header-title').innerText = `${fam.name}第三關：漢字醫生`;
+                document.getElementById('s3-header-title').innerText = `${fam.name.replace(/（.*）/, '')}第三關：漢字醫生`;
                 s3Cases = fam.stage3;
             }
             loadS3Case();
