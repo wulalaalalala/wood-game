@@ -1509,19 +1509,19 @@
 
     <!-- 主內容區 -->
     <main>
-        <!-- 頂部導覽列：五大字源模組 + 全字庫五大關卡總挑戰 -->
+        <!-- 頂部導覽列 -->
         <div class="category-bar" id="top-category-bar">
             <button class="cat-tab active" data-cat="zhishi" onclick="switchTopCategory('zhishi')">一、指事字（八大字族）</button>
             <button class="cat-tab" data-cat="xiangxing" onclick="switchTopCategory('xiangxing')">二、象形字圖鑑</button>
             <button class="cat-tab" data-cat="huiyi" onclick="switchTopCategory('huiyi')">三、會意字組合</button>
             <button class="cat-tab" data-cat="xingsheng" onclick="switchTopCategory('xingsheng')">四、形聲字部首</button>
             <button class="cat-tab" data-cat="xingjin" onclick="switchTopCategory('xingjin')">五、形近字比較</button>
-            <button class="cat-tab challenge-tab" data-cat="grand_challenge" onclick="switchTopCategory('grand_challenge')">全字庫總挑戰（五大關卡）</button>
+            <button class="cat-tab challenge-tab" data-cat="grand_challenge" onclick="switchTopCategory('grand_challenge')">森林大冒險・綜合挑戰</button>
         </div>
 
         <!-- ================= 模組一：指事字（八大字族 ＋ 基礎三關） ================= -->
         <div id="module-zhishi">
-            <!-- 八大字族選擇器（已移除單字字族） -->
+            <!-- 八大字族選擇器 -->
             <div class="family-selector-wrap">
                 <div class="family-selector-header">
                     <span>選擇要探索的指事字族（每個字族皆包含互動圖解、字卡與專屬基礎三關）：</span>
@@ -1619,16 +1619,16 @@
             </section>
         </div>
 
-        <!-- ================= 模組六：全字庫總挑戰（集合所有字的五大關卡） ================= -->
+        <!-- ================= 模組六：森林大冒險・綜合挑戰 ================= -->
         <div id="module-grand-challenge" style="display: none;">
             <div class="hero-card" style="background: linear-gradient(180deg, #FFFDF5 0%, #FFF3D1 100%);">
-                <h1 class="hero-title">全字庫總挑戰・五大試煉關卡</h1>
+                <h1 class="hero-title">森林大冒險・綜合挑戰</h1>
                 <p class="hero-desc">
-                    集結指事字、象形字、會意字、形聲字與形近字！完成全部五大關卡即可解鎖「漢字小博士榮譽證書」！
+                    集結指事字、象形字、會意字、形聲字與形近字！完成全部試煉關卡即可解鎖「漢字小博士榮譽證書」！
                 </p>
                 <div class="progress-overview" style="max-width: 680px; margin: 0 auto 20px;">
                     <div style="font-weight: 900; font-size: 1.02rem;">
-                        總挑戰通關進度：<span id="stage-progress-text" style="color: var(--grass-dark);">0 / 5 關</span>
+                        綜合挑戰通關進度：<span id="stage-progress-text" style="color: var(--grass-dark);">0 / 5 關</span>
                     </div>
                     <div class="progress-bar-wrap">
                         <div class="progress-bar-fill" id="stage-progress-bar"></div>
@@ -1638,7 +1638,7 @@
             </div>
         </div>
 
-        <!-- ================= 共用五大關卡遊戲舞台（支援字族模式與全字庫總挑戰模式） ================= -->
+        <!-- ================= 共用關卡遊戲舞台 ================= -->
         <!-- 第一關：漢字眼力大考驗 -->
         <section id="stage1-section" class="page-section">
             <div class="game-container">
@@ -1724,11 +1724,11 @@
             </div>
         </section>
 
-        <!-- 第四關：全字庫記憶配對王 -->
+        <!-- 第四關：森林記憶配對王 -->
         <section id="stage4-section" class="page-section">
             <div class="game-container">
                 <div class="game-header">
-                    <div class="game-title">第四關：全字庫記憶配對王</div>
+                    <div class="game-title">第四關：森林記憶配對王</div>
                     <div class="game-score-board">
                         <div class="pill-stat">配對 <span id="s4-matched-count">0</span>/<span id="s4-total-pairs">6</span></div>
                         <div class="pill-stat">翻牌 <span id="s4-flip-count">0</span> 次</div>
@@ -1802,7 +1802,7 @@
                     </svg>
                 </div>
                 <h3 id="doctor-title-text" style="color: var(--grass-dark);">漢字小博士（尚未解鎖）</h3>
-                <p style="font-size: 0.88rem; font-weight: 700; color: #6E5341; margin-top: 4px;">完成「全字庫總挑戰」五大關卡，即可解鎖「漢字小博士榮譽證書」！</p>
+                <p style="font-size: 0.88rem; font-weight: 700; color: #6E5341; margin-top: 4px;">完成「森林大冒險・綜合挑戰」全部關卡，即可解鎖「漢字小博士榮譽證書」！</p>
             </div>
 
             <div class="mini-badges-row" id="stage-medals-wall">
@@ -1817,7 +1817,7 @@
                 <div class="cert-heading">漢字字源森林・榮譽證書</div>
                 <p class="cert-body-text">
                     茲證明 <input type="text" id="cert-student-name" class="cert-name-input" placeholder="輸入你的名字" onchange="saveStudentName()"> 同學<br>
-                    順利通過全字庫五大試煉挑戰，<br>
+                    順利通過森林大冒險綜合挑戰，<br>
                     特頒發「<strong>漢字小博士</strong>」最高榮譽！
                 </p>
             </div>
@@ -1918,7 +1918,7 @@
             showModal('新增成功！星星 +5 顆', `<p>你的造詞與造句已經加入「<strong>${charKey}</strong>」字卡中囉！</p>`);
         }
 
-        /* ================= 1. 八大指事字族完整資料庫（已移除單字字族） ================= */
+        /* ================= 1. 八大指事字族完整資料庫 ================= */
         const ZHISHI_FAMILIES = {
             wood: {
                 id: 'wood',
@@ -2070,7 +2070,7 @@
                         meaning: '在「刀」字最鋒利的刀鋒位置加上一點指示符號，指出刀口最銳利的地方。',
                         comparison: '比較「刀」與「刃」：多了一點標記在刀口，就代表刀鋒、刀刃！',
                         words: ['刀刃', '兵刃', '迎刃而解', '利刃'],
-                        sentences: ['擦拭刀具的時候，手指千萬不能直接摸到鋒利的刀刃。', '只要掌握了正確的方法，再難的數學題也能迎刃而解。'],
+                        sentences: ['擦拭刀具的時候，手指千萬不能直接觸摸鋒利的刀刃。', '只要掌握了正確的方法，再難的數學題也能迎刃而解。'],
                         svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M 25 25 H 72 Q 76 75 58 84 L 46 74" fill="none" stroke="#3A2416" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M 50 25 Q 44 58 22 80" fill="none" stroke="#3A2416" stroke-width="9" stroke-linecap="round"/><circle cx="30" cy="48" r="7" fill="#FF4D4D"/></svg>`
                     }
                 },
@@ -2538,7 +2538,7 @@
         let currentCardChar = '木';
         let currentSetIndexMap = {};
         let treeAnimTimer = null;
-        let gameContextMode = 'family'; // 'family' (字族 1~3 關) 或 'grand' (全字庫五大關卡)
+        let gameContextMode = 'family';
 
         let state = {
             stars: parseInt(localStorage.getItem('wood_stars') || '0'),
@@ -2555,13 +2555,13 @@
             { id: 3, title: '漢字醫生找錯字', desc: '當個森林小醫生，幫本字族生病寫錯的詞語開藥治療！' }
         ];
 
-        // 全字庫總挑戰五大關卡
+        // 森林大冒險・綜合挑戰關卡
         const GRAND_STAGES = [
-            { id: 1, title: '全字庫眼力大考驗', desc: '集合八大指事字族與會意、形近字！考驗你的全方位辨識眼力！' },
-            { id: 2, title: '全字庫造字大師', desc: '連續挑戰本、末、刃、亦、寸、甘、血、上、下等指事標記位置！' },
+            { id: 1, title: '綜合眼力大考驗', desc: '集合八大指事字族與會意、形近字！考驗你的全方位辨識眼力！' },
+            { id: 2, title: '森林造字大師', desc: '連續挑戰本、末、刃、亦、寸、甘、血、上、下等指事標記位置！' },
             { id: 3, title: '森林醫院總急診', desc: '跨字族綜合錯別字病歷單（週末、刀刃、人云亦云、尺寸、甘甜、血液）！' },
-            { id: 4, title: '全字族記憶配對王', desc: '涵蓋指事、象形、會意、形聲的跨字族三段難度翻牌大考驗！' },
-            { id: 5, title: '森林首席漢字偵探', desc: '綜合線索推理大挑戰！破案全數謎題即可解鎖「漢字小博士榮譽證書」！' }
+            { id: 4, title: '森林記憶配對王', desc: '涵蓋指事、象形、會意、形聲的跨字族三段難度翻牌大考驗！' },
+            { id: 5, title: '森林首席漢字偵探', desc: '綜合線索推理大挑戰！破案全部謎題即可解鎖「漢字小博士榮譽證書」！' }
         ];
 
         function playSound(type) {
@@ -3026,14 +3026,14 @@
             `).join('');
         }
 
-        // 渲染「全字庫總挑戰」的五大關卡
+        // 渲染「森林大冒險・綜合挑戰」的關卡
         function renderGrandStageGrid() {
             const container = document.getElementById('grand-stage-grid-list');
             container.innerHTML = GRAND_STAGES.map((s, idx) => {
                 const done = state.completedStages[idx];
                 return `
                 <div class="stage-card ${done ? 'completed' : ''}">
-                    <span class="stage-status-tag">${done ? '已破關' : '總挑戰'}</span>
+                    <span class="stage-status-tag">${done ? '已破關' : '綜合挑戰'}</span>
                     <div>
                         <div class="stage-header">
                             <div class="stage-num">${s.id}</div>
@@ -3042,13 +3042,13 @@
                         <p class="stage-desc">${s.desc}</p>
                     </div>
                     <button class="nav-btn ${done ? 'secondary' : ''}" style="width: 100%; justify-content: center; padding: 10px; font-size: 1rem;" onclick="startGrandStage(${s.id})">
-                        ${done ? '再次挑戰' : '進入總試煉'}
+                        ${done ? '再次挑戰' : '進入試煉'}
                     </button>
                 </div>
             `}).join('');
         }
 
-        /* ================= 7. 遊戲引擎（支援字族模式 & 全字庫五大關卡模式） ================= */
+        /* ================= 7. 遊戲引擎 ================= */
         let s1Questions = [], s1Index = 0, s1Timer = null, s1TimeLeft = 15, s1Score = 0;
 
         const GRAND_S1_QUESTIONS = [
@@ -3064,7 +3064,7 @@
 
         function initStage1() {
             if (gameContextMode === 'grand') {
-                document.getElementById('s1-header-title').innerText = '全字庫第一關：漢字眼力大考驗';
+                document.getElementById('s1-header-title').innerText = '第一關：綜合眼力大考驗';
                 s1Questions = [...GRAND_S1_QUESTIONS].sort(() => Math.random() - 0.5);
             } else {
                 const fam = ZHISHI_FAMILIES[currentFamilyKey];
@@ -3131,13 +3131,13 @@
             s1Index++;
         }
 
-        /* 第二關：加標記造字大師（支援字族與全字庫連續造字） */
+        /* 第二關：加標記造字大師 */
         let s2Queue = [], s2TargetIdx = 0, s2Placed = null, s2SelectedStroke = null;
 
         function initStage2() {
             s2TargetIdx = 0;
             if (gameContextMode === 'grand') {
-                document.getElementById('s2-header-title').innerText = '全字庫第二關：加標記造字大師';
+                document.getElementById('s2-header-title').innerText = '第二關：森林造字大師';
                 s2Queue = [
                     { famId: 'wood', target: ZHISHI_FAMILIES.wood.stage2.targets[0] },
                     { famId: 'wood', target: ZHISHI_FAMILIES.wood.stage2.targets[1] },
@@ -3234,7 +3234,7 @@
             }
         }
 
-        /* 第三關：漢字醫生找錯字（支援字族與全字庫總急診） */
+        /* 第三關：漢字醫生找錯字 */
         let s3Cases = [], s3Idx = 0, s3Words = [], s3Target = null;
 
         const GRAND_S3_CASES = [
@@ -3246,7 +3246,7 @@
         function initStage3() {
             s3Idx = 0;
             if (gameContextMode === 'grand') {
-                document.getElementById('s3-header-title').innerText = '全字庫第三關：森林醫院總急診';
+                document.getElementById('s3-header-title').innerText = '第三關：森林醫院總急診';
                 s3Cases = GRAND_S3_CASES;
             } else {
                 const fam = ZHISHI_FAMILIES[currentFamilyKey];
@@ -3318,7 +3318,7 @@
             }
         }
 
-        /* 第四關：全字庫記憶配對王 */
+        /* 第四關：森林記憶配對王 */
         let s4Cards = [], s4Flipped = [], s4Matched = 0, s4Flips = 0, s4Goal = 6;
 
         const GRAND_S4_DECKS = {
@@ -3403,7 +3403,7 @@
             }
         }
 
-        /* 第五關：森林首席漢字偵探（跨字族深度推理） */
+        /* 第五關：森林首席漢字偵探 */
         const GRAND_S5_CASES = [
             {
                 target: '刃',
@@ -3478,7 +3478,7 @@
                     showModal('偵探破案啦！', `<p style="color:var(--grass-dark);">推理完全正確！神秘漢字就是「${cur.target}」！</p>`, loadS5Case);
                 } else {
                     markGrandStageComplete(4); playSound('win');
-                    showModal('全字庫五大試煉全部破案！', '<p>太厲害了！快點右上角的「榮譽徽章」領取你的專屬榮譽證書吧！</p>', exitGameToOrigin);
+                    showModal('綜合挑戰全部破案啦！', '<p>太厲害了！快點右上角的「榮譽徽章」領取你的專屬榮譽證書吧！</p>', exitGameToOrigin);
                 }
             } else {
                 playSound('wrong'); saveStats();
